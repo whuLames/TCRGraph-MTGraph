@@ -1,0 +1,83 @@
+"""
+implementation for basic graph algorithms
+"""
+import torch
+import numpy as np
+import abc
+import sys
+sys.path.append('/root/Project/TGraph/')
+
+from src.graph.Graph import Graph   
+
+class Algorithm(abc.ABC):
+    def __init__(self, Graph: Graph) -> None:
+        super().__init__()
+        self.graph = Graph
+        self.device = self.graph.device
+        self.initData()
+        
+        self.vertexData = None
+        self.actMask = None
+
+    @abc.abstractmethod
+    def initData(self):
+        """
+        初始化计算数据
+        """
+        pass
+
+    @abc.abstractmethod
+    def vertexSelect(self):
+        """
+        选择指定节点
+        """
+        pass
+
+    @abc.abstractmethod
+    def neighborSelect(self):
+        """
+        选择指定节点邻居
+        """
+        pass
+
+    @abc.abstractmethod
+    def reconstruct(self):
+        """
+        选择指定边
+        """
+        pass
+    
+    @abc.abstractmethod
+    def update(self):
+        """
+        更新数据
+        """
+        pass
+
+    @abc.abstractmethod
+    def update(self):
+        """
+        更新数据
+        """
+        pass
+
+    @abc.abstractmethod
+    def Prepare(self):
+        """
+        准备数据
+        """
+        pass
+    
+    @abc.abstractmethod
+    def Compute(self, subgraph):
+        """
+        计算
+        """
+        pass
+
+    @abc.abstractmethod
+    def isConverged(self):
+        """
+        判断是否收敛
+        """
+        pass
