@@ -30,11 +30,11 @@ class PR(Algorithm):
         subgraph = self.graph
         return subgraph
     
-    def aggregate(self, subgraph):
+    def aggregate(self, subgraph, aggData):
         """
         aggData: |aggData| = |subgraph.vertices| the value of cossponding vertices send to its neighbors
         """
-        aggData = self.vertexData * self.coeff
+        # aggData = self.vertexData * self.coeff
         groupData = torch.index_select(aggData, 0, subgraph.columns)
         groupID = subgraph.row_ptr
 
@@ -62,7 +62,8 @@ class PR(Algorithm):
     
 
     def Compute(self, subgraph):
-        aggRes = self.aggregate(subgraph)
+        aggData = self.vertexData * self.coeff
+        aggRes = self.aggregate(subgraph, aggData)
         self.update(aggRes)
 
     def isConverged(self):

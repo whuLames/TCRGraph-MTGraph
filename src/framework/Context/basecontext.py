@@ -1,6 +1,6 @@
 import torch
 import sys
-sys.path.append('/root/Project/TGraph/')
+sys.path.append('/root/Project/TCRGraph/')
 
 from src.framework.Algorithms.algorithm import Algorithm
 # from ..Algorithms.algorithm import Algorithm

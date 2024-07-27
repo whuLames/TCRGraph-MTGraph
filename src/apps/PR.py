@@ -1,6 +1,6 @@
 import logging.config
 import sys
-sys.path.append('/root/Project/TGraph/')
+sys.path.append('/root/Project/TCRGraph/')
 
 from src.framework.Context.basecontext import BaseContext
 from src.framework.Algorithms.pr import PR
@@ -15,7 +15,7 @@ import os
 logging.basicConfig(level=logging.INFO)
 
 if __name__ == '__main__':
-    os.environ['CUDA_LAUNCH_BLOCKING'] = '0'
+    os.environ['CUDA_LAUNCH_BLOCKING'] = '1'
     parser = argparse.ArgumentParser(description='PageRank')
 
     parser.add_argument('-g', '--graph', type=str)

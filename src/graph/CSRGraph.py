@@ -2,7 +2,7 @@
 CSRGraph defination
 """
 import sys
-sys.path.append('/root/Project/TGraph/')
+sys.path.append('/root/Project/TCRGraph/')
 
 # from Graph import Graph
 from src.graph.Graph import Graph
@@ -11,25 +11,26 @@ import os
 import numpy as np
 
 class CSRGraph(Graph):
-    def __init__(self, row_ptr, columns, weights=None) -> None:
+    def __init__(self, row_ptr, columns, weights=None, vertices=None) -> None:
         super().__init__()
 
         self.row_ptr = row_ptr
         self.columns = columns
         self.Outdegrees = torch.diff(row_ptr)
 
-        
-
         self.numEdges = self.columns.size(0)
         self.numVertices = self.Outdegrees.size(0)
-
-        self.vertices = torch.arange(self.numVertices)
 
         if weights is not None:
             self.weights = weights
         else:
             self.weights = torch.ones(self.numEdges) # default weight is 1
 
+        if vertices is not None:
+            self.vertices = vertices
+        else:
+            self.vertices = torch.arange(self.numVertices)
+            
     def numVertices(self):
         return self.numVertices
 
