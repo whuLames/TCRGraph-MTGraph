@@ -12,7 +12,7 @@ import logging
 class BFS(Algorithm):
     def __init__(self, Graph, source=0) -> None:
         super().__init__(Graph)
-        self.source = 0
+        self.source = source
         self.INF = 10000
 
     def initData(self):        

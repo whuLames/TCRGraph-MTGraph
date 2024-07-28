@@ -43,6 +43,10 @@ if __name__ == '__main__':
     res = context.run()
     end = time.time()
 
-    logging.info(f'BFS time: {end - start} ')
-    logging.info(f'BFS result: {res[0:40]}  max distance: {torch.max(res)}')
+    unreachMask = res == bfs.INF
+    unreachverticesNum = torch.sum(unreachMask)
+
+
+    logging.info(f'bfs computation time: {end - start}, unreachverticesNum: {unreachverticesNum}, reachverticesNum: {graph.numVertices - unreachverticesNum}')
+    logging.info(f'bfs result: {res[:40]}')
 

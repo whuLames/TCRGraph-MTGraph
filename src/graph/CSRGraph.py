@@ -49,7 +49,8 @@ class CSRGraph(Graph):
         # self.weights = self.weights.to(*args, **kwargs)
         self.vertices = self.vertices.to(*args, **kwargs)
         self.Outdegrees = self.Outdegrees.to(*args, **kwargs)
-
+        self.weights = self.weights.to(*args, **kwargs)
+        
     def pin_memory(self):
         # only cpu tensor can be pinned
         assert self.row_ptr.device.type == 'cpu'
