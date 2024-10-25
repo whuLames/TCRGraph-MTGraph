@@ -10,58 +10,71 @@ from torch_scatter import scatter
 import logging
 
 class BFS(Algorithm):
-    def __init__(self, Graph, source=0) -> None:
-        super().__init__(Graph)
+    def __init__(self, row_ptr, columns, source=0) -> None:
+        # super().__init__(Graph)
+        self.row_ptr = row_ptr
+        self.columns = columns
+        self.degrees = self.row_ptr[1:] - self.row_ptr[:-1]
         self.source = source
         self.INF = 10000
+        self.device = 'cuda:0'
+        self.vertices = torch.arange(len(self.row_ptr) - 1, dtype=torch.int64, device=self.device)
 
-    def initData(self):        
-        print('INF', self.INF)
-        self.vertexData = torch.ones(self.graph.numVertices, dtype=torch.float32, device=self.device()) * self.INF
+        self.vertexData = torch.ones(len(self.row_ptr) - 1, dtype=torch.float32, device=self.device) * self.INF
         self.vertexData[self.source] = 0
 
-        self.actMask = torch.zeros(self.graph.numVertices, dtype=torch.bool, device=self.device())
+
+        self.actMask = torch.zeros(len(self.row_ptr) - 1, dtype=torch.bool, device=self.device)
+        self.actMask[self.source] = 1
+        # self.graph = Graph
+    def initData(self):        
+        print('INF', self.INF)
+        self.vertexData = torch.ones(len(self.row_ptr) - 1, dtype=torch.float32, device=self.device) * self.INF
+        self.vertexData[self.source] = 0
+
+        self.actMask = torch.zeros(len(self.row_ptr) - 1, dtype=torch.bool, device=self.device)
         self.actMask[self.source] = 1
 
-        self.modeThreshold = self.graph.numEdges // 20
+        self.modeThreshold = len(self.columns) // 20
         self.iteration = 0
-    
+
+        # used for compile
+        self.index = torch.arange(len(self.row_ptr) - 1, dtype=torch.int64, device=self.device).repeat_interleave(self.degrees)
     def vertexSelect(self):
         # add computation mode change
 
         # the num of edges need to be processed
-        numegdestoprocess = torch.sum(self.graph.outDegrees()[self.actMask])
-
+        # numegdestoprocess = torch.sum(self.graph.outDegrees()[self.actMask])
+        numegdestoprocess = torch.sum(self.degrees[self.actMask])
         if numegdestoprocess < self.modeThreshold:
             logging.info('switch to push mode')
-            selectedVertices = torch.masked_select(self.graph.vertices, self.actMask)
+            selectedVertices = torch.masked_select(self.vertices, self.actMask)
 
         else:
-            selectedVertices = self.graph.vertices
+            selectedVertices = self.vertices
             logging.info('switch to pull mode')
         # selectedVertices = torch.masked_select(self.graph.vertices, self.actMask)
         return selectedVertices
     
     def neighborSelect(self, vertices=None):
         # pull mode
-        if(len(vertices) == len(self.graph.vertices)):
-            return self.graph.columns
-        
+        if len(vertices) == len(self.row_ptr) - 1:
+            return self.columns
         # push mode
-        starts = torch.index_select(self.graph.row_ptr, 0, vertices)
-        ends = torch.index_select(self.graph.row_ptr, 0, vertices + 1)
+        starts = torch.index_select(self.row_ptr, 0, vertices)
+        ends = torch.index_select(self.row_ptr, 0, vertices + 1)
         selectedNeighborsIndex = multi_arange(starts, ends)
-        selectedNeighbors = torch.index_select(self.graph.columns, 0, selectedNeighborsIndex)
+        selectedNeighbors = torch.index_select(self.columns, 0, selectedNeighborsIndex)
 
         return selectedNeighbors
     
     def reconstruct(self, vertices=None, neighbors=None):
 
-        if len(vertices) == len(self.graph.vertices):
-            subgraph = self.graph
+        if len(vertices) == len(self.row_ptr) - 1:
+            subgraph = CSRGraph(self.row_ptr, self.columns)
         else:
-            row_ptr = torch.cumsum(self.graph.outDegrees()[vertices], 0)
-            row_ptr = torch.cat([torch.tensor([0], device=self.device()), row_ptr], 0)
+            row_ptr = torch.cumsum(self.degrees[vertices], 0)
+            row_ptr = torch.cat([torch.tensor([0], device=self.device), row_ptr], 0)
             columns = neighbors
             subgraph = CSRGraph(row_ptr, columns, vertices=vertices)
 
@@ -72,18 +85,20 @@ class BFS(Algorithm):
         aggData: |aggData| = |subgraph.vertices| the value of cossponding vertices send to its neighbors
         """
         
-        if len(subgraph.vertices) == len(self.graph.vertices): # pull mode
-            groupID = self.graph.row_ptr
+        if len(subgraph.vertices) == len(self.row_ptr) - 1: # pull mode
+            groupID = self.row_ptr
             groupID = groupID.to(dtype=torch.int64)
-            groupData = torch.index_select(aggData, 0, subgraph.columns)
-            aggRes = segment_csr(groupData, groupID, reduce='min')
+            groupData = torch.index_select(aggData, 0, self.columns)
+            # aggRes = segment_csr(groupData, groupID, reduce='min')
 
+            # scatter_reduce is used for compilation
+            aggRes = self.vertexData.scatter_reduce(0, self.index, groupData, reduce='amin')
         else: # push mode
             groupData = torch.index_select(aggData, 0, subgraph.vertices).repeat_interleave(subgraph.outDegrees())
             groupID = subgraph.columns
             groupID = groupID.to(dtype=torch.int64)
-            aggRes = scatter(groupData, groupID, dim_size=self.graph.numVertices, reduce='min')
-            aggRes = torch.where(aggRes == 0, torch.tensor(self.INF, device=self.device(), dtype=torch.float32), aggRes)
+            aggRes = scatter(groupData, groupID, dim_size=len(self.row_ptr) - 1, reduce='min')
+            aggRes = torch.where(aggRes == 0, torch.tensor(self.INF, device=self.device, dtype=torch.float32), aggRes)
 
         return aggRes
     
