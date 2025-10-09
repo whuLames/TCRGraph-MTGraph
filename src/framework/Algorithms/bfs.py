@@ -40,6 +40,7 @@ class BFS(Algorithm):
 
         # used for compile
         self.index = torch.arange(len(self.row_ptr) - 1, dtype=torch.int64, device=self.device).repeat_interleave(self.degrees)
+   
     def vertexSelect(self):
         # add computation mode change
 
@@ -60,6 +61,7 @@ class BFS(Algorithm):
         # pull mode
         if len(vertices) == len(self.row_ptr) - 1:
             return self.columns
+        
         # push mode
         starts = torch.index_select(self.row_ptr, 0, vertices)
         ends = torch.index_select(self.row_ptr, 0, vertices + 1)
@@ -88,11 +90,19 @@ class BFS(Algorithm):
         if len(subgraph.vertices) == len(self.row_ptr) - 1: # pull mode
             groupID = self.row_ptr
             groupID = groupID.to(dtype=torch.int64)
-            groupData = torch.index_select(aggData, 0, self.columns)
-            # aggRes = segment_csr(groupData, groupID, reduce='min')
+            neighbors = self.columns
+            if self.optimized:
+                from src.framework.Operators.operators import aggregate_warpper
+                aggRes = aggregate_warpper(groupID, neighbors, aggData)
+            else :
+                groupData = torch.index_select(aggData, 0, neighbors)
+                aggRes = segment_csr(groupData, groupID, reduce='min')
+                
+            # groupData = torch.index_select(aggData, 0, self.columns)
+            # # aggRes = segment_csr(groupData, groupID, reduce='min')
 
-            # scatter_reduce is used for compilation
-            aggRes = self.vertexData.scatter_reduce(0, self.index, groupData, reduce='amin')
+            # # scatter_reduce is used for compilation
+            # aggRes = self.vertexData.scatter_reduce(0, self.index, groupData, reduce='amin')
         else: # push mode
             groupData = torch.index_select(aggData, 0, subgraph.vertices).repeat_interleave(subgraph.outDegrees())
             groupID = subgraph.columns

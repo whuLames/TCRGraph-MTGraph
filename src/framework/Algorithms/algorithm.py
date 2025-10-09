@@ -10,7 +10,7 @@ sys.path.append('/root/Project/TCRGraph/')
 from src.graph.Graph import Graph   
 
 class Algorithm(abc.ABC):
-    def __init__(self, Graph: Graph) -> None:
+    def __init__(self, Graph: Graph, optimized: bool=False) -> None:
         super().__init__()
         self.graph = Graph
         self.device = self.graph.device
@@ -19,6 +19,7 @@ class Algorithm(abc.ABC):
         self.vertexData = None
         self.actMask = None
 
+        self.optimized = optimized # whether use the optimized aggregation kernel
     @abc.abstractmethod
     def initData(self):
         """
@@ -68,14 +69,14 @@ class Algorithm(abc.ABC):
     @abc.abstractmethod
     def Prepare(self):
         """
-        准备数据
+        tensorized the subgraph for computation
         """
         pass
     
     @abc.abstractmethod
     def Compute(self, subgraph):
         """
-        计算
+        do computation on the extracted subgrapj
         """
         pass
 

@@ -1,6 +1,6 @@
 import logging.config
 import sys
-sys.path.append('/root/Project/TCRGraph/')
+sys.path.append('/data/coding/TCRGraph/')
 
 from src.framework.Context.basecontext import BaseContext
 from src.framework.Algorithms.pr import PR
@@ -44,7 +44,7 @@ if __name__ == '__main__':
     start = time.time()
     res = context.run()
     end = time.time()
-    logging.info(f'PageRank time: {end - start}  one iteration time: {(end - start) / maxIter}')
 
+    logging.info(f'PageRank time: {end - start}  one iteration time: {(end - start) / maxIter}')
     logging.info(f'PageRank result: {torch.sum(res)}')
 

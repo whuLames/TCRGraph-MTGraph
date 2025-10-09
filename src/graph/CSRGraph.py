@@ -2,7 +2,7 @@
 CSRGraph defination
 """
 import sys
-sys.path.append('/root/Project/TCRGraph/')
+sys.path.append('/data/coding/TCRGraph/')
 
 # from Graph import Graph
 from src.graph.Graph import Graph

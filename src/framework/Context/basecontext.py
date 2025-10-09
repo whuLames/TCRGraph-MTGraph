@@ -1,6 +1,11 @@
+"""
+The base and core computation strategy for TGraph with the support for switch 
+between push and pull.
+"""
+
 import torch
 import sys
-sys.path.append('/root/Project/TCRGraph/')
+sys.path.append('/data/coding/TCRGraph/')
 
 from src.framework.Algorithms.algorithm import Algorithm
 # from ..Algorithms.algorithm import Algorithm

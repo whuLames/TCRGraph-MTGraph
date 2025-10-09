@@ -24,6 +24,7 @@ def bfs(row_ptr, columns):
     unreachverticesNum = torch.sum(unreachMask)
     logging.info(f'unreachverticesNum: {unreachverticesNum}, reachverticesNum: {graph.numVertices - unreachverticesNum}')
     return res
+
 if __name__ == '__main__':
     os.environ['CUDA_LAUNCH_BLOCKING'] = '1'
     parser = argparse.ArgumentParser(description='BFS')
