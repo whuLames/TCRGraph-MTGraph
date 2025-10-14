@@ -2,6 +2,7 @@ import logging.config
 import sys
 sys.path.append('/root/Project/TCRGraph/')
 sys.path.append('/home/easyai/SIGMOD/TGraph/')
+sys.path.append('/data/coding/TCRGraph/')
 
 from src.framework.Context.basecontext import BaseContext
 from src.framework.Algorithms.bfs import BFS

@@ -1,6 +1,7 @@
 import numpy
 import torch
 from extension import opt_segment_reduce
+
 def multi_arange(starts, ends):
     """
     merge multiple ranges which represents the neighbors belonging to the same vertices into one tensor efficiently
@@ -42,6 +43,9 @@ def aggregate_warpper(groupID, neighbors, aggData):
     """
     vertexNumEachThread = 32 # can be adjusted
     numThread, threadMap, threadStart = get_balancedMap(groupID, vertexNumEachThread)
+    print("numThread:", numThread)
+    print("threadMap:", threadMap)
+    print("threadStart:", threadStart)
     aggRes = opt_segment_reduce(groupID, neighbors, aggData, threadMap, threadStart, numThread, vertexNumEachThread)
     return aggRes
 

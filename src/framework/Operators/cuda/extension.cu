@@ -15,9 +15,12 @@ torch::Tensor add_cuda(torch::Tensor input1, torch::Tensor input2) {
     return output;
 }
 
-__global__ void opt_segment_reduce_kernel(int* rowPtr, int* columns, float* aggData, float* aggRes, int* threadMap, int* threadStart, int numThread, int vertexNumEachThread)
+__global__ void opt_segment_reduce_kernel(int* rowPtr, int* columns, int* aggData, int* aggRes, int* threadMap, int* threadStart, int numThread, int vertexNumEachThread)
 {
-    """
+    /*
+    Since the `atomicAdd` operator only support the unsigned long long data type, for min reduce, we currently only support
+    the int data type, and the support for float type can be support easily.
+
     The optimized implementation for `segment_csr` operator provided by torch_scatter for pull aggregation, where the elements need to be aggregated is stored continuounsly. 
     It can assign different thread counts for different segment reduce for better performance.
 
@@ -27,7 +30,7 @@ __global__ void opt_segment_reduce_kernel(int* rowPtr, int* columns, float* aggD
     threadStart: The record of the first computation thread for each vertex(The number of processed elements of the first thread will less than the 'vertexNumEachThread')
     numThread: The number of all computation threads
     vertexNumEachThread: The processed element number by each thread
-    """
+    */
 
     int tid = blockIdx.x * blockDim.x + threadIdx.x;
     
@@ -49,13 +52,18 @@ __global__ void opt_segment_reduce_kernel(int* rowPtr, int* columns, float* aggD
             end = start + vertexNumEachThread;
         }
 
-        float reduceRes = 0.0;
+        // float reduceRes = 0.0;
+        int reduceRes = 0x3f3f3f3f;
+        // int reduceRes = 0x3f3f3f3f;
+        // printf("node %d reduceRes %d \n", node, reduceRes);
         while(start < end)
         {
-            reduceRes = min(reduceRes, aggData[columns[start]] + 1);
+            // printf("node %d, index %d, data %d \n", node, start, aggData[columns[start]]);
+            reduceRes = min(reduceRes, aggData[columns[start]]);
             start++;
         }
-        atomicMin(&aggData[node], reduceRes);
+        // printf("node: %d aggRes: %d \n", node, aggRes[node]);
+        atomicMin(&aggRes[node], reduceRes);
     }
 }
 
@@ -91,7 +99,7 @@ __global__ void opt_segment_reduce_kernel(int* rowPtr, int* columns, float* aggD
 //     }
 // }
 
-void opt_segment_reduce_cuda(torch::Tensor rowPtr, torch::Tensor columns, torch::Tensor aggData, torch::Tensor threadMap, torch::Tensor threadStart, int numThread, int vertexNumEachThread)
+torch::Tensor opt_segment_reduce_cuda(torch::Tensor rowPtr, torch::Tensor columns, torch::Tensor aggData, torch::Tensor threadMap, torch::Tensor threadStart, int numThread, int vertexNumEachThread)
 {
     /*
     1. Kernel fusion for `index_select` and `segment_csr`
@@ -100,13 +108,14 @@ void opt_segment_reduce_cuda(torch::Tensor rowPtr, torch::Tensor columns, torch:
 
     // torch::Tensor aggRes, torch::Tensor threadMap, torch::Tensor thread_start, int num_thread, int vertexNumEachThread
     
-    int num = num_thread;
-    auto aggRes = torch::empty_like(aggData);
-    opt_segment_reduce_kernel<<<(num + 255) / 256, 256>>>(rowPtr.data_ptr<int>(), columns.data_ptr<int>(), aggData.data_ptr<float>(), aggRes.data_ptr<float>(), threadMap.data_ptr<int>(), threadStart.data_ptr<int>(), numThread, vertexNumEachThread);
+    int num = numThread;
+    int inf = 0x3f3f3f3f;
+    auto aggRes = torch::ones_like(aggData, torch::dtype(torch::kInt32)) * inf;
+    opt_segment_reduce_kernel<<<(num + 255) / 256, 256>>>(rowPtr.data_ptr<int>(), columns.data_ptr<int>(), aggData.data_ptr<int>(), aggRes.data_ptr<int>(), threadMap.data_ptr<int>(), threadStart.data_ptr<int>(), numThread, vertexNumEachThread);
     return aggRes;
 }
 
 PYBIND11_MODULE(extension, m) {
     m.def("add", &add_cuda, "The tested function: Add two one-dimention tensors");
-    m.def("opt_segment_reduce", &opt_segment_reduce_cuda, "The optimized implementation for segment_reduce")
+    m.def("opt_segment_reduce", &opt_segment_reduce_cuda, "The optimized implementation for segment_reduce");
 }
