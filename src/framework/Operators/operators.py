@@ -1,6 +1,6 @@
 import numpy
 import torch
-from extension import opt_segment_reduce
+from extension import opt_segment_min_reduce, opt_segment_sum_reduce
 
 def multi_arange(starts, ends):
     """
@@ -41,11 +41,28 @@ def aggregate_warpper(groupID, neighbors, aggData):
     aggregate_warpper is the python function warpper for the optimized aggregated implementation,
     and we use aggData rather than groupData as Input for kernel fusion(groupData can be obtained from aggData by `index_select` operator).
     """
-    vertexNumEachThread = 32 # can be adjusted
+    vertexNumEachThread = 16 # can be adjusted
+    import time
+    torch.cuda.synchronize()
+    t1 = time.time()
     numThread, threadMap, threadStart = get_balancedMap(groupID, vertexNumEachThread)
-    print("numThread:", numThread)
-    print("threadMap:", threadMap)
-    print("threadStart:", threadStart)
-    aggRes = opt_segment_reduce(groupID, neighbors, aggData, threadMap, threadStart, numThread, vertexNumEachThread)
-    return aggRes
+    torch.cuda.synchronize()
+    t2 = time.time()
+    print(f"get_balancedMap Time taken: {t2 - t1} seconds")
+    
+    # print("numThread:", numThread)
+    # print("threadMap:", threadMap)
+    # print("threadStart:", threadStart
+    torch.cuda.synchronize()
+    t1 = time.time()
+    if aggData.dtype == torch.float32:
+        aggRes = opt_segment_sum_reduce(groupID, neighbors, aggData, threadMap, threadStart, numThread, vertexNumEachThread)
+    elif aggData.dtype == torch.int32:
+        aggRes = opt_segment_min_reduce(groupID, neighbors, aggData, threadMap, threadStart, numThread, vertexNumEachThread)
+    else:
+        raise ValueError(f"Unsupported data type: {aggData.dtype}")
+    torch.cuda.synchronize()
+    t2 = time.time()
+    
+    return aggRes, t2 - t1
 
