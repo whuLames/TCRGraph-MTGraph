@@ -10,8 +10,8 @@ import numpy as np
 import os
 import time
 
-import mpi4py
-from mpi4py import MPI
+# import mpi4py
+# from mpi4py import MPI
 
 def readGraphBinary(path):
     vlistPath = os.path.join(path, 'csr_vlist.bin')
@@ -112,9 +112,135 @@ def main(tensor_len):
     rank, ws = setup()
     nccl_test(rank, ws, tensor_len)
 
+
+def read_data(path, is_weighted=False, is_long=False):
+    path_v = path + "csr_vlist.bin"
+    path_e = path + "csr_elist.bin"
+
+    row_ptr = None
+    columns = None
+    weights = None
+
+    if is_long:
+        row_ptr = np.fromfile(path_v, dtype=np.int64)
+    else:
+        row_ptr = np.fromfile(path_v, dtype=np.int32)
+
+    columns = np.fromfile(path_e, dtype=np.int32)
+
+    if is_weighted:
+        weights = np.fromfile(path_e, dtype=np.float32)
+
+    row_ptr = torch.from_numpy(row_ptr)
+    columns = torch.from_numpy(columns)
+    if is_weighted:
+        weights = torch.from_numpy(weights)
+
+    if is_weighted:
+        return row_ptr, columns, weights
+
+    return row_ptr, columns
+
+def get_partition(row_ptr, columns, partition_num: int):
+
+    row_ptr = row_ptr.to(torch.long)
+    degrees = torch.diff(row_ptr)
+    degrees = degrees.to(torch.long)
+    degrees_ptr = row_ptr[1:] - row_ptr[:-1]
+    mask = degrees_ptr == degrees
+    
+    degrees_sum = torch.cumsum(degrees, dim=0, dtype=torch.int64)
+    all_sum = degrees_sum[-1]
+
+    partition_size = all_sum // partition_num
+    target_sizes = [i * partition_size for i in range(1, partition_num)]
+    target_sizes = torch.tensor(target_sizes, dtype=torch.int64)
+    indexs = torch.searchsorted(degrees_sum, target_sizes)
+    vertex_begin_idx = [0]
+    
+    for i in range(partition_num - 1):
+        vertex_begin_idx.append(indexs[i] + 1)
+
+    vertex_begin_idx.append(len(degrees))
+    vertex_begin_idx = torch.tensor(vertex_begin_idx, dtype=torch.int64)
+
+    parts_row_ptr = []
+    parts_columns = []
+
+    for i in range(partition_num):
+        part_degrees = degrees[vertex_begin_idx[i]:vertex_begin_idx[i + 1]]
+        part_row_ptr = torch.cumsum(part_degrees, dim=0)
+        part_row_ptr = torch.cat([torch.tensor([0], dtype=torch.int64), part_row_ptr])
+        
+        col_begin = row_ptr[vertex_begin_idx[i]]
+        col_end = row_ptr[vertex_begin_idx[i + 1]]
+        part_columns = columns[col_begin : col_end]
+        
+
+        part_row_ptr = part_row_ptr.to(torch.int32)
+        part_columns = part_columns.to(torch.int32)
+        parts_row_ptr.append(part_row_ptr)
+        parts_columns.append(part_columns)
+    
+    return parts_row_ptr, parts_columns, vertex_begin_idx
+
+def pr_simulate(path, n):
+    """
+    暂时不考虑deads nodes
+    """
+    row_ptr, columns = read_data(path, is_long=False)
+    print("Graph Read Done")
+
+    parts_row_ptr, parts_columns, vertex_begin_idx = get_partition(row_ptr, columns, n)
+    print("Graph Partition Done")
+
+    vNum = len(row_ptr) - 1
+    eNum = len(columns)
+    print(f"vNum: {vNum} eNum: {eNum}")
+
+    vertex_data = torch.ones(vNum, dtype=torch.float32, device='cuda')
+    degrees = torch.diff(row_ptr)
+    degrees = degrees.to('cuda')
+    # warm up 
+    for _ in range(3):
+        aggData = vertex_data / degrees
+        aggRes = torch.zeros(vNum, dtype=torch.float32, device='cuda')
+
+        for i in range(len(parts_row_ptr)):
+            # aggRes += aggregate_warpper(parts_row_ptr[i], columns[i], aggData)
+            part_row_ptr = parts_row_ptr[i].to('cuda')
+            part_columns = parts_columns[i].to('cuda')
+            aggregate_warpper(part_row_ptr, part_columns, aggData)
+            print(i)
+        vertex_data = aggRes * 0.85 + 0.15 * vNum
+    
+    
+    for i in range(len(parts_row_ptr)):
+        part_row_ptr = parts_row_ptr[i].cuda()
+        part_columns = parts_columns[i].cuda()
+        all_waste = 0
+        torch.cuda.synchronize()
+        t1 = time.time()
+
+        for _ in range(10):
+            _, waste = aggregate_warpper(part_row_ptr, part_columns, vertex_data)
+            all_waste += waste
+        torch.cuda.synchronize()
+        t2 = time.time()
+        real_time = t2 - t1 - all_waste
+        print(f"subgraph {i} all time: {real_time}, average iteration time: {real_time / 10}")
+
+    
+
 if __name__ == '__main__':
-    # import sys
-    # path = sys.argv[1]
+    import sys
+    path = sys.argv[1]
+    n = int(sys.argv[2])
+
     # pr_single_test(path)
-    tensor_len = 10000000
-    main(tensor_len)
+    # tensor_len = 10000000
+    # main(tensor_len)
+    # pr_single_test(path)
+
+    pr_simulate(path, n)
+    
