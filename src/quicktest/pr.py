@@ -10,6 +10,9 @@ import numpy as np
 import os
 import time
 
+import mpi4py
+from mpi4py import MPI
+
 def readGraphBinary(path):
     vlistPath = os.path.join(path, 'csr_vlist.bin')
     elistPath = os.path.join(path, 'csr_elist.bin')
@@ -44,7 +47,7 @@ def pr_multi_test(path):
 def nccl_test(path):
     pass
 
-def nccl_test(path, world_size=2, tensor_len=1000000):
+def nccl_test(rank, world_size, tensor_len=1000000):
     """
     NCCL allreduce communication benchmark.
     Args:
@@ -58,16 +61,16 @@ def nccl_test(path, world_size=2, tensor_len=1000000):
     import os
 
     # Rank/WorldSize via Distributed Env
-    if "RANK" in os.environ:
-        rank = int(os.environ["RANK"])
-    elif "SLURM_PROCID" in os.environ:
-        # For slurm based jobs
-        rank = int(os.environ["SLURM_PROCID"])
-    else:
-        rank = 0
+    # if "RANK" in os.environ:
+    #     rank = int(os.environ["RANK"])
+    # elif "SLURM_PROCID" in os.environ:
+    #     # For slurm based jobs
+    #     rank = int(os.environ["SLURM_PROCID"])
+    # else:
+    #     rank = 0
 
-    if "WORLD_SIZE" in os.environ:
-        world_size = int(os.environ["WORLD_SIZE"])
+    # if "WORLD_SIZE" in os.environ:
+    #     world_size = int(os.environ["WORLD_SIZE"])
 
     if 'MASTER_ADDR' not in os.environ:
         os.environ['MASTER_ADDR'] = '127.0.0.1'
@@ -98,10 +101,20 @@ def nccl_test(path, world_size=2, tensor_len=1000000):
 
     dist.destroy_process_group()
 
+def setup():
+    comm = MPI.COMM_WORLD
+    rank = comm.Get_rank()
+    world_size = comm.Get_size()
 
+    return rank, world_size
+
+def main(tensor_len):
+    rank, ws = setup()
+    nccl_test(rank, ws, tensor_len)
 
 if __name__ == '__main__':
-    import sys
-    path = sys.argv[1]
-    pr_single_test(path)
-
+    # import sys
+    # path = sys.argv[1]
+    # pr_single_test(path)
+    tensor_len = 10000000
+    main(tensor_len)
