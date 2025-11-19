@@ -10,8 +10,10 @@ def readGraphBinary(path):
     columns = torch.from_numpy(np.fromfile(elistPath, dtype=np.int32))
     return row_ptr, columns
 
-def get_partition(row_ptr, columns, partition_num: int):
-
+def EBP(row_ptr, columns, partition_num: int):
+    """
+    Edge Balanced Partition
+    """
     row_ptr = row_ptr.to(torch.long)
     degrees = torch.diff(row_ptr)
     degrees = degrees.to(torch.long)
