@@ -1,0 +1,114 @@
+========================================
+MPI P2P Graph Communication Benchmark
+========================================
+Test Date: Thu Jan 15 12:41:42 UTC 2026
+Graph Data Directory: /root/Project/GraphData/csrdata
+GPU Range: 2 - 8
+Number of Graphs: 5
+
+Graph Datasets:
+  - cit-Patents
+  - soc-sinaweibo
+  - soc-twitter
+  - uk-2005
+  - webbase-2001
+
+========================================
+Testing with 2 GPU(s)
+========================================
+
+  Testing graph: cit-Patents
+  Graph path: /root/Project/GraphData/csrdata/cit-Patents
+  [FAILED]
+  Error occurred during execution. Check benchmark_log_20260115_124142.txt for details.
+    the variable OMPI_ALLOW_RUN_AS_ROOT=1 to indicate the desire to override this
+    protection, and OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 to confirm the choice and
+    add one more layer of certainty that you want to do so.
+    We reiterate our advice against doing so - please proceed at your own risk.
+    --------------------------------------------------------------------------
+
+  Testing graph: soc-sinaweibo
+  Graph path: /root/Project/GraphData/csrdata/soc-sinaweibo
+  [FAILED]
+  Error occurred during execution. Check benchmark_log_20260115_124142.txt for details.
+    the variable OMPI_ALLOW_RUN_AS_ROOT=1 to indicate the desire to override this
+    protection, and OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 to confirm the choice and
+    add one more layer of certainty that you want to do so.
+    We reiterate our advice against doing so - please proceed at your own risk.
+    --------------------------------------------------------------------------
+
+  Testing graph: soc-twitter
+  Graph path: /root/Project/GraphData/csrdata/soc-twitter
+  [FAILED]
+  Error occurred during execution. Check benchmark_log_20260115_124142.txt for details.
+    the variable OMPI_ALLOW_RUN_AS_ROOT=1 to indicate the desire to override this
+    protection, and OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 to confirm the choice and
+    add one more layer of certainty that you want to do so.
+    We reiterate our advice against doing so - please proceed at your own risk.
+    --------------------------------------------------------------------------
+
+  Testing graph: uk-2005
+  Graph path: /root/Project/GraphData/csrdata/uk-2005
+  [FAILED]
+  Error occurred during execution. Check benchmark_log_20260115_124142.txt for details.
+    the variable OMPI_ALLOW_RUN_AS_ROOT=1 to indicate the desire to override this
+    protection, and OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 to confirm the choice and
+    add one more layer of certainty that you want to do so.
+    We reiterate our advice against doing so - please proceed at your own risk.
+    --------------------------------------------------------------------------
+
+  Testing graph: webbase-2001
+  Graph path: /root/Project/GraphData/csrdata/webbase-2001
+  [FAILED]
+  Error occurred during execution. Check benchmark_log_20260115_124142.txt for details.
+    the variable OMPI_ALLOW_RUN_AS_ROOT=1 to indicate the desire to override this
+    protection, and OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 to confirm the choice and
+    add one more layer of certainty that you want to do so.
+    We reiterate our advice against doing so - please proceed at your own risk.
+    --------------------------------------------------------------------------
+
+
+========================================
+Testing with 3 GPU(s)
+========================================
+
+  Testing graph: cit-Patents
+  Graph path: /root/Project/GraphData/csrdata/cit-Patents
+  [FAILED]
+  Error occurred during execution. Check benchmark_log_20260115_124142.txt for details.
+    the variable OMPI_ALLOW_RUN_AS_ROOT=1 to indicate the desire to override this
+    protection, and OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 to confirm the choice and
+    add one more layer of certainty that you want to do so.
+    We reiterate our advice against doing so - please proceed at your own risk.
+    --------------------------------------------------------------------------
+
+  Testing graph: soc-sinaweibo
+  Graph path: /root/Project/GraphData/csrdata/soc-sinaweibo
+  [FAILED]
+  Error occurred during execution. Check benchmark_log_20260115_124142.txt for details.
+    the variable OMPI_ALLOW_RUN_AS_ROOT=1 to indicate the desire to override this
+    protection, and OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 to confirm the choice and
+    add one more layer of certainty that you want to do so.
+    We reiterate our advice against doing so - please proceed at your own risk.
+    --------------------------------------------------------------------------
+
+  Testing graph: soc-twitter
+  Graph path: /root/Project/GraphData/csrdata/soc-twitter
+  [FAILED]
+  Error occurred during execution. Check benchmark_log_20260115_124142.txt for details.
+    the variable OMPI_ALLOW_RUN_AS_ROOT=1 to indicate the desire to override this
+    protection, and OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 to confirm the choice and
+    add one more layer of certainty that you want to do so.
+    We reiterate our advice against doing so - please proceed at your own risk.
+    --------------------------------------------------------------------------
+
+  Testing graph: uk-2005
+  Graph path: /root/Project/GraphData/csrdata/uk-2005
+  [FAILED]
+  Error occurred during execution. Check benchmark_log_20260115_124142.txt for details.
+    the variable OMPI_ALLOW_RUN_AS_ROOT=1 to indicate the desire to override this
+    protection, and OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 to confirm the choice and
+    add one more layer of certainty that you want to do so.
+    We reiterate our advice against doing so - please proceed at your own risk.
+    --------------------------------------------------------------------------
+

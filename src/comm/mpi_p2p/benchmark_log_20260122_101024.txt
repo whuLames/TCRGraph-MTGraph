@@ -1,0 +1,2380 @@
+========================================
+Testing with 2 GPU(s)
+========================================
+
+  Testing graph: cit-Patents
+  Graph path: /root/Project/GraphData/csrdata/cit-Patents
+row_ptr: 3774769 columns: 33037895
+num_vertices: 3774768 num_edges: 33037895
+get degrees !
+The vertex in 1 subgraph is 1293288 
+The Global Message Count: 2852603
+rank 0 needs to receive 1087849 elements (id+attr pairs), needs to send 1764754 elements (id+attr pairs)
+rank 1 needs to receive 1764754 elements (id+attr pairs), needs to send 1087849 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  
+rank0       0 1764754 
+rank1  1087849      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 0
+  rank 1 -> GPU 2
+========================================
+
+[Rank 1] 使用 GPU 2
+使用 2 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 0
+get degrees !
+The vertex in 1 subgraph is 1293288 
+构建子图...
+子图构建完成：局部顶点数=3774768, 线程数=2767143
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              0.506 ms
+步骤2 - 计算时间（总计）:       1.304 ms
+  ├─ 更新接收数据 (index_scatter): 0.031 ms
+  └─ 聚合计算 (opt_segment_sum):   1.274 ms
+步骤3 - 分配聚合结果时间:       0.044 ms
+总时间:                        1.854 ms
+通讯带宽:                      45.12 GB/s
+========================================
+
+  Testing graph: soc-sinaweibo
+  Graph path: /root/Project/GraphData/csrdata/soc-sinaweibo
+row_ptr: 58655850 columns: 522642142
+num_vertices: 58655849 num_edges: 522642142
+get degrees !
+The vertex in 1 subgraph is 58157745 
+The Global Message Count: 57092076
+rank 0 needs to receive 56876068 elements (id+attr pairs), needs to send 216008 elements (id+attr pairs)
+rank 1 needs to receive 216008 elements (id+attr pairs), needs to send 56876068 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  
+rank0       0 216008 
+rank1  56876068      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 0
+  rank 1 -> GPU 2
+========================================
+
+[Rank 1] 使用 GPU 2
+使用 2 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 0
+get degrees !
+The vertex in 1 subgraph is 58157745 
+构建子图...
+子图构建完成：局部顶点数=58655849, 线程数=16649425
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              10.053 ms
+步骤2 - 计算时间（总计）:       43.722 ms
+  ├─ 更新接收数据 (index_scatter): 0.983 ms
+  └─ 聚合计算 (opt_segment_sum):   42.739 ms
+步骤3 - 分配聚合结果时间:       0.017 ms
+总时间:                        53.792 ms
+通讯带宽:                      45.43 GB/s
+========================================
+
+  Testing graph: soc-twitter
+  Graph path: /root/Project/GraphData/csrdata/soc-twitter
+row_ptr: 21297773 columns: 530051618
+num_vertices: 21297772 num_edges: 530051618
+get degrees !
+The vertex in 1 subgraph is 11159884 
+The Global Message Count: 13017088
+rank 0 needs to receive 6246960 elements (id+attr pairs), needs to send 6770128 elements (id+attr pairs)
+rank 1 needs to receive 6770128 elements (id+attr pairs), needs to send 6246960 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  
+rank0       0 6770128 
+rank1  6246960      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 0
+  rank 1 -> GPU 2
+========================================
+
+[Rank 1] 使用 GPU 2
+使用 2 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 0
+get degrees !
+The vertex in 1 subgraph is 11159884 
+构建子图...
+子图构建完成：局部顶点数=21297772, 线程数=24381796
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              1.886 ms
+步骤2 - 计算时间（总计）:       11.040 ms
+  ├─ 更新接收数据 (index_scatter): 0.178 ms
+  └─ 聚合计算 (opt_segment_sum):   10.862 ms
+步骤3 - 分配聚合结果时间:       0.158 ms
+总时间:                        13.084 ms
+通讯带宽:                      55.21 GB/s
+========================================
+
+  Testing graph: uk-2005
+  Graph path: /root/Project/GraphData/csrdata/uk-2005
+row_ptr: 39454464 columns: 1566054250
+num_vertices: 39454463 num_edges: 1566054250
+get degrees !
+The vertex in 1 subgraph is 14954956 
+The Global Message Count: 5084669
+rank 0 needs to receive 2355181 elements (id+attr pairs), needs to send 2729488 elements (id+attr pairs)
+rank 1 needs to receive 2729488 elements (id+attr pairs), needs to send 2355181 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  
+rank0       0 2729488 
+rank1  2355181      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 0
+  rank 1 -> GPU 2
+========================================
+
+使用 2 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 0
+[Rank 1] 使用 GPU 2
+get degrees !
+The vertex in 1 subgraph is 14954956 
+构建子图...
+子图构建完成：局部顶点数=39454463, 线程数=62879942
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              0.751 ms
+步骤2 - 计算时间（总计）:       7.179 ms
+  ├─ 更新接收数据 (index_scatter): 0.085 ms
+  └─ 聚合计算 (opt_segment_sum):   7.093 ms
+步骤3 - 分配聚合结果时间:       0.375 ms
+总时间:                        8.304 ms
+通讯带宽:                      54.18 GB/s
+========================================
+
+  Testing graph: webbase-2001
+  Graph path: /root/Project/GraphData/csrdata/webbase-2001
+row_ptr: 115554442 columns: 1709619522
+num_vertices: 115554441 num_edges: 1709619522
+get degrees !
+The vertex in 1 subgraph is 51772713 
+The Global Message Count: 11538256
+rank 0 needs to receive 5369215 elements (id+attr pairs), needs to send 6169041 elements (id+attr pairs)
+rank 1 needs to receive 6169041 elements (id+attr pairs), needs to send 5369215 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  
+rank0       0 6169041 
+rank1  5369215      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 0
+  rank 1 -> GPU 2
+========================================
+
+使用 2 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 0
+[Rank 1] 使用 GPU 2
+get degrees !
+The vertex in 1 subgraph is 51772713 
+构建子图...
+子图构建完成：局部顶点数=115554441, 线程数=96761091
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              1.693 ms
+步骤2 - 计算时间（总计）:       11.020 ms
+  ├─ 更新接收数据 (index_scatter): 0.257 ms
+  └─ 聚合计算 (opt_segment_sum):   10.763 ms
+步骤3 - 分配聚合结果时间:       1.005 ms
+总时间:                        13.719 ms
+通讯带宽:                      54.52 GB/s
+========================================
+
+
+========================================
+Testing with 3 GPU(s)
+========================================
+
+  Testing graph: cit-Patents
+  Graph path: /root/Project/GraphData/csrdata/cit-Patents
+row_ptr: 3774769 columns: 33037895
+num_vertices: 3774768 num_edges: 33037895
+get degrees !
+The vertex in 2 subgraph is 899910 
+The Global Message Count: 5156809
+rank 0 needs to receive 1276178 elements (id+attr pairs), needs to send 2462835 elements (id+attr pairs)
+rank 1 needs to receive 2164770 elements (id+attr pairs), needs to send 1357421 elements (id+attr pairs)
+rank 2 needs to receive 1715861 elements (id+attr pairs), needs to send 1336553 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  
+rank0       0 1398978 1063857 
+rank1  705417      0 652004 
+rank2  570761 765792      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 0
+  rank 1 -> GPU 2
+  rank 2 -> GPU 7
+========================================
+
+[Rank 1] 使用 GPU 2
+[Rank 2] 使用 GPU 7
+使用 3 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 0
+get degrees !
+The vertex in 2 subgraph is 899910 
+构建子图...
+子图构建完成：局部顶点数=3774768, 线程数=2222896
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              1.400 ms
+步骤2 - 计算时间（总计）:       0.854 ms
+  ├─ 更新接收数据 (index_scatter): 0.037 ms
+  └─ 聚合计算 (opt_segment_sum):   0.817 ms
+步骤3 - 分配聚合结果时间:       0.037 ms
+总时间:                        2.292 ms
+通讯带宽:                      29.46 GB/s
+========================================
+
+  Testing graph: soc-sinaweibo
+  Graph path: /root/Project/GraphData/csrdata/soc-sinaweibo
+row_ptr: 58655850 columns: 522642142
+num_vertices: 58655849 num_edges: 522642142
+get degrees !
+The vertex in 2 subgraph is 42074355 
+The Global Message Count: 70273453
+rank 0 needs to receive 45826987 elements (id+attr pairs), needs to send 303130 elements (id+attr pairs)
+rank 1 needs to receive 24228831 elements (id+attr pairs), needs to send 12878874 elements (id+attr pairs)
+rank 2 needs to receive 217635 elements (id+attr pairs), needs to send 57091449 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  
+rank0       0 211876  91254 
+rank1  12752493      0 126381 
+rank2  33074494 24016955      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 0
+  rank 1 -> GPU 3
+  rank 2 -> GPU 2
+========================================
+
+[Rank 1] 使用 GPU 3
+[Rank 2] 使用 GPU 2
+使用 3 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 0
+get degrees !
+The vertex in 2 subgraph is 42074355 
+构建子图...
+子图构建完成：局部顶点数=58655849, 线程数=11038344
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              26.167 ms
+步骤2 - 计算时间（总计）:       29.357 ms
+  ├─ 更新接收数据 (index_scatter): 1.055 ms
+  └─ 聚合计算 (opt_segment_sum):   28.301 ms
+步骤3 - 分配聚合结果时间:       0.012 ms
+总时间:                        55.536 ms
+通讯带宽:                      21.48 GB/s
+========================================
+
+  Testing graph: soc-twitter
+  Graph path: /root/Project/GraphData/csrdata/soc-twitter
+row_ptr: 21297773 columns: 530051618
+num_vertices: 21297772 num_edges: 530051618
+get degrees !
+The vertex in 2 subgraph is 10781254 
+The Global Message Count: 18004606
+rank 0 needs to receive 6061933 elements (id+attr pairs), needs to send 8465321 elements (id+attr pairs)
+rank 1 needs to receive 5293481 elements (id+attr pairs), needs to send 672642 elements (id+attr pairs)
+rank 2 needs to receive 6649192 elements (id+attr pairs), needs to send 8866643 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  
+rank0       0 2158848 6306473 
+rank1  329923      0 342719 
+rank2  5732010 3134633      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 0
+  rank 1 -> GPU 3
+  rank 2 -> GPU 2
+========================================
+
+[Rank 2] 使用 GPU 2
+使用 3 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 0
+[Rank 1] 使用 GPU 3
+get degrees !
+The vertex in 2 subgraph is 10781254 
+构建子图...
+子图构建完成：局部顶点数=21297772, 线程数=18851755
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              5.496 ms
+步骤2 - 计算时间（总计）:       8.109 ms
+  ├─ 更新接收数据 (index_scatter): 0.178 ms
+  └─ 聚合计算 (opt_segment_sum):   7.931 ms
+步骤3 - 分配聚合结果时间:       0.157 ms
+总时间:                        13.762 ms
+通讯带宽:                      26.21 GB/s
+========================================
+
+  Testing graph: uk-2005
+  Graph path: /root/Project/GraphData/csrdata/uk-2005
+row_ptr: 39454464 columns: 1566054250
+num_vertices: 39454463 num_edges: 1566054250
+get degrees !
+The vertex in 2 subgraph is 8508948 
+The Global Message Count: 7635444
+rank 0 needs to receive 2468148 elements (id+attr pairs), needs to send 2853153 elements (id+attr pairs)
+rank 1 needs to receive 2818446 elements (id+attr pairs), needs to send 2817264 elements (id+attr pairs)
+rank 2 needs to receive 2348850 elements (id+attr pairs), needs to send 1965027 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  
+rank0       0 1717966 1135187 
+rank1  1603601      0 1213663 
+rank2  864547 1100480      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 0
+  rank 1 -> GPU 2
+  rank 2 -> GPU 3
+========================================
+
+使用 3 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 0
+[Rank 2] 使用 GPU 3
+[Rank 1] 使用 GPU 2
+get degrees !
+The vertex in 2 subgraph is 8508948 
+构建子图...
+子图构建完成：局部顶点数=39454463, 线程数=42487185
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              1.543 ms
+步骤2 - 计算时间（总计）:       4.773 ms
+  ├─ 更新接收数据 (index_scatter): 0.104 ms
+  └─ 聚合计算 (opt_segment_sum):   4.669 ms
+步骤3 - 分配聚合结果时间:       0.264 ms
+总时间:                        6.580 ms
+通讯带宽:                      39.60 GB/s
+========================================
+
+  Testing graph: webbase-2001
+  Graph path: /root/Project/GraphData/csrdata/webbase-2001
+row_ptr: 115554442 columns: 1709619522
+num_vertices: 115554441 num_edges: 1709619522
+get degrees !
+The vertex in 2 subgraph is 33642359 
+The Global Message Count: 17314674
+rank 0 needs to receive 5640855 elements (id+attr pairs), needs to send 6042356 elements (id+attr pairs)
+rank 1 needs to receive 5252364 elements (id+attr pairs), needs to send 5720161 elements (id+attr pairs)
+rank 2 needs to receive 6421455 elements (id+attr pairs), needs to send 5552157 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  
+rank0       0 2618099 3424257 
+rank1  2722963      0 2997198 
+rank2  2917892 2634265      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 0
+  rank 1 -> GPU 3
+  rank 2 -> GPU 2
+========================================
+
+[Rank 1] 使用 GPU 3
+[Rank 2] 使用 GPU 2
+使用 3 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 0
+get degrees !
+The vertex in 2 subgraph is 33642359 
+构建子图...
+子图构建完成：局部顶点数=115554441, 线程数=66090055
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              4.067 ms
+步骤2 - 计算时间（总计）:       7.593 ms
+  ├─ 更新接收数据 (index_scatter): 0.322 ms
+  └─ 聚合计算 (opt_segment_sum):   7.271 ms
+步骤3 - 分配聚合结果时间:       0.673 ms
+总时间:                        12.333 ms
+通讯带宽:                      34.06 GB/s
+========================================
+
+
+========================================
+Testing with 4 GPU(s)
+========================================
+
+  Testing graph: cit-Patents
+  Graph path: /root/Project/GraphData/csrdata/cit-Patents
+row_ptr: 3774769 columns: 33037895
+num_vertices: 3774768 num_edges: 33037895
+get degrees !
+The vertex in 3 subgraph is 694258 
+The Global Message Count: 7079567
+rank 0 needs to receive 1354307 elements (id+attr pairs), needs to send 2826193 elements (id+attr pairs)
+rank 1 needs to receive 2132620 elements (id+attr pairs), needs to send 1444182 elements (id+attr pairs)
+rank 2 needs to receive 1952163 elements (id+attr pairs), needs to send 1399204 elements (id+attr pairs)
+rank 3 needs to receive 1640477 elements (id+attr pairs), needs to send 1409988 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  
+rank0       0 1182959 897417 745817 
+rank1  569372      0 467553 407257 
+rank2  416989 494812      0 487403 
+rank3  367946 454849 587193      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 0
+  rank 1 -> GPU 2
+  rank 2 -> GPU 7
+  rank 3 -> GPU 1
+========================================
+
+使用 4 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 0
+[Rank 2] 使用 GPU 7
+[Rank 3] 使用 GPU 1
+[Rank 1] 使用 GPU 2
+get degrees !
+The vertex in 3 subgraph is 694258 
+构建子图...
+子图构建完成：局部顶点数=3774768, 线程数=1939543
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              1.098 ms
+步骤2 - 计算时间（总计）:       0.625 ms
+  ├─ 更新接收数据 (index_scatter): 0.040 ms
+  └─ 聚合计算 (opt_segment_sum):   0.585 ms
+步骤3 - 分配聚合结果时间:       0.034 ms
+总时间:                        1.756 ms
+通讯带宽:                      51.59 GB/s
+========================================
+
+  Testing graph: soc-sinaweibo
+  Graph path: /root/Project/GraphData/csrdata/soc-sinaweibo
+row_ptr: 58655850 columns: 522642142
+num_vertices: 58655849 num_edges: 522642142
+get degrees !
+The vertex in 3 subgraph is 32986058 
+The Global Message Count: 84015698
+rank 0 needs to receive 38214310 elements (id+attr pairs), needs to send 423595 elements (id+attr pairs)
+rank 1 needs to receive 41690750 elements (id+attr pairs), needs to send 357962 elements (id+attr pairs)
+rank 2 needs to receive 3895561 elements (id+attr pairs), needs to send 34664253 elements (id+attr pairs)
+rank 3 needs to receive 215077 elements (id+attr pairs), needs to send 48569888 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  
+rank0       0 211928 133199  78468 
+rank1  193130      0  82670  82162 
+rank2  16599756 18010050      0  54447 
+rank3  21421424 23468772 3679692      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 3
+  rank 1 -> GPU 0
+  rank 2 -> GPU 7
+  rank 3 -> GPU 2
+========================================
+
+使用 4 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 3
+[Rank 1] 使用 GPU 0
+[Rank 2] 使用 GPU 7
+[Rank 3] 使用 GPU 2
+get degrees !
+The vertex in 3 subgraph is 32986058 
+构建子图...
+子图构建完成：局部顶点数=58655849, 线程数=8304778
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              28.573 ms
+步骤2 - 计算时间（总计）:       22.009 ms
+  ├─ 更新接收数据 (index_scatter): 0.993 ms
+  └─ 聚合计算 (opt_segment_sum):   21.016 ms
+步骤3 - 分配聚合结果时间:       0.012 ms
+总时间:                        50.594 ms
+通讯带宽:                      23.52 GB/s
+========================================
+
+  Testing graph: soc-twitter
+  Graph path: /root/Project/GraphData/csrdata/soc-twitter
+row_ptr: 21297773 columns: 530051618
+num_vertices: 21297772 num_edges: 530051618
+get degrees !
+The vertex in 3 subgraph is 9511059 
+The Global Message Count: 22879003
+rank 0 needs to receive 5800018 elements (id+attr pairs), needs to send 10088433 elements (id+attr pairs)
+rank 1 needs to receive 3716139 elements (id+attr pairs), needs to send 81180 elements (id+attr pairs)
+rank 2 needs to receive 6470925 elements (id+attr pairs), needs to send 3079426 elements (id+attr pairs)
+rank 3 needs to receive 6891921 elements (id+attr pairs), needs to send 9629964 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  
+rank0       0 1376275 3053753 5658405 
+rank1   27060      0  27061  27059 
+rank2  1133960 739009      0 1206457 
+rank3  4638998 1600855 3390111      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 0
+  rank 1 -> GPU 1
+  rank 2 -> GPU 3
+  rank 3 -> GPU 2
+========================================
+
+[Rank 2] 使用 GPU 3
+使用 4 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 0
+[Rank 3] 使用 GPU 2
+[Rank 1] 使用 GPU 1
+get degrees !
+The vertex in 3 subgraph is 9511059 
+构建子图...
+子图构建完成：局部顶点数=21297772, 线程数=16087057
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              1.987 ms
+步骤2 - 计算时间（总计）:       6.856 ms
+  ├─ 更新接收数据 (index_scatter): 0.170 ms
+  └─ 聚合计算 (opt_segment_sum):   6.686 ms
+步骤3 - 分配聚合结果时间:       0.158 ms
+总时间:                        9.001 ms
+通讯带宽:                      92.11 GB/s
+========================================
+
+  Testing graph: uk-2005
+  Graph path: /root/Project/GraphData/csrdata/uk-2005
+row_ptr: 39454464 columns: 1566054250
+num_vertices: 39454463 num_edges: 1566054250
+get degrees !
+The vertex in 3 subgraph is 5860419 
+The Global Message Count: 10849895
+rank 0 needs to receive 2317125 elements (id+attr pairs), needs to send 2560760 elements (id+attr pairs)
+rank 1 needs to receive 2443249 elements (id+attr pairs), needs to send 2657590 elements (id+attr pairs)
+rank 2 needs to receive 3163331 elements (id+attr pairs), needs to send 3145767 elements (id+attr pairs)
+rank 3 needs to receive 2926190 elements (id+attr pairs), needs to send 2485778 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  
+rank0       0 963594 926918 670248 
+rank1  998703      0 948581 710306 
+rank2  794715 805416      0 1545636 
+rank3  523707 674239 1287832      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 5
+  rank 1 -> GPU 7
+  rank 2 -> GPU 0
+  rank 3 -> GPU 2
+========================================
+
+[Rank 1] 使用 GPU 7
+[Rank 3] 使用 GPU 2
+使用 4 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 5
+[Rank 2] 使用 GPU 0
+get degrees !
+The vertex in 3 subgraph is 5860419 
+构建子图...
+子图构建完成：局部顶点数=39454463, 线程数=32027560
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              1.278 ms
+步骤2 - 计算时间（总计）:       3.730 ms
+  ├─ 更新接收数据 (index_scatter): 0.125 ms
+  └─ 聚合计算 (opt_segment_sum):   3.605 ms
+步骤3 - 分配聚合结果时间:       0.204 ms
+总时间:                        5.212 ms
+通讯带宽:                      67.92 GB/s
+========================================
+
+  Testing graph: webbase-2001
+  Graph path: /root/Project/GraphData/csrdata/webbase-2001
+row_ptr: 115554442 columns: 1709619522
+num_vertices: 115554441 num_edges: 1709619522
+get degrees !
+The vertex in 3 subgraph is 25335181 
+The Global Message Count: 20815983
+rank 0 needs to receive 5222000 elements (id+attr pairs), needs to send 5680039 elements (id+attr pairs)
+rank 1 needs to receive 4396005 elements (id+attr pairs), needs to send 4897283 elements (id+attr pairs)
+rank 2 needs to receive 4944123 elements (id+attr pairs), needs to send 5059809 elements (id+attr pairs)
+rank 3 needs to receive 6253855 elements (id+attr pairs), needs to send 5178852 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  
+rank0       0 1586971 1785605 2307463 
+rank1  1656783      0 1369277 1871223 
+rank2  1700884 1283756      0 2075169 
+rank3  1864333 1525278 1789241      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 0
+  rank 1 -> GPU 1
+  rank 2 -> GPU 3
+  rank 3 -> GPU 2
+========================================
+
+[Rank 1] 使用 GPU 1
+[Rank 2] 使用 GPU 3
+[Rank 3] 使用 GPU 2
+使用 4 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 0
+get degrees !
+The vertex in 3 subgraph is 25335181 
+构建子图...
+子图构建完成：局部顶点数=115554441, 线程数=50379295
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              1.748 ms
+步骤2 - 计算时间（总计）:       5.881 ms
+  ├─ 更新接收数据 (index_scatter): 0.352 ms
+  └─ 聚合计算 (opt_segment_sum):   5.529 ms
+步骤3 - 分配聚合结果时间:       0.523 ms
+总时间:                        8.153 ms
+通讯带宽:                      95.27 GB/s
+========================================
+
+
+========================================
+Testing with 5 GPU(s)
+========================================
+
+  Testing graph: cit-Patents
+  Graph path: /root/Project/GraphData/csrdata/cit-Patents
+row_ptr: 3774769 columns: 33037895
+num_vertices: 3774768 num_edges: 33037895
+get degrees !
+The vertex in 4 subgraph is 567585 
+The Global Message Count: 8716437
+rank 0 needs to receive 1387023 elements (id+attr pairs), needs to send 3052173 elements (id+attr pairs)
+rank 1 needs to receive 2019092 elements (id+attr pairs), needs to send 1447944 elements (id+attr pairs)
+rank 2 needs to receive 1957844 elements (id+attr pairs), needs to send 1404030 elements (id+attr pairs)
+rank 3 needs to receive 1795907 elements (id+attr pairs), needs to send 1398750 elements (id+attr pairs)
+rank 4 needs to receive 1556571 elements (id+attr pairs), needs to send 1413540 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  rank4  
+rank0       0 1026798 802352 657693 565330 
+rank1  485339      0 369312 313776 279517 
+rank2  347231 377327      0 357147 322325 
+rank3  291284 320679 397388      0 389399 
+rank4  263169 294288 388792 467291      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 0
+  rank 1 -> GPU 2
+  rank 2 -> GPU 7
+  rank 3 -> GPU 1
+  rank 4 -> GPU 3
+========================================
+
+[Rank 1] 使用 GPU 2
+[Rank 2] 使用 GPU 7
+[Rank 3] 使用 GPU 1
+[Rank 4] 使用 GPU 3
+使用 5 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 0
+get degrees !
+The vertex in 4 subgraph is 567585 
+构建子图...
+子图构建完成：局部顶点数=3774768, 线程数=1765659
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              1.152 ms
+步骤2 - 计算时间（总计）:       0.481 ms
+  ├─ 更新接收数据 (index_scatter): 0.041 ms
+  └─ 聚合计算 (opt_segment_sum):   0.440 ms
+步骤3 - 分配聚合结果时间:       0.032 ms
+总时间:                        1.665 ms
+通讯带宽:                      60.54 GB/s
+========================================
+
+  Testing graph: soc-sinaweibo
+  Graph path: /root/Project/GraphData/csrdata/soc-sinaweibo
+row_ptr: 58655850 columns: 522642142
+num_vertices: 58655849 num_edges: 522642142
+get degrees !
+The vertex in 4 subgraph is 26549082 
+The Global Message Count: 91167249
+rank 0 needs to receive 33337872 elements (id+attr pairs), needs to send 470920 elements (id+attr pairs)
+rank 1 needs to receive 36896797 elements (id+attr pairs), needs to send 202068 elements (id+attr pairs)
+rank 2 needs to receive 20499160 elements (id+attr pairs), needs to send 10582095 elements (id+attr pairs)
+rank 3 needs to receive 219930 elements (id+attr pairs), needs to send 37567674 elements (id+attr pairs)
+rank 4 needs to receive 213490 elements (id+attr pairs), needs to send 42344492 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  rank4  
+rank0       0 179503 158385  66967  66065 
+rank1   68791      0  53102  40158  40017 
+rank2  4947870 5424413      0 106961 102851 
+rank3  13349356 14669519 9544242      0   4557 
+rank4  14971855 16623362 10743431   5844      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 3
+  rank 1 -> GPU 0
+  rank 2 -> GPU 1
+  rank 3 -> GPU 7
+  rank 4 -> GPU 2
+========================================
+
+使用 5 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 3
+[Rank 2] 使用 GPU 1
+[Rank 3] 使用 GPU 7
+[Rank 4] 使用 GPU 2
+[Rank 1] 使用 GPU 0
+get degrees !
+The vertex in 4 subgraph is 26549082 
+构建子图...
+子图构建完成：局部顶点数=58655849, 线程数=6650967
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              23.918 ms
+步骤2 - 计算时间（总计）:       17.644 ms
+  ├─ 更新接收数据 (index_scatter): 0.919 ms
+  └─ 聚合计算 (opt_segment_sum):   16.725 ms
+步骤3 - 分配聚合结果时间:       0.011 ms
+总时间:                        41.573 ms
+通讯带宽:                      30.49 GB/s
+========================================
+
+  Testing graph: soc-twitter
+  Graph path: /root/Project/GraphData/csrdata/soc-twitter
+row_ptr: 21297773 columns: 530051618
+num_vertices: 21297772 num_edges: 530051618
+get degrees !
+The vertex in 4 subgraph is 8826395 
+The Global Message Count: 26779955
+rank 0 needs to receive 5657079 elements (id+attr pairs), needs to send 11146713 elements (id+attr pairs)
+rank 1 needs to receive 3528124 elements (id+attr pairs), needs to send 137089 elements (id+attr pairs)
+rank 2 needs to receive 3941804 elements (id+attr pairs), needs to send 317163 elements (id+attr pairs)
+rank 3 needs to receive 7798642 elements (id+attr pairs), needs to send 4748101 elements (id+attr pairs)
+rank 4 needs to receive 5854306 elements (id+attr pairs), needs to send 10430889 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  rank4  
+rank0       0 1279674 1434564 4118009 4314466 
+rank1   34377      0  34406  34325  33981 
+rank2   79278  79465      0  79325  79095 
+rank3  1448583 880967 991787      0 1426764 
+rank4  4094841 1288018 1481047 3566983      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 0
+  rank 1 -> GPU 1
+  rank 2 -> GPU 3
+  rank 3 -> GPU 7
+  rank 4 -> GPU 2
+========================================
+
+[Rank 3] 使用 GPU 7
+[Rank 4] 使用 GPU 2
+使用 5 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 0
+[Rank 2] 使用 GPU 3
+[Rank 1] 使用 GPU 1
+get degrees !
+The vertex in 4 subgraph is 8826395 
+构建子图...
+子图构建完成：局部顶点数=21297772, 线程数=14419465
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              4.901 ms
+步骤2 - 计算时间（总计）:       6.253 ms
+  ├─ 更新接收数据 (index_scatter): 0.173 ms
+  └─ 聚合计算 (opt_segment_sum):   6.080 ms
+步骤3 - 分配聚合结果时间:       0.157 ms
+总时间:                        11.310 ms
+通讯带宽:                      43.72 GB/s
+========================================
+
+  Testing graph: uk-2005
+  Graph path: /root/Project/GraphData/csrdata/uk-2005
+row_ptr: 39454464 columns: 1566054250
+num_vertices: 39454463 num_edges: 1566054250
+get degrees !
+The vertex in 4 subgraph is 5400053 
+The Global Message Count: 11886711
+rank 0 needs to receive 2106501 elements (id+attr pairs), needs to send 2298621 elements (id+attr pairs)
+rank 1 needs to receive 2183050 elements (id+attr pairs), needs to send 2241629 elements (id+attr pairs)
+rank 2 needs to receive 2196494 elements (id+attr pairs), needs to send 2242421 elements (id+attr pairs)
+rank 3 needs to receive 2063462 elements (id+attr pairs), needs to send 2831367 elements (id+attr pairs)
+rank 4 needs to receive 3337204 elements (id+attr pairs), needs to send 2272673 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  rank4  
+rank0       0 634412 682414 452468 529327 
+rank1  640077      0 641511 427193 532848 
+rank2  691899 554008      0 427495 569019 
+rank3  373626 373439 378292      0 1706010 
+rank4  400899 621191 494277 756306      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 5
+  rank 1 -> GPU 4
+  rank 2 -> GPU 7
+  rank 3 -> GPU 0
+  rank 4 -> GPU 2
+========================================
+
+[Rank 2] 使用 GPU 7
+[Rank 4] 使用 GPU 2
+使用 5 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 5
+[Rank 1] 使用 GPU 4
+[Rank 3] 使用 GPU 0
+get degrees !
+The vertex in 4 subgraph is 5400053 
+构建子图...
+子图构建完成：局部顶点数=39454463, 线程数=25614761
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              1.332 ms
+步骤2 - 计算时间（总计）:       3.058 ms
+  ├─ 更新接收数据 (index_scatter): 0.131 ms
+  └─ 聚合计算 (opt_segment_sum):   2.927 ms
+步骤3 - 分配聚合结果时间:       0.163 ms
+总时间:                        4.553 ms
+通讯带宽:                      71.41 GB/s
+========================================
+
+  Testing graph: webbase-2001
+  Graph path: /root/Project/GraphData/csrdata/webbase-2001
+row_ptr: 115554442 columns: 1709619522
+num_vertices: 115554441 num_edges: 1709619522
+get degrees !
+The vertex in 4 subgraph is 20501219 
+The Global Message Count: 23427195
+rank 0 needs to receive 4831892 elements (id+attr pairs), needs to send 4943199 elements (id+attr pairs)
+rank 1 needs to receive 3856593 elements (id+attr pairs), needs to send 4550132 elements (id+attr pairs)
+rank 2 needs to receive 4326590 elements (id+attr pairs), needs to send 4361382 elements (id+attr pairs)
+rank 3 needs to receive 4342935 elements (id+attr pairs), needs to send 4726986 elements (id+attr pairs)
+rank 4 needs to receive 6069185 elements (id+attr pairs), needs to send 4845496 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  rank4  
+rank0       0 1077683 1220124 1141556 1503836 
+rank1  1096998      0 894513 960029 1598592 
+rank2  1207001 860405      0 960206 1333770 
+rank3  1188632 884126 1021241      0 1632987 
+rank4  1339261 1034379 1190712 1281144      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 3
+  rank 1 -> GPU 1
+  rank 2 -> GPU 5
+  rank 3 -> GPU 0
+  rank 4 -> GPU 2
+========================================
+
+[Rank 1] 使用 GPU 1
+[Rank 2] 使用 GPU 5
+[Rank 3] 使用 GPU 0
+[Rank 4] 使用 GPU 2
+使用 5 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 3
+get degrees !
+The vertex in 4 subgraph is 20501219 
+构建子图...
+子图构建完成：局部顶点数=115554441, 线程数=40219850
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              4.490 ms
+步骤2 - 计算时间（总计）:       4.836 ms
+  ├─ 更新接收数据 (index_scatter): 0.362 ms
+  └─ 聚合计算 (opt_segment_sum):   4.474 ms
+步骤3 - 分配聚合结果时间:       0.419 ms
+总时间:                        9.745 ms
+通讯带宽:                      41.74 GB/s
+========================================
+
+
+========================================
+Testing with 6 GPU(s)
+========================================
+
+  Testing graph: cit-Patents
+  Graph path: /root/Project/GraphData/csrdata/cit-Patents
+row_ptr: 3774769 columns: 33037895
+num_vertices: 3774768 num_edges: 33037895
+get degrees !
+The vertex in 5 subgraph is 479690 
+The Global Message Count: 10037310
+rank 0 needs to receive 1344867 elements (id+attr pairs), needs to send 3080758 elements (id+attr pairs)
+rank 1 needs to receive 1860793 elements (id+attr pairs), needs to send 1426965 elements (id+attr pairs)
+rank 2 needs to receive 1885430 elements (id+attr pairs), needs to send 1397723 elements (id+attr pairs)
+rank 3 needs to receive 1796289 elements (id+attr pairs), needs to send 1368706 elements (id+attr pairs)
+rank 4 needs to receive 1668405 elements (id+attr pairs), needs to send 1375232 elements (id+attr pairs)
+rank 5 needs to receive 1481526 elements (id+attr pairs), needs to send 1387926 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  rank4  rank5  
+rank0       0 841447 713013 581559 502319 442420 
+rank1  382017      0 322159 267455 238476 216858 
+rank2  307763 319868      0 284449 255742 229901 
+rank3  242703 256491 304240      0 292651 272621 
+rank4  215647 229473 281623 328763      0 319726 
+rank5  196737 213514 264395 334063 379217      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 0
+  rank 1 -> GPU 2
+  rank 2 -> GPU 7
+  rank 3 -> GPU 1
+  rank 4 -> GPU 3
+  rank 5 -> GPU 4
+========================================
+
+[Rank 1] 使用 GPU 2
+[Rank 2] 使用 GPU 7
+[Rank 3] 使用 GPU 1
+[Rank 4] 使用 GPU 3
+[Rank 5] 使用 GPU 4
+使用 6 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 0
+get degrees !
+The vertex in 5 subgraph is 479690 
+构建子图...
+子图构建完成：局部顶点数=3774768, 线程数=1624036
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              1.259 ms
+步骤2 - 计算时间（总计）:       0.391 ms
+  ├─ 更新接收数据 (index_scatter): 0.043 ms
+  └─ 聚合计算 (opt_segment_sum):   0.349 ms
+步骤3 - 分配聚合结果时间:       0.030 ms
+总时间:                        1.680 ms
+通讯带宽:                      63.78 GB/s
+========================================
+
+  Testing graph: soc-sinaweibo
+  Graph path: /root/Project/GraphData/csrdata/soc-sinaweibo
+row_ptr: 58655850 columns: 522642142
+num_vertices: 58655849 num_edges: 522642142
+get degrees !
+The vertex in 5 subgraph is 22583868 
+The Global Message Count: 99254442
+rank 0 needs to receive 30029665 elements (id+attr pairs), needs to send 503455 elements (id+attr pairs)
+rank 1 needs to receive 32449344 elements (id+attr pairs), needs to send 248696 elements (id+attr pairs)
+rank 2 needs to receive 31336231 elements (id+attr pairs), needs to send 527504 elements (id+attr pairs)
+rank 3 needs to receive 5010362 elements (id+attr pairs), needs to send 25967798 elements (id+attr pairs)
+rank 4 needs to receive 217889 elements (id+attr pairs), needs to send 33752291 elements (id+attr pairs)
+rank 5 needs to receive 210951 elements (id+attr pairs), needs to send 38254698 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  rank4  rank5  
+rank0       0 150997 142955  98246  56151  55106 
+rank1   69365      0  63368  46841  34767  34355 
+rank2  152229 164496      0  70569  70116  70094 
+rank3  8290084 8838299 8734956      0  54960  49499 
+rank4  10113916 10888630 10449073 2298775      0   1897 
+rank5  11404071 12406922 11945879 2495931   1895      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 1
+  rank 1 -> GPU 0
+  rank 2 -> GPU 3
+  rank 3 -> GPU 4
+  rank 4 -> GPU 7
+  rank 5 -> GPU 2
+========================================
+
+使用 6 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 1
+[Rank 1] 使用 GPU 0
+[Rank 2] 使用 GPU 3
+[Rank 3] 使用 GPU 4
+[Rank 4] 使用 GPU 7
+[Rank 5] 使用 GPU 2
+get degrees !
+The vertex in 5 subgraph is 22583868 
+构建子图...
+子图构建完成：局部顶点数=58655849, 线程数=5544205
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              33.308 ms
+步骤2 - 计算时间（总计）:       14.820 ms
+  ├─ 更新接收数据 (index_scatter): 0.882 ms
+  └─ 聚合计算 (opt_segment_sum):   13.937 ms
+步骤3 - 分配聚合结果时间:       0.011 ms
+总时间:                        48.139 ms
+通讯带宽:                      23.84 GB/s
+========================================
+
+  Testing graph: soc-twitter
+  Graph path: /root/Project/GraphData/csrdata/soc-twitter
+row_ptr: 21297773 columns: 530051618
+num_vertices: 21297772 num_edges: 530051618
+get degrees !
+The vertex in 5 subgraph is 7987340 
+The Global Message Count: 30007576
+rank 0 needs to receive 5483269 elements (id+attr pairs), needs to send 12066361 elements (id+attr pairs)
+rank 1 needs to receive 3799435 elements (id+attr pairs), needs to send 243567 elements (id+attr pairs)
+rank 2 needs to receive 2615999 elements (id+attr pairs), needs to send 92947 elements (id+attr pairs)
+rank 3 needs to receive 4612281 elements (id+attr pairs), needs to send 1330238 elements (id+attr pairs)
+rank 4 needs to receive 7717137 elements (id+attr pairs), needs to send 5961388 elements (id+attr pairs)
+rank 5 needs to receive 5779455 elements (id+attr pairs), needs to send 10313075 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  rank4  rank5  
+rank0       0 1382546 860126 1777152 4155505 3891032 
+rank1   48751      0  48833  48865  48706  48412 
+rank2   18590  18591      0  18592  18590  18584 
+rank3  279549 251859 229663      0 293377 275790 
+rank4  1599629 944559 703332 1168231      0 1545637 
+rank5  3536750 1201880 774045 1599441 3200959      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 0
+  rank 1 -> GPU 3
+  rank 2 -> GPU 4
+  rank 3 -> GPU 1
+  rank 4 -> GPU 7
+  rank 5 -> GPU 2
+========================================
+
+[Rank 2] 使用 GPU 4
+[Rank 3] 使用 GPU 1
+[Rank 4] 使用 GPU 7
+[Rank 5] 使用 GPU 2
+使用 6 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 0
+[Rank 1] 使用 GPU 3
+get degrees !
+The vertex in 5 subgraph is 7987340 
+构建子图...
+子图构建完成：局部顶点数=21297772, 线程数=13307265
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              8.211 ms
+步骤2 - 计算时间（总计）:       5.863 ms
+  ├─ 更新接收数据 (index_scatter): 0.170 ms
+  └─ 聚合计算 (opt_segment_sum):   5.694 ms
+步骤3 - 分配聚合结果时间:       0.157 ms
+总时间:                        14.232 ms
+通讯带宽:                      29.23 GB/s
+========================================
+
+  Testing graph: uk-2005
+  Graph path: /root/Project/GraphData/csrdata/uk-2005
+row_ptr: 39454464 columns: 1566054250
+num_vertices: 39454463 num_edges: 1566054250
+get degrees !
+The vertex in 5 subgraph is 4638342 
+The Global Message Count: 10957901
+rank 0 needs to receive 1996136 elements (id+attr pairs), needs to send 2122180 elements (id+attr pairs)
+rank 1 needs to receive 1751242 elements (id+attr pairs), needs to send 1989373 elements (id+attr pairs)
+rank 2 needs to receive 2043461 elements (id+attr pairs), needs to send 2077324 elements (id+attr pairs)
+rank 3 needs to receive 2148417 elements (id+attr pairs), needs to send 2068399 elements (id+attr pairs)
+rank 4 needs to receive 1035805 elements (id+attr pairs), needs to send 850369 elements (id+attr pairs)
+rank 5 needs to receive 1982840 elements (id+attr pairs), needs to send 1850256 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  rank4  rank5  
+rank0       0 432843 508599 537150 206242 437346 
+rank1  467190      0 424743 482109 195940 419391 
+rank2  548447 372014      0 510393 181626 464844 
+rank3  481603 431678 452349      0 264130 438639 
+rank4  162788 129731 142068 193162      0 222620 
+rank5  336108 384976 515702 425603 187867      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 0
+  rank 1 -> GPU 5
+  rank 2 -> GPU 2
+  rank 3 -> GPU 7
+  rank 4 -> GPU 4
+  rank 5 -> GPU 3
+========================================
+
+[Rank 4] 使用 GPU 4
+使用 6 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 0
+[Rank 2] 使用 GPU 2
+[Rank 5] 使用 GPU 3
+[Rank 1] 使用 GPU 5
+[Rank 3] 使用 GPU 7
+get degrees !
+The vertex in 5 subgraph is 4638342 
+构建子图...
+子图构建完成：局部顶点数=39454463, 线程数=21411579
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              1.003 ms
+步骤2 - 计算时间（总计）:       2.518 ms
+  ├─ 更新接收数据 (index_scatter): 0.128 ms
+  └─ 聚合计算 (opt_segment_sum):   2.390 ms
+步骤3 - 分配聚合结果时间:       0.137 ms
+总时间:                        3.658 ms
+通讯带宽:                      87.44 GB/s
+========================================
+
+  Testing graph: webbase-2001
+  Graph path: /root/Project/GraphData/csrdata/webbase-2001
+row_ptr: 115554442 columns: 1709619522
+num_vertices: 115554441 num_edges: 1709619522
+get degrees !
+The vertex in 5 subgraph is 16909572 
+The Global Message Count: 25160658
+rank 0 needs to receive 4464026 elements (id+attr pairs), needs to send 4550261 elements (id+attr pairs)
+rank 1 needs to receive 3560893 elements (id+attr pairs), needs to send 3866701 elements (id+attr pairs)
+rank 2 needs to receive 3373813 elements (id+attr pairs), needs to send 3956524 elements (id+attr pairs)
+rank 3 needs to receive 3948936 elements (id+attr pairs), needs to send 3945429 elements (id+attr pairs)
+rank 4 needs to receive 4246605 elements (id+attr pairs), needs to send 4406565 elements (id+attr pairs)
+rank 5 needs to receive 5566385 elements (id+attr pairs), needs to send 4435178 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  rank4  rank5  
+rank0       0 765473 832030 937815 859643 1155300 
+rank1  757900      0 548898 640474 942157 977272 
+rank2  876784 666820      0 675932 669808 1067180 
+rank3  896978 655170 582767      0 753603 1056911 
+rank4  947489 690935 644634 813785      0 1309722 
+rank5  984875 782495 765484 880930 1021394      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 3
+  rank 1 -> GPU 4
+  rank 2 -> GPU 5
+  rank 3 -> GPU 1
+  rank 4 -> GPU 0
+  rank 5 -> GPU 2
+========================================
+
+使用 6 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 3
+[Rank 5] 使用 GPU 2
+[Rank 1] 使用 GPU 4
+[Rank 2] 使用 GPU 5
+[Rank 3] 使用 GPU 1
+[Rank 4] 使用 GPU 0
+get degrees !
+The vertex in 5 subgraph is 16909572 
+构建子图...
+子图构建完成：局部顶点数=115554441, 线程数=33606997
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              2.900 ms
+步骤2 - 计算时间（总计）:       4.151 ms
+  ├─ 更新接收数据 (index_scatter): 0.372 ms
+  └─ 聚合计算 (opt_segment_sum):   3.780 ms
+步骤3 - 分配聚合结果时间:       0.351 ms
+总时间:                        7.403 ms
+通讯带宽:                      69.40 GB/s
+========================================
+
+
+========================================
+Testing with 7 GPU(s)
+========================================
+
+  Testing graph: cit-Patents
+  Graph path: /root/Project/GraphData/csrdata/cit-Patents
+row_ptr: 3774769 columns: 33037895
+num_vertices: 3774768 num_edges: 33037895
+get degrees !
+The vertex in 6 subgraph is 415554 
+The Global Message Count: 11074529
+rank 0 needs to receive 1237200 elements (id+attr pairs), needs to send 2919615 elements (id+attr pairs)
+rank 1 needs to receive 1654637 elements (id+attr pairs), needs to send 1426981 elements (id+attr pairs)
+rank 2 needs to receive 1792894 elements (id+attr pairs), needs to send 1372387 elements (id+attr pairs)
+rank 3 needs to receive 1750840 elements (id+attr pairs), needs to send 1333558 elements (id+attr pairs)
+rank 4 needs to receive 1668611 elements (id+attr pairs), needs to send 1334217 elements (id+attr pairs)
+rank 5 needs to receive 1556957 elements (id+attr pairs), needs to send 1339919 elements (id+attr pairs)
+rank 6 needs to receive 1413390 elements (id+attr pairs), needs to send 1347852 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  rank4  rank5  rank6  
+rank0       0 601668 620960 516258 440118 390126 350485 
+rank1  257226      0 309475 253146 219722 201757 185655 
+rank2  273117 288077      0 238165 210421 188868 173739 
+rank3  211328 223176 249707      0 232065 218714 198568 
+rank4  182178 193662 221056 253999      0 246056 237266 
+rank5  163426 179565 201662 251008 276581      0 267677 
+rank6  149925 168489 190034 238264 289704 311436      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 0
+  rank 1 -> GPU 7
+  rank 2 -> GPU 2
+  rank 3 -> GPU 1
+  rank 4 -> GPU 3
+  rank 5 -> GPU 4
+  rank 6 -> GPU 6
+========================================
+
+使用 7 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 0
+[Rank 3] 使用 GPU 1
+[Rank 4] 使用 GPU 3
+[Rank 5] 使用 GPU 4
+[Rank 6] 使用 GPU 6
+[Rank 1] 使用 GPU 7
+[Rank 2] 使用 GPU 2
+get degrees !
+The vertex in 6 subgraph is 415554 
+构建子图...
+子图构建完成：局部顶点数=3774768, 线程数=1492047
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              0.653 ms
+步骤2 - 计算时间（总计）:       0.339 ms
+  ├─ 更新接收数据 (index_scatter): 0.040 ms
+  └─ 聚合计算 (opt_segment_sum):   0.299 ms
+步骤3 - 分配聚合结果时间:       0.028 ms
+总时间:                        1.020 ms
+通讯带宽:                      135.59 GB/s
+========================================
+
+  Testing graph: soc-sinaweibo
+  Graph path: /root/Project/GraphData/csrdata/soc-sinaweibo
+row_ptr: 58655850 columns: 522642142
+num_vertices: 58655849 num_edges: 522642142
+get degrees !
+The vertex in 6 subgraph is 19300722 
+The Global Message Count: 105016717
+rank 0 needs to receive 27391995 elements (id+attr pairs), needs to send 490300 elements (id+attr pairs)
+rank 1 needs to receive 29035492 elements (id+attr pairs), needs to send 338539 elements (id+attr pairs)
+rank 2 needs to receive 30183215 elements (id+attr pairs), needs to send 229333 elements (id+attr pairs)
+rank 3 needs to receive 17753307 elements (id+attr pairs), needs to send 8219647 elements (id+attr pairs)
+rank 4 needs to receive 226038 elements (id+attr pairs), needs to send 30435870 elements (id+attr pairs)
+rank 5 needs to receive 216695 elements (id+attr pairs), needs to send 30829260 elements (id+attr pairs)
+rank 6 needs to receive 209975 elements (id+attr pairs), needs to send 34473768 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  rank4  rank5  rank6  
+rank0       0 126077 120089 107778  45795  45742  44819 
+rank1   79935      0  77005  69708  37571  37481  36839 
+rank2   47484  49584      0  33178  33035  33029  33023 
+rank3  2508082 2665095 2768719      0  93807  92740  91204 
+rank4  7882434 8258619 8624585 5660785      0   6593   2854 
+rank5  7992050 8432486 8721260 5671506  10722      0   1236 
+rank6  8882010 9503631 9871557 6210352   5108   1110      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 1
+  rank 1 -> GPU 3
+  rank 2 -> GPU 0
+  rank 3 -> GPU 5
+  rank 4 -> GPU 4
+  rank 5 -> GPU 7
+  rank 6 -> GPU 2
+========================================
+
+使用 7 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 1
+[Rank 1] 使用 GPU 3
+[Rank 3] 使用 GPU 5
+[Rank 5] 使用 GPU 7
+get degrees !
+The vertex in 6 subgraph is 19300722 
+构建子图...
+[Rank 2] 使用 GPU 0
+[Rank 4] 使用 GPU 4
+[Rank 6] 使用 GPU 2
+子图构建完成：局部顶点数=58655849, 线程数=4750702
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              10.662 ms
+步骤2 - 计算时间（总计）:       12.879 ms
+  ├─ 更新接收数据 (index_scatter): 0.849 ms
+  └─ 聚合计算 (opt_segment_sum):   12.030 ms
+步骤3 - 分配聚合结果时间:       0.011 ms
+总时间:                        23.552 ms
+通讯带宽:                      78.80 GB/s
+========================================
+
+  Testing graph: soc-twitter
+  Graph path: /root/Project/GraphData/csrdata/soc-twitter
+row_ptr: 21297773 columns: 530051618
+num_vertices: 21297772 num_edges: 530051618
+get degrees !
+The vertex in 6 subgraph is 6958799 
+The Global Message Count: 33526065
+rank 0 needs to receive 5352999 elements (id+attr pairs), needs to send 12956418 elements (id+attr pairs)
+rank 1 needs to receive 3618875 elements (id+attr pairs), needs to send 554002 elements (id+attr pairs)
+rank 2 needs to receive 2781936 elements (id+attr pairs), needs to send 40236 elements (id+attr pairs)
+rank 3 needs to receive 3273793 elements (id+attr pairs), needs to send 317807 elements (id+attr pairs)
+rank 4 needs to receive 5338931 elements (id+attr pairs), needs to send 3475432 elements (id+attr pairs)
+rank 5 needs to receive 7350336 elements (id+attr pairs), needs to send 6089195 elements (id+attr pairs)
+rank 6 needs to receive 5809195 elements (id+attr pairs), needs to send 10092975 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  rank4  rank5  rank6  
+rank0       0 1298130 904303 1086128 2240922 3879240 3547695 
+rank1  100032      0  81245  83833  93763  97434  97695 
+rank2    6706   6706      0   6706   6706   6706   6706 
+rank3   52634  53093  53058      0  53055  53022  52945 
+rank4  684781 508861 428360 494504      0 684791 674135 
+rank5  1558580 733841 573348 682854 1110553      0 1430019 
+rank6  2950266 1018244 741622 919768 1833932 2629143      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 0
+  rank 1 -> GPU 3
+  rank 2 -> GPU 5
+  rank 3 -> GPU 4
+  rank 4 -> GPU 1
+  rank 5 -> GPU 7
+  rank 6 -> GPU 2
+========================================
+
+使用 7 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 0
+[Rank 1] 使用 GPU 3
+[Rank 2] 使用 GPU 5
+[Rank 3] 使用 GPU 4
+[Rank 4] 使用 GPU 1
+[Rank 5] 使用 GPU 7
+[Rank 6] 使用 GPU 2
+get degrees !
+The vertex in 6 subgraph is 6958799 
+构建子图...
+子图构建完成：局部顶点数=21297772, 线程数=12470480
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              4.112 ms
+步骤2 - 计算时间（总计）:       5.411 ms
+  ├─ 更新接收数据 (index_scatter): 0.168 ms
+  └─ 聚合计算 (opt_segment_sum):   5.243 ms
+步骤3 - 分配聚合结果时间:       0.156 ms
+总时间:                        9.679 ms
+通讯带宽:                      65.23 GB/s
+========================================
+
+  Testing graph: uk-2005
+  Graph path: /root/Project/GraphData/csrdata/uk-2005
+row_ptr: 39454464 columns: 1566054250
+num_vertices: 39454463 num_edges: 1566054250
+get degrees !
+The vertex in 6 subgraph is 3943469 
+The Global Message Count: 11564342
+rank 0 needs to receive 1904385 elements (id+attr pairs), needs to send 1973531 elements (id+attr pairs)
+rank 1 needs to receive 1539453 elements (id+attr pairs), needs to send 1678856 elements (id+attr pairs)
+rank 2 needs to receive 1840775 elements (id+attr pairs), needs to send 1813777 elements (id+attr pairs)
+rank 3 needs to receive 1864464 elements (id+attr pairs), needs to send 1975766 elements (id+attr pairs)
+rank 4 needs to receive 2108259 elements (id+attr pairs), needs to send 1862735 elements (id+attr pairs)
+rank 5 needs to receive 633729 elements (id+attr pairs), needs to send 588985 elements (id+attr pairs)
+rank 6 needs to receive 1673277 elements (id+attr pairs), needs to send 1670692 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  rank4  rank5  rank6  
+rank0       0 329383 390606 403602 413277 105095 331568 
+rank1  354505      0 298726 326798 323481  89958 285388 
+rank2  394583 277315      0 357984 351632 104260 328003 
+rank3  441419 294581 330178      0 448964 104351 356273 
+rank4  376245 303800 325447 394757      0 152085 310401 
+rank5   68510  65784  70121  72962 249964      0  61644 
+rank6  269123 268590 425697 308361 320941  77980      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 0
+  rank 1 -> GPU 1
+  rank 2 -> GPU 7
+  rank 3 -> GPU 2
+  rank 4 -> GPU 3
+  rank 5 -> GPU 4
+  rank 6 -> GPU 5
+========================================
+
+使用 7 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 0
+[Rank 2] 使用 GPU 7
+[Rank 6] 使用 GPU 5
+[Rank 4] 使用 GPU 3
+[Rank 1] 使用 GPU 1
+[Rank 5] 使用 GPU 4
+[Rank 3] 使用 GPU 2
+get degrees !
+The vertex in 6 subgraph is 3943469 
+构建子图...
+子图构建完成：局部顶点数=39454463, 线程数=18406002
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              0.783 ms
+步骤2 - 计算时间（总计）:       2.285 ms
+  ├─ 更新接收数据 (index_scatter): 0.135 ms
+  └─ 聚合计算 (opt_segment_sum):   2.150 ms
+步骤3 - 分配聚合结果时间:       0.121 ms
+总时间:                        3.189 ms
+通讯带宽:                      118.09 GB/s
+========================================
+
+  Testing graph: webbase-2001
+  Graph path: /root/Project/GraphData/csrdata/webbase-2001
+row_ptr: 115554442 columns: 1709619522
+num_vertices: 115554441 num_edges: 1709619522
+get degrees !
+The vertex in 6 subgraph is 14807171 
+The Global Message Count: 26548961
+rank 0 needs to receive 4154624 elements (id+attr pairs), needs to send 4240915 elements (id+attr pairs)
+rank 1 needs to receive 2938824 elements (id+attr pairs), needs to send 3394097 elements (id+attr pairs)
+rank 2 needs to receive 3170088 elements (id+attr pairs), needs to send 3480804 elements (id+attr pairs)
+rank 3 needs to receive 3616307 elements (id+attr pairs), needs to send 3527514 elements (id+attr pairs)
+rank 4 needs to receive 3411162 elements (id+attr pairs), needs to send 3663621 elements (id+attr pairs)
+rank 5 needs to receive 3901308 elements (id+attr pairs), needs to send 4042703 elements (id+attr pairs)
+rank 6 needs to receive 5356648 elements (id+attr pairs), needs to send 4199307 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  rank4  rank5  rank6  
+rank0       0 481361 688052 756834 690673 684870 939125 
+rank1  505640      0 421711 476617 459868 778591 751670 
+rank2  679980 431317      0 518361 469304 501471 880371 
+rank3  718503 483969 484295      0 504882 533710 802155 
+rank4  708721 462744 477780 552269      0 573233 888874 
+rank5  740981 497411 502717 614365 592776      0 1094453 
+rank6  800799 582022 595533 697861 693659 829433      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 3
+  rank 1 -> GPU 6
+  rank 2 -> GPU 4
+  rank 3 -> GPU 5
+  rank 4 -> GPU 1
+  rank 5 -> GPU 0
+  rank 6 -> GPU 2
+========================================
+
+使用 7 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 3
+[Rank 2] 使用 GPU 4
+[Rank 4] 使用 GPU 1
+[Rank 6] 使用 GPU 2
+[Rank 1] 使用 GPU 6
+[Rank 5] 使用 GPU 0
+[Rank 3] 使用 GPU 5
+get degrees !
+The vertex in 6 subgraph is 14807171 
+构建子图...
+子图构建完成：局部顶点数=115554441, 线程数=28996696
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              1.379 ms
+步骤2 - 计算时间（总计）:       3.637 ms
+  ├─ 更新接收数据 (index_scatter): 0.369 ms
+  └─ 聚合计算 (opt_segment_sum):   3.267 ms
+步骤3 - 分配聚合结果时间:       0.305 ms
+总时间:                        5.322 ms
+通讯带宽:                      153.98 GB/s
+========================================
+
+
+========================================
+Testing with 8 GPU(s)
+========================================
+
+  Testing graph: cit-Patents
+  Graph path: /root/Project/GraphData/csrdata/cit-Patents
+row_ptr: 3774769 columns: 33037895
+num_vertices: 3774768 num_edges: 33037895
+get degrees !
+The vertex in 7 subgraph is 366901 
+The Global Message Count: 12021525
+rank 0 needs to receive 1142298 elements (id+attr pairs), needs to send 2741680 elements (id+attr pairs)
+rank 1 needs to receive 1490837 elements (id+attr pairs), needs to send 1458180 elements (id+attr pairs)
+rank 2 needs to receive 1704479 elements (id+attr pairs), needs to send 1334062 elements (id+attr pairs)
+rank 3 needs to receive 1681264 elements (id+attr pairs), needs to send 1308481 elements (id+attr pairs)
+rank 4 needs to receive 1628187 elements (id+attr pairs), needs to send 1283950 elements (id+attr pairs)
+rank 5 needs to receive 1558733 elements (id+attr pairs), needs to send 1290979 elements (id+attr pairs)
+rank 6 needs to receive 1464196 elements (id+attr pairs), needs to send 1299734 elements (id+attr pairs)
+rank 7 needs to receive 1351531 elements (id+attr pairs), needs to send 1304459 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  rank4  rank5  rank6  rank7  
+rank0       0 409901 538822 457323 390855 343997 314527 286255 
+rank1  164863      0 303099 248621 210771 189629 177431 163766 
+rank2  242873 263558      0 205828 179010 159025 146944 136824 
+rank3  189784 205522 217134      0 195451 182364 165557 152669 
+rank4  157341 170649 184150 208043      0 195840 191605 176322 
+rank5  139916 155424 163516 198772 215148      0 209173 209030 
+rank6  129112 147423 153331 186521 222825 233857      0 226665 
+rank7  118409 138360 144427 176156 214127 254021 258959      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 0
+  rank 1 -> GPU 1
+  rank 2 -> GPU 2
+  rank 3 -> GPU 7
+  rank 4 -> GPU 3
+  rank 5 -> GPU 5
+  rank 6 -> GPU 4
+  rank 7 -> GPU 6
+========================================
+
+使用 8 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 0
+[Rank 4] 使用 GPU 3
+[Rank 5] 使用 GPU 5
+[Rank 6] 使用 GPU 4
+[Rank 7] 使用 GPU 6
+[Rank 1] 使用 GPU 1
+[Rank 2] 使用 GPU 2
+[Rank 3] 使用 GPU 7
+get degrees !
+The vertex in 7 subgraph is 366901 
+构建子图...
+子图构建完成：局部顶点数=3774768, 线程数=1381167
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              0.602 ms
+步骤2 - 计算时间（总计）:       0.302 ms
+  ├─ 更新接收数据 (index_scatter): 0.038 ms
+  └─ 聚合计算 (opt_segment_sum):   0.264 ms
+步骤3 - 分配聚合结果时间:       0.028 ms
+总时间:                        0.932 ms
+通讯带宽:                      159.77 GB/s
+========================================
+
+  Testing graph: soc-sinaweibo
+  Graph path: /root/Project/GraphData/csrdata/soc-sinaweibo
+row_ptr: 58655850 columns: 522642142
+num_vertices: 58655849 num_edges: 522642142
+get degrees !
+The vertex in 7 subgraph is 16980339 
+The Global Message Count: 110937646
+rank 0 needs to receive 25231494 elements (id+attr pairs), needs to send 498618 elements (id+attr pairs)
+rank 1 needs to receive 25995199 elements (id+attr pairs), needs to send 435688 elements (id+attr pairs)
+rank 2 needs to receive 28181331 elements (id+attr pairs), needs to send 161744 elements (id+attr pairs)
+rank 3 needs to receive 25309635 elements (id+attr pairs), needs to send 637721 elements (id+attr pairs)
+rank 4 needs to receive 5578711 elements (id+attr pairs), needs to send 20565194 elements (id+attr pairs)
+rank 5 needs to receive 219290 elements (id+attr pairs), needs to send 26810210 elements (id+attr pairs)
+rank 6 needs to receive 212965 elements (id+attr pairs), needs to send 30056511 elements (id+attr pairs)
+rank 7 needs to receive 209021 elements (id+attr pairs), needs to send 31771960 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  rank4  rank5  rank6  rank7  
+rank0       0 108128 104267 100096  71695  38605  38204  37623 
+rank1   87087      0  85466  82948  61152  40141  39687  39207 
+rank2   27130  27744      0  21312  21416  21382  21381  21379 
+rank3  125804 129381 138995      0  61211  60798  60773  60759 
+rank4  4931816 5044598 5451783 4986896      0  52961  49336  47804 
+rank5  6113314 6283222 6681445 6041253 1686195      0   3058   1723 
+rank6  6784792 6981333 7584136 6885228 1816927   3569      0    526 
+rank7  7161551 7420793 8135239 7191902 1860115   1834    526      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 5
+  rank 1 -> GPU 3
+  rank 2 -> GPU 0
+  rank 3 -> GPU 1
+  rank 4 -> GPU 6
+  rank 5 -> GPU 4
+  rank 6 -> GPU 7
+  rank 7 -> GPU 2
+========================================
+
+使用 8 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 5
+[Rank 4] 使用 GPU 6
+[Rank 5] 使用 GPU 4
+[Rank 6] 使用 GPU 7
+[Rank 7] 使用 GPU 2
+[Rank 2] 使用 GPU 0
+[Rank 1] 使用 GPU 3
+[Rank 3] 使用 GPU 1
+get degrees !
+The vertex in 7 subgraph is 16980339 
+构建子图...
+子图构建完成：局部顶点数=58655849, 线程数=4157603
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              4.322 ms
+步骤2 - 计算时间（总计）:       11.342 ms
+  ├─ 更新接收数据 (index_scatter): 0.823 ms
+  └─ 聚合计算 (opt_segment_sum):   10.519 ms
+步骤3 - 分配聚合结果时间:       0.011 ms
+总时间:                        15.676 ms
+通讯带宽:                      205.34 GB/s
+========================================
+
+  Testing graph: soc-twitter
+  Graph path: /root/Project/GraphData/csrdata/soc-twitter
+row_ptr: 21297773 columns: 530051618
+num_vertices: 21297772 num_edges: 530051618
+get degrees !
+The vertex in 7 subgraph is 6415371 
+The Global Message Count: 36672907
+rank 0 needs to receive 5363895 elements (id+attr pairs), needs to send 13156365 elements (id+attr pairs)
+rank 1 needs to receive 4130609 elements (id+attr pairs), needs to send 1498296 elements (id+attr pairs)
+rank 2 needs to receive 2814984 elements (id+attr pairs), needs to send 69691 elements (id+attr pairs)
+rank 3 needs to receive 2420510 elements (id+attr pairs), needs to send 119731 elements (id+attr pairs)
+rank 4 needs to receive 3757139 elements (id+attr pairs), needs to send 599803 elements (id+attr pairs)
+rank 5 needs to receive 5387518 elements (id+attr pairs), needs to send 5050894 elements (id+attr pairs)
+rank 6 needs to receive 7020168 elements (id+attr pairs), needs to send 5997492 elements (id+attr pairs)
+rank 7 needs to receive 5778084 elements (id+attr pairs), needs to send 10180635 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  rank4  rank5  rank6  rank7  
+rank0       0 1462967 849326 684202 1197789 2270011 3482154 3209916 
+rank1  307174      0 144740 136161 161671 205020 266744 276786 
+rank2    9952   9957      0   9957   9957   9957   9956   9955 
+rank3   17101  17108  17107      0  17109  17104  17108  17094 
+rank4   84674  86415  86020  85967      0  85955  85827  84945 
+rank5  905538 658268 531068 495624 708601      0 869763 882032 
+rank6  1422139 738213 476919 416104 653335 993426      0 1297356 
+rank7  2617317 1157681 709804 592495 1008677 1806045 2288616      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 0
+  rank 1 -> GPU 3
+  rank 2 -> GPU 5
+  rank 3 -> GPU 6
+  rank 4 -> GPU 4
+  rank 5 -> GPU 1
+  rank 6 -> GPU 7
+  rank 7 -> GPU 2
+========================================
+
+使用 8 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 0
+[Rank 1] 使用 GPU 3
+[Rank 2] 使用 GPU 5
+[Rank 5] 使用 GPU 1
+[Rank 3] 使用 GPU 6
+[Rank 7] 使用 GPU 2
+[Rank 4] 使用 GPU 4
+[Rank 6] 使用 GPU 7
+get degrees !
+The vertex in 7 subgraph is 6415371 
+构建子图...
+子图构建完成：局部顶点数=21297772, 线程数=11655540
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              2.791 ms
+步骤2 - 计算时间（总计）:       5.015 ms
+  ├─ 更新接收数据 (index_scatter): 0.172 ms
+  └─ 聚合计算 (opt_segment_sum):   4.843 ms
+步骤3 - 分配聚合结果时间:       0.151 ms
+总时间:                        7.957 ms
+通讯带宽:                      105.13 GB/s
+========================================
+
+  Testing graph: uk-2005
+  Graph path: /root/Project/GraphData/csrdata/uk-2005
+row_ptr: 39454464 columns: 1566054250
+num_vertices: 39454463 num_edges: 1566054250
+get degrees !
+The vertex in 7 subgraph is 3271688 
+The Global Message Count: 13605599
+rank 0 needs to receive 1802461 elements (id+attr pairs), needs to send 1869959 elements (id+attr pairs)
+rank 1 needs to receive 1331043 elements (id+attr pairs), needs to send 1479670 elements (id+attr pairs)
+rank 2 needs to receive 1433572 elements (id+attr pairs), needs to send 1637020 elements (id+attr pairs)
+rank 3 needs to receive 1788224 elements (id+attr pairs), needs to send 1766290 elements (id+attr pairs)
+rank 4 needs to receive 1775985 elements (id+attr pairs), needs to send 1657520 elements (id+attr pairs)
+rank 5 needs to receive 2150779 elements (id+attr pairs), needs to send 2246797 elements (id+attr pairs)
+rank 6 needs to receive 1829206 elements (id+attr pairs), needs to send 1451664 elements (id+attr pairs)
+rank 7 needs to receive 1494329 elements (id+attr pairs), needs to send 1496679 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  rank4  rank5  rank6  rank7  
+rank0       0 244270 285529 323118 341421 268182 144028 263411 
+rank1  270919      0 196364 268676 236931 185163 113488 208129 
+rank2  307566 202122      0 248099 297971 222957 115172 243133 
+rank3  373128 227359 213459      0 321484 215035 150720 265105 
+rank4  301834 211848 246949 279252      0 248517 131663 237457 
+rank5  232358 161696 197456 198609 215392      0 1059835 181451 
+rank6  112968  91007  94341 119308 110101 828296      0  95643 
+rank7  203688 192741 199474 351162 252685 182629 114300      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 5
+  rank 1 -> GPU 3
+  rank 2 -> GPU 1
+  rank 3 -> GPU 7
+  rank 4 -> GPU 4
+  rank 5 -> GPU 0
+  rank 6 -> GPU 2
+  rank 7 -> GPU 6
+========================================
+
+使用 8 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 5
+[Rank 1] 使用 GPU 3
+[Rank 2] 使用 GPU 1
+[Rank 4] 使用 GPU 4
+[Rank 5] 使用 GPU 0
+[Rank 6] 使用 GPU 2
+[Rank 3] 使用 GPU 7
+[Rank 7] 使用 GPU 6
+get degrees !
+The vertex in 7 subgraph is 3271688 
+构建子图...
+子图构建完成：局部顶点数=39454463, 线程数=16150270
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              0.528 ms
+步骤2 - 计算时间（总计）:       1.970 ms
+  ├─ 更新接收数据 (index_scatter): 0.136 ms
+  └─ 聚合计算 (opt_segment_sum):   1.833 ms
+步骤3 - 分配聚合结果时间:       0.107 ms
+总时间:                        2.605 ms
+通讯带宽:                      206.02 GB/s
+========================================
+
+  Testing graph: webbase-2001
+  Graph path: /root/Project/GraphData/csrdata/webbase-2001
+row_ptr: 115554442 columns: 1709619522
+num_vertices: 115554441 num_edges: 1709619522
+get degrees !
+The vertex in 7 subgraph is 13173626 
+The Global Message Count: 27662810
+rank 0 needs to receive 3857974 elements (id+attr pairs), needs to send 3984014 elements (id+attr pairs)
+rank 1 needs to receive 2746282 elements (id+attr pairs), needs to send 3087603 elements (id+attr pairs)
+rank 2 needs to receive 2832357 elements (id+attr pairs), needs to send 3100918 elements (id+attr pairs)
+rank 3 needs to receive 2889315 elements (id+attr pairs), needs to send 3136523 elements (id+attr pairs)
+rank 4 needs to receive 3332305 elements (id+attr pairs), needs to send 3208776 elements (id+attr pairs)
+rank 5 needs to receive 3301272 elements (id+attr pairs), needs to send 3533083 elements (id+attr pairs)
+rank 6 needs to receive 3643676 elements (id+attr pairs), needs to send 3674880 elements (id+attr pairs)
+rank 7 needs to receive 5059629 elements (id+attr pairs), needs to send 3937013 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  rank4  rank5  rank6  rank7  
+rank0       0 352941 529310 553930 634666 555130 586730 771307 
+rank1  347539      0 340854 341740 370069 441423 624716 621262 
+rank2  531130 352616      0 334796 414115 368614 402403 697244 
+rank3  563851 389572 356354      0 388725 396883 402666 638472 
+rank4  582921 364721 361371 350240      0 449885 431136 668502 
+rank5  583027 390267 380377 389993 479787      0 510686 798946 
+rank6  597576 411958 403276 414864 489201 494109      0 863896 
+rank7  651930 484207 460815 503752 555742 595228 685339      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 3
+  rank 1 -> GPU 7
+  rank 2 -> GPU 4
+  rank 3 -> GPU 6
+  rank 4 -> GPU 5
+  rank 5 -> GPU 1
+  rank 6 -> GPU 0
+  rank 7 -> GPU 2
+========================================
+
+使用 8 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 3
+[Rank 6] 使用 GPU 0
+[Rank 7] 使用 GPU 2
+[Rank 1] 使用 GPU 7
+[Rank 2] 使用 GPU 4
+[Rank 3] 使用 GPU 6
+[Rank 4] 使用 GPU 5
+[Rank 5] 使用 GPU 1
+get degrees !
+The vertex in 7 subgraph is 13173626 
+构建子图...
+子图构建完成：局部顶点数=115554441, 线程数=25467326
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              0.967 ms
+步骤2 - 计算时间（总计）:       3.245 ms
+  ├─ 更新接收数据 (index_scatter): 0.363 ms
+  └─ 聚合计算 (opt_segment_sum):   2.881 ms
+步骤3 - 分配聚合结果时间:       0.269 ms
+总时间:                        4.481 ms
+通讯带宽:                      228.88 GB/s
+========================================
+
+

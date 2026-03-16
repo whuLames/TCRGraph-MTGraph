@@ -1,5 +1,5 @@
 import sys
-sys.path.append('/data/coding/TCRGraph/')
+sys.path.append('/root/Project/MTGraph/')
 from extension import opt_segment_min_reduce, opt_segment_sum_reduce
 from src.framework.Operators.operators import aggregate_warpper
 import torch
@@ -10,6 +10,8 @@ import numpy as np
 import os
 import time
 
+from partition_test import DSP
+from torch.cuda.nccl import nccl
 # import mpi4py
 # from mpi4py import MPI
 
@@ -189,14 +191,15 @@ def pr_simulate(path, n):
     暂时不考虑deads nodes
     """
     row_ptr, columns = read_data(path, is_long=False)
-    print("Graph Read Done")
+    # print("Graph Read Done")
 
-    parts_row_ptr, parts_columns, vertex_begin_idx = get_partition(row_ptr, columns, n)
-    print("Graph Partition Done")
+    # parts_row_ptr, parts_columns, vertex_begin_idx = get_partition(row_ptr, columns, n)
+    _, parts_row_ptr, parts_columns = DSP(row_ptr, columns, n)
+    # print("Graph Partition Done")
 
     vNum = len(row_ptr) - 1
     eNum = len(columns)
-    print(f"vNum: {vNum} eNum: {eNum}")
+    # print(f"vNum: {vNum} eNum: {eNum}")
 
     vertex_data = torch.ones(vNum, dtype=torch.float32, device='cuda')
     degrees = torch.diff(row_ptr)
@@ -211,10 +214,10 @@ def pr_simulate(path, n):
             part_row_ptr = parts_row_ptr[i].to('cuda')
             part_columns = parts_columns[i].to('cuda')
             aggregate_warpper(part_row_ptr, part_columns, aggData)
-            print(i)
+            # print(i)
         vertex_data = aggRes * 0.85 + 0.15 * vNum
     
-    
+    min_time = 10000000
     for i in range(len(parts_row_ptr)):
         part_row_ptr = parts_row_ptr[i].cuda()
         part_columns = parts_columns[i].cuda()
@@ -228,9 +231,18 @@ def pr_simulate(path, n):
         torch.cuda.synchronize()
         t2 = time.time()
         real_time = t2 - t1 - all_waste
-        print(f"subgraph {i} all time: {real_time}, average iteration time: {real_time / 10}")
+        if(real_time * 100 < min_time) :
+            min_time = real_time * 100
+        # print(f"subgraph {i} all time: {real_time}, average iteration time: {real_time / 10}")
 
-    
+    print(f"min time in part {n} is {min_time}")
+
+def convert(path):
+    data = np.fromfile(path, dtype=np.int64)
+    # convert from int64 to int32
+    data = data.astype(np.int32)
+    data.tofile(path)
+    print(f"Convert done: {path}")
 
 if __name__ == '__main__':
     import sys
@@ -242,5 +254,10 @@ if __name__ == '__main__':
     # main(tensor_len)
     # pr_single_test(path)
 
-    pr_simulate(path, n)
-    
+    pr_simulate(path, 2)
+    pr_simulate(path, 3)
+    pr_simulate(path, 4)
+    pr_simulate(path, 5)
+    pr_simulate(path, 6)
+    pr_simulate(path, 7)
+    pr_simulate(path, 8)

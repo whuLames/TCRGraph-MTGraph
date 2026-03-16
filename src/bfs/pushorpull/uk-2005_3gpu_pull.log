@@ -1,0 +1,81 @@
+[Rank 1] using GPU 1
+[Rank 2] using GPU 2
+========================================
+Multi-GPU BFS
+  Graph     : /root/Project/GraphData/csrdata/uk-2005
+  Ranks/GPUs: 3
+  Source    : 0
+  Partition : ebp
+========================================
+[Rank 0] using GPU 0
+Graph: 39454463 vertices, 1566054250 edges
+Partition sizes: 17192165 13753350 8508948 
+Building communication plan...
+Total potential cross-partition vertex transfers: 7635444
+Building subgraphs...
+[Rank 2] subgraph: 8508948 local vertices, 4392859 small, 6118919 large warps
+[Rank 0] subgraph: 17192165 local vertices, 13439687 small, 5085954 large warps
+[Rank 1] subgraph: 13753350 local vertices, 10079679 small, 5251026 large warps
+
+Running BFS from source 0...
+Level   frontier_nodes    frontier_edges     comm_ms  compute_ms        sent        recv
+0                  1                12       0.699       5.651           0           0
+1                 12               273       5.098       5.621           1           0
+2                 21               323       5.717       5.605           4           3
+3                 75               797       3.092       5.606           2           3
+4                230              4962       6.582       5.619          19           9
+5                654            124679       0.443       5.616         276         178
+6              67747           4516332       0.450       5.641       16959       21737
+7             849393         115743080       0.658       5.872      177165      160461
+8            9582615         528046261       1.443       6.026     1666011     1410010
+9           14787317         655662123       0.922       5.928      794830      722450
+10           8637027         190680560       0.573       5.788      170494      127675
+11           3351504          50297851       0.469       5.761       23820       21906
+12           1291035          13207316       0.440       5.737        3046        3172
+13            447397           3144136       0.431       5.722         435         495
+14            156332           1005937       0.431       5.719          76          42
+15             54611            308731       0.434       5.706          15           5
+16             19019             90495       0.423       5.714           0           2
+17              5700             38172       0.384       5.701           0           0
+18              1530              4976       0.393       5.712           0           0
+19               543              2088       0.385       5.717           0           0
+20                64               487       0.383       5.701           0           0
+21                51               192       0.384       5.703           0           0
+22                 1                 1       0.385       5.707           0           0
+
+========================================
+Timing over 23 BFS levels (max across ranks)
+  Communication total : 31.00 ms  (avg 1.348 ms/level)
+  Computation  total  : 131.75 ms  (avg 5.728 ms/level)
+  Wall-clock   total  : 163.39 ms
+----------------------------------------
+  [Fine-grained breakdown, rank 0 GPU]
+  ├─ memset(aggRes)    : 0.081 ms/level
+  ├─ segment_min(V5)  : 5.404 ms/level
+  └─ bfs_update       : 0.235 ms/level
+========================================
+
+=== BFS Results (source=0) ===
+  Reachable vertices: 39252879 / 39454463
+  Max distance (eccentricity): 22
+  First 20 vertices by BFS distance:
+    vertex       0  dist = 0
+    vertex       1  dist = 1
+    vertex       2  dist = 1
+    vertex       3  dist = 1
+    vertex       4  dist = 1
+    vertex       5  dist = 1
+    vertex      21  dist = 1
+    vertex      20  dist = 1
+    vertex      19  dist = 1
+    vertex      17  dist = 1
+    vertex      13  dist = 1
+    vertex      14  dist = 1
+    vertex      15  dist = 1
+    vertex      24  dist = 2
+    vertex      26  dist = 2
+    vertex      25  dist = 2
+    vertex      27  dist = 2
+    vertex      28  dist = 2
+    vertex      29  dist = 2
+    vertex      30  dist = 2

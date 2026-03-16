@@ -1,0 +1,112 @@
+Multi-GPU PageRank: v1 vs v2 Comparison
+Iterations: 20   Damping: 0.85
+Mon Mar  9 07:25:48 UTC 2026
+=======================================================================
+
+▶ Dataset: cit-Patents
+  Path: /root/Project/GraphData/csrdata/cit-Patents
+  GPUs    Version   comm(ms)    scatter(ms)  compute(ms)  wall(ms)    avg/iter    PR_sum  
+  ------------------------------------------------------------------------------
+  2       v1        163.18      (in compute)  28.16        191.44      9.572       1.000000
+  2       v2        188.34      0.54         26.86        216.61      10.831      1.000000
+  2       ▲       speedup(wall) v2/v1 = 0.884 x
+
+  4       v1        109.13      (in compute)  64.37        169.59      8.480       1.000000
+  4       v2        36.11       0.69         12.56        51.52       2.576       1.000000
+  4       ▲       speedup(wall) v2/v1 = 3.292 x
+
+  6       v1        57.38       (in compute)  11.88        68.29       3.414       1.000000
+  6       v2        63.16       0.73         7.79         103.99      5.199       1.000000
+  6       ▲       speedup(wall) v2/v1 = 0.657 x
+
+  8       v1        77.59       (in compute)  9.02         87.04       4.352       1.000000
+  8       v2        76.90       0.71         5.90         129.67      6.483       1.000000
+  8       ▲       speedup(wall) v2/v1 = 0.671 x
+
+
+▶ Dataset: soc-twitter
+  Path: /root/Project/GraphData/csrdata/soc-twitter
+  GPUs    Version   comm(ms)    scatter(ms)  compute(ms)  wall(ms)    avg/iter    PR_sum  
+  ------------------------------------------------------------------------------
+  2       v1        146.51      (in compute)  233.14       380.15      19.007      1.000000
+  2       v2        146.89      3.50         363.50       546.97      27.349      1.000000
+  2       ▲       speedup(wall) v2/v1 = 0.695 x
+
+  4       v1        162.62      (in compute)  277.46       440.81      22.041      1.000000
+  4       v2        60.49       3.34         137.36       215.00      10.750      1.000000
+  4       ▲       speedup(wall) v2/v1 = 2.050 x
+
+  6       v1        211.03      (in compute)  144.51       355.93      17.796      1.000000
+  6       v2        250.35      3.36         234.31       533.57      26.678      1.000000
+  6       ▲       speedup(wall) v2/v1 = 0.667 x
+
+  8       v1        108.62      (in compute)  107.65       217.26      10.863      1.000000
+  8       v2        106.18      3.39         103.30       220.89      11.045      1.000000
+  8       ▲       speedup(wall) v2/v1 = 0.984 x
+
+
+▶ Dataset: uk-2005
+  Path: /root/Project/GraphData/csrdata/uk-2005
+  GPUs    Version   comm(ms)    scatter(ms)  compute(ms)  wall(ms)    avg/iter    PR_sum  
+  ------------------------------------------------------------------------------
+  2       v1        207.72      (in compute)  194.86       403.71      20.186      1.000000
+  2       v2        23.99       1.58         356.14       407.95      20.397      1.000000
+  2       ▲       speedup(wall) v2/v1 = 0.990 x
+
+  4       v1        44.75       (in compute)  103.30       148.55      7.428       1.000000
+  4       v2        38.56       2.25         91.60        148.24      7.412       1.000000
+  4       ▲       speedup(wall) v2/v1 = 1.002 x
+
+  6       v1        61.79       (in compute)  77.60        130.72      6.536       1.000000
+  6       v2        55.15       2.57         63.47        130.15      6.507       1.000000
+  6       ▲       speedup(wall) v2/v1 = 1.004 x
+
+  8       v1        82.88       (in compute)  59.02        142.44      7.122       1.000000
+  8       v2        83.96       2.62         48.27        155.87      7.793       1.000000
+  8       ▲       speedup(wall) v2/v1 = 0.914 x
+
+
+▶ Dataset: webbase-2001
+  Path: /root/Project/GraphData/csrdata/webbase-2001
+  GPUs    Version   comm(ms)    scatter(ms)  compute(ms)  wall(ms)    avg/iter    PR_sum  
+  ------------------------------------------------------------------------------
+  2       v1        35.01       (in compute)  265.40       300.86      15.043      1.000000
+  2       v2        89.47       5.01         422.71       540.73      27.037      1.000000
+  2       ▲       speedup(wall) v2/v1 = 0.556 x
+
+  4       v1        61.53       (in compute)  141.78       203.90      10.195      1.000000
+  4       v2        51.72       7.17         135.82       197.82      9.891       1.000000
+  4       ▲       speedup(wall) v2/v1 = 1.031 x
+
+  6       v1        87.70       (in compute)  99.79        186.96      9.348       1.000000
+  6       v2        82.42       7.52         91.43        183.52      9.176       1.000000
+  6       ▲       speedup(wall) v2/v1 = 1.019 x
+
+  8       v1        86.26       (in compute)  78.18        165.05      8.253       1.000000
+  8       v2        81.68       7.43         69.75        169.73      8.487       1.000000
+  8       ▲       speedup(wall) v2/v1 = 0.972 x
+
+
+▶ Dataset: soc-sinaweibo
+  Path: /root/Project/GraphData/csrdata/soc-sinaweibo
+  GPUs    Version   comm(ms)    scatter(ms)  compute(ms)  wall(ms)    avg/iter    PR_sum  
+  ------------------------------------------------------------------------------
+  2       v1        298.67      (in compute)  804.86       1104.43     55.222      1.000000
+  2       v2        359.18      19.49        783.76       1163.62     58.181      1.000000
+  2       ▲       speedup(wall) v2/v1 = 0.949 x
+
+  4       v1        182.95      (in compute)  419.69       603.22      30.161      1.000000
+  4       v2        172.46      19.34        387.15       610.48      30.524      1.000000
+  4       ▲       speedup(wall) v2/v1 = 0.988 x
+
+  6       v1        539.36      (in compute)  292.24       823.28      41.164      1.000000
+  6       v2        508.61      17.46        258.24       831.41      41.571      1.000000
+  6       ▲       speedup(wall) v2/v1 = 0.990 x
+
+  8       v1        215.50      (in compute)  218.06       435.30      21.765      1.000000
+  8       v2        144.74      16.73        194.33       432.27      21.613      1.000000
+  8       ▲       speedup(wall) v2/v1 = 1.007 x
+
+
+=======================================================================
+Done.

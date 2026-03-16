@@ -1,0 +1,82 @@
+[Rank 3] using GPU 3
+[Rank 2] using GPU 2
+[Rank 1] using GPU 1
+========================================
+Multi-GPU BFS
+  Graph     : /root/Project/GraphData/csrdata/uk-2005
+  Ranks/GPUs: 4
+  Source    : 0
+  Partition : ebp
+========================================
+[Rank 0] using GPU 0
+Graph: 39454463 vertices, 1566054250 edges
+Partition sizes: 13150657 11348850 9094537 5860419 
+Building communication plan...
+Total potential cross-partition vertex transfers: 10849895
+Building subgraphs...
+[Rank 2] subgraph: 9094537 local vertices, 5788666 small, 4458366 large warps
+[Rank 3] subgraph: 5860419 local vertices, 3210758 small, 4325553 large warps
+[Rank 1] subgraph: 11348850 local vertices, 8559292 small, 3881762 large warps
+[Rank 0] subgraph: 13150657 local vertices, 10353509 small, 3790218 large warps
+
+Running BFS from source 0...
+  Level   0: active=yes  sent=0  recv=0
+  Level   1: active=yes  sent=2  recv=0
+  Level   2: active=yes  sent=4  recv=3
+  Level   3: active=yes  sent=4  recv=3
+  Level   4: active=yes  sent=22  recv=10
+  Level   5: active=yes  sent=230  recv=224
+  Level   6: active=yes  sent=15725  recv=22828
+  Level   7: active=yes  sent=164188  recv=153137
+  Level   8: active=yes  sent=1448727  recv=1269101
+  Level   9: active=yes  sent=735316  recv=708672
+  Level  10: active=yes  sent=166785  recv=134781
+  Level  11: active=yes  sent=25903  recv=23997
+  Level  12: active=yes  sent=3315  recv=3717
+  Level  13: active=yes  sent=445  recv=588
+  Level  14: active=yes  sent=76  recv=52
+  Level  15: active=yes  sent=18  recv=9
+  Level  16: active=yes  sent=0  recv=3
+  Level  17: active=yes  sent=0  recv=0
+  Level  18: active=yes  sent=0  recv=0
+  Level  19: active=yes  sent=0  recv=0
+  Level  20: active=yes  sent=0  recv=0
+  Level  21: active=yes  sent=0  recv=0
+  Level  22: active=no  sent=0  recv=0
+
+========================================
+Timing over 23 BFS levels (max across ranks)
+  Communication total : 41.49 ms  (avg 1.804 ms/level)
+  Computation  total  : 100.50 ms  (avg 4.369 ms/level)
+  Wall-clock   total  : 142.08 ms
+----------------------------------------
+  [Fine-grained breakdown, rank 0 GPU]
+  ├─ memset(aggRes)    : 0.064 ms/level
+  ├─ segment_min(V5)  : 4.113 ms/level
+  └─ bfs_update       : 0.185 ms/level
+========================================
+
+=== BFS Results (source=0) ===
+  Reachable vertices: 39252879 / 39454463
+  Max distance (eccentricity): 22
+  First 20 vertices by BFS distance:
+    vertex       0  dist = 0
+    vertex       1  dist = 1
+    vertex       2  dist = 1
+    vertex       3  dist = 1
+    vertex       4  dist = 1
+    vertex       5  dist = 1
+    vertex      21  dist = 1
+    vertex      20  dist = 1
+    vertex      19  dist = 1
+    vertex      17  dist = 1
+    vertex      13  dist = 1
+    vertex      14  dist = 1
+    vertex      15  dist = 1
+    vertex      24  dist = 2
+    vertex      26  dist = 2
+    vertex      25  dist = 2
+    vertex      27  dist = 2
+    vertex      28  dist = 2
+    vertex      29  dist = 2
+    vertex      30  dist = 2

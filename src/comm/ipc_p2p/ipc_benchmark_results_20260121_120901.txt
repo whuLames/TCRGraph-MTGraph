@@ -1,0 +1,230 @@
+========================================
+MPI + CUDA IPC P2P Graph Benchmark
+========================================
+Test Date: Wed Jan 21 12:09:01 UTC 2026
+Graph Data Directory: /root/Project/GraphData/csrdata
+GPU Range: 2 - 8
+Number of Graphs: 5
+
+Graph Datasets:
+  - cit-Patents
+  - soc-sinaweibo
+  - soc-twitter
+  - uk-2005
+  - webbase-2001
+
+========================================
+Testing with 2 GPU(s)
+========================================
+
+  Testing graph: cit-Patents
+  Graph path: /root/Project/GraphData/csrdata/cit-Patents
+  [SUCCESS]
+  Results:
+
+  Testing graph: soc-sinaweibo
+  Graph path: /root/Project/GraphData/csrdata/soc-sinaweibo
+  [SUCCESS]
+  Results:
+
+  Testing graph: soc-twitter
+  Graph path: /root/Project/GraphData/csrdata/soc-twitter
+  [SUCCESS]
+  Results:
+
+  Testing graph: uk-2005
+  Graph path: /root/Project/GraphData/csrdata/uk-2005
+  [SUCCESS]
+  Results:
+
+  Testing graph: webbase-2001
+  Graph path: /root/Project/GraphData/csrdata/webbase-2001
+  [SUCCESS]
+  Results:
+
+
+========================================
+Testing with 3 GPU(s)
+========================================
+
+  Testing graph: cit-Patents
+  Graph path: /root/Project/GraphData/csrdata/cit-Patents
+  [SUCCESS]
+  Results:
+
+  Testing graph: soc-sinaweibo
+  Graph path: /root/Project/GraphData/csrdata/soc-sinaweibo
+  [SUCCESS]
+  Results:
+
+  Testing graph: soc-twitter
+  Graph path: /root/Project/GraphData/csrdata/soc-twitter
+  [SUCCESS]
+  Results:
+
+  Testing graph: uk-2005
+  Graph path: /root/Project/GraphData/csrdata/uk-2005
+  [SUCCESS]
+  Results:
+
+  Testing graph: webbase-2001
+  Graph path: /root/Project/GraphData/csrdata/webbase-2001
+  [SUCCESS]
+  Results:
+
+
+========================================
+Testing with 4 GPU(s)
+========================================
+
+  Testing graph: cit-Patents
+  Graph path: /root/Project/GraphData/csrdata/cit-Patents
+  [SUCCESS]
+  Results:
+
+  Testing graph: soc-sinaweibo
+  Graph path: /root/Project/GraphData/csrdata/soc-sinaweibo
+  [SUCCESS]
+  Results:
+
+  Testing graph: soc-twitter
+  Graph path: /root/Project/GraphData/csrdata/soc-twitter
+  [SUCCESS]
+  Results:
+
+  Testing graph: uk-2005
+  Graph path: /root/Project/GraphData/csrdata/uk-2005
+  [SUCCESS]
+  Results:
+
+  Testing graph: webbase-2001
+  Graph path: /root/Project/GraphData/csrdata/webbase-2001
+  [SUCCESS]
+  Results:
+
+
+========================================
+Testing with 5 GPU(s)
+========================================
+
+  Testing graph: cit-Patents
+  Graph path: /root/Project/GraphData/csrdata/cit-Patents
+  [SUCCESS]
+  Results:
+
+  Testing graph: soc-sinaweibo
+  Graph path: /root/Project/GraphData/csrdata/soc-sinaweibo
+  [SUCCESS]
+  Results:
+
+  Testing graph: soc-twitter
+  Graph path: /root/Project/GraphData/csrdata/soc-twitter
+  [SUCCESS]
+  Results:
+
+  Testing graph: uk-2005
+  Graph path: /root/Project/GraphData/csrdata/uk-2005
+  [SUCCESS]
+  Results:
+
+  Testing graph: webbase-2001
+  Graph path: /root/Project/GraphData/csrdata/webbase-2001
+  [SUCCESS]
+  Results:
+
+
+========================================
+Testing with 6 GPU(s)
+========================================
+
+  Testing graph: cit-Patents
+  Graph path: /root/Project/GraphData/csrdata/cit-Patents
+  [SUCCESS]
+  Results:
+
+  Testing graph: soc-sinaweibo
+  Graph path: /root/Project/GraphData/csrdata/soc-sinaweibo
+  [SUCCESS]
+  Results:
+
+  Testing graph: soc-twitter
+  Graph path: /root/Project/GraphData/csrdata/soc-twitter
+  [SUCCESS]
+  Results:
+
+  Testing graph: uk-2005
+  Graph path: /root/Project/GraphData/csrdata/uk-2005
+  [SUCCESS]
+  Results:
+
+  Testing graph: webbase-2001
+  Graph path: /root/Project/GraphData/csrdata/webbase-2001
+  [SUCCESS]
+  Results:
+
+
+========================================
+Testing with 7 GPU(s)
+========================================
+
+  Testing graph: cit-Patents
+  Graph path: /root/Project/GraphData/csrdata/cit-Patents
+  [SUCCESS]
+  Results:
+
+  Testing graph: soc-sinaweibo
+  Graph path: /root/Project/GraphData/csrdata/soc-sinaweibo
+  [SUCCESS]
+  Results:
+
+  Testing graph: soc-twitter
+  Graph path: /root/Project/GraphData/csrdata/soc-twitter
+  [SUCCESS]
+  Results:
+
+  Testing graph: uk-2005
+  Graph path: /root/Project/GraphData/csrdata/uk-2005
+  [SUCCESS]
+  Results:
+
+  Testing graph: webbase-2001
+  Graph path: /root/Project/GraphData/csrdata/webbase-2001
+  [SUCCESS]
+  Results:
+
+
+========================================
+Testing with 8 GPU(s)
+========================================
+
+  Testing graph: cit-Patents
+  Graph path: /root/Project/GraphData/csrdata/cit-Patents
+  [SUCCESS]
+  Results:
+
+  Testing graph: soc-sinaweibo
+  Graph path: /root/Project/GraphData/csrdata/soc-sinaweibo
+  [SUCCESS]
+  Results:
+
+  Testing graph: soc-twitter
+  Graph path: /root/Project/GraphData/csrdata/soc-twitter
+  [SUCCESS]
+  Results:
+
+  Testing graph: uk-2005
+  Graph path: /root/Project/GraphData/csrdata/uk-2005
+  [SUCCESS]
+  Results:
+
+  Testing graph: webbase-2001
+  Graph path: /root/Project/GraphData/csrdata/webbase-2001
+  [SUCCESS]
+  Results:
+
+
+========================================
+IPC Benchmark Test Completed
+========================================
+End Time: Wed Jan 21 12:40:19 UTC 2026
+Total Tests: 35

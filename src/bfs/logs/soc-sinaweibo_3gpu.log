@@ -1,0 +1,63 @@
+========================================
+Multi-GPU BFS
+  Graph     : /root/Project/GraphData/csrdata/soc-sinaweibo
+  Ranks/GPUs: 3
+  Source    : 0
+  Partition : ebp
+========================================
+[Rank 0] using GPU 0
+[Rank 2] using GPU 2
+[Rank 1] using GPU 1
+Graph: 58655849 vertices, 522642142 edges
+Partition sizes: 264650 16316844 42074355 
+Building communication plan...
+Total potential cross-partition vertex transfers: 70273453
+Building subgraphs...
+[Rank 0] subgraph: 264650 local vertices, 150145 small, 1409543 large warps
+[Rank 1] subgraph: 16316844 local vertices, 15900632 small, 1179627 large warps
+[Rank 2] subgraph: 42074355 local vertices, 41460591 small, 668962 large warps
+
+Running BFS from source 0...
+  Level   0: active=yes  sent=2  recv=0
+  Level   1: active=yes  sent=86  recv=2089
+  Level   2: active=yes  sent=94833  recv=483859
+  Level   3: active=yes  sent=206625  recv=40811202
+  Level   4: active=yes  sent=1584  recv=4529689
+  Level   5: active=no  sent=0  recv=148
+
+========================================
+Timing over 6 BFS levels (max across ranks)
+  Communication total : 70.50 ms  (avg 11.750 ms/level)
+  Computation  total  : 155.92 ms  (avg 25.987 ms/level)
+  Wall-clock   total  : 223.12 ms
+----------------------------------------
+  [Fine-grained breakdown, rank 0 GPU]
+  ├─ memset(aggRes)    : 0.007 ms/level
+  ├─ segment_min(V5)  : 25.955 ms/level
+  └─ bfs_update       : 0.016 ms/level
+========================================
+
+=== BFS Results (source=0) ===
+  Reachable vertices: 58655820 / 58655849
+  Max distance (eccentricity): 5
+  First 20 vertices by BFS distance:
+    vertex       0  dist = 0
+    vertex 16583233  dist = 1
+    vertex 41155159  dist = 1
+    vertex 52500101  dist = 1
+    vertex 8594663  dist = 1
+    vertex 11635166  dist = 1
+    vertex 29282346  dist = 1
+    vertex 14820312  dist = 1
+    vertex 1761310  dist = 1
+    vertex 37976706  dist = 1
+    vertex 29281996  dist = 1
+    vertex 25121895  dist = 1
+    vertex 39223765  dist = 1
+    vertex  314985  dist = 1
+    vertex 33785663  dist = 1
+    vertex 57537750  dist = 1
+    vertex 14143499  dist = 1
+    vertex 5730397  dist = 1
+    vertex 18502639  dist = 1
+    vertex 40710842  dist = 1

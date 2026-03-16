@@ -1,0 +1,66 @@
+[Rank 2] using GPU 2
+========================================
+Multi-GPU BFS
+  Graph     : /root/Project/GraphData/csrdata/soc-sinaweibo
+  Ranks/GPUs: 4
+  Source    : 0
+  Partition : ebp
+========================================
+[Rank 0] using GPU 0
+[Rank 3] using GPU 3
+[Rank 1] using GPU 1
+Graph: 58655849 vertices, 522642142 edges
+Partition sizes: 245464 252651 25171676 32986058 
+Building communication plan...
+Total potential cross-partition vertex transfers: 84015698
+Building subgraphs...
+[Rank 0] subgraph: 245464 local vertices, 143113 small, 1063422 large warps
+[Rank 1] subgraph: 252651 local vertices, 168090 small, 1058547 large warps
+[Rank 2] subgraph: 25171676 local vertices, 24642587 small, 674932 large warps
+[Rank 3] subgraph: 32986058 local vertices, 32557578 small, 461231 large warps
+
+Running BFS from source 0...
+Level   frontier_nodes    frontier_edges     comm_ms  compute_ms        sent        recv
+0                  1              2143      13.306      19.447           3           0
+1               2143            595292      16.989      19.431         115        2096
+2             545389         209736519       3.065      19.421      118677      484447
+3           49247235         301648909      16.130      19.424      302845    34175804
+4            8857324          10655489       4.701      19.378        1955     3551834
+5               3728              3760       2.634      19.399           0         129
+
+========================================
+Timing over 6 BFS levels (max across ranks)
+  Communication total : 58.84 ms  (avg 9.807 ms/level)
+  Computation  total  : 119.91 ms  (avg 19.985 ms/level)
+  Wall-clock   total  : 179.00 ms
+----------------------------------------
+  [Fine-grained breakdown, rank 0 GPU]
+  ├─ memset(aggRes)    : 0.009 ms/level
+  ├─ segment_min(V5)  : 19.392 ms/level
+  └─ bfs_update       : 0.016 ms/level
+========================================
+
+=== BFS Results (source=0) ===
+  Reachable vertices: 58655820 / 58655849
+  Max distance (eccentricity): 5
+  First 20 vertices by BFS distance:
+    vertex       0  dist = 0
+    vertex 16583233  dist = 1
+    vertex 41155159  dist = 1
+    vertex 52500101  dist = 1
+    vertex 8594663  dist = 1
+    vertex 11635166  dist = 1
+    vertex 29282346  dist = 1
+    vertex 14820312  dist = 1
+    vertex 1761310  dist = 1
+    vertex 37976706  dist = 1
+    vertex 29281996  dist = 1
+    vertex 25121895  dist = 1
+    vertex 39223765  dist = 1
+    vertex  314985  dist = 1
+    vertex 33785663  dist = 1
+    vertex 57537750  dist = 1
+    vertex 14143499  dist = 1
+    vertex 5730397  dist = 1
+    vertex 18502639  dist = 1
+    vertex 40710842  dist = 1

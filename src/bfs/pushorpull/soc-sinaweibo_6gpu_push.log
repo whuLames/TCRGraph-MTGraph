@@ -1,0 +1,71 @@
+[Rank 4] using GPU 4
+[Rank 2] using GPU 2
+========================================
+Multi-GPU BFS (Push)
+  Graph     : /root/Project/GraphData/csrdata/soc-sinaweibo
+  Ranks/GPUs: 6
+  Source    : 0
+  Partition : ebp
+========================================
+[Rank 0] using GPU 0
+[Rank 5] using GPU 5
+[Rank 3] using GPU 3
+[Rank 1] using GPU 1
+Graph: 58655849 vertices, 522642142 edges
+Partition sizes: 178952 85699 233472 16084338 19489520 22583868 
+Building push communication plan...
+Total cross-partition push edges: 506065758
+Building subgraphs...
+[Rank 4] subgraph: 19489520 local vertices, 87107062 local edges, 87094374 cross-partition push edges
+[Rank 5] subgraph: 22583868 local vertices, 87102323 local edges, 87101355 cross-partition push edges
+[Rank 3] subgraph: 16084338 local vertices, 87107082 local edges, 79559398 cross-partition push edges
+[Rank 0] subgraph: 178952 local vertices, 87109534 local edges, 82536188 cross-partition push edges
+[Rank 2] subgraph: 233472 local vertices, 87107071 local edges, 84465741 cross-partition push edges
+[Rank 1] subgraph: 85699 local vertices, 87109070 local edges, 85308702 cross-partition push edges
+
+Running BFS (push) from source 0...
+Level   frontier_nodes    frontier_edges     comm_ms  compute_ms        sent        recv
+0                  1              2143      15.441       0.187        2106           0
+1               2143            595292      24.971      16.590      428835       17917
+2             545389         209736519      39.257       6.972    61873033     8009467
+3           49247235         301648909      50.807       3.023    20229847    71839332
+4            8857324          10655489       6.826       0.099        2367     2669400
+5               3728              3760       3.904       0.025           0          72
+
+========================================
+Timing over 6 BFS levels (max across ranks)
+  Communication total : 170.31 ms  (avg 28.386 ms/level)
+  Computation  total  : 47.42 ms  (avg 7.903 ms/level)
+  Wall-clock   total  : 253.56 ms
+----------------------------------------
+  [Fine-grained breakdown, rank 0 GPU]
+  ├─ memset(aggRes)    : 0.010 ms/level
+  ├─ push_local       : 4.095 ms/level
+  ├─ apply_recv_push  : 0.365 ms/level
+  └─ bfs_update       : 0.012 ms/level
+========================================
+
+=== BFS Results (source=0) ===
+  Reachable vertices: 58655820 / 58655849
+  Max distance (eccentricity): 5
+  First 20 vertices by BFS distance:
+    vertex       0  dist = 0
+    vertex 16583233  dist = 1
+    vertex 41155159  dist = 1
+    vertex 52500101  dist = 1
+    vertex 8594663  dist = 1
+    vertex 11635166  dist = 1
+    vertex 29282346  dist = 1
+    vertex 14820312  dist = 1
+    vertex 1761310  dist = 1
+    vertex 37976706  dist = 1
+    vertex 29281996  dist = 1
+    vertex 25121895  dist = 1
+    vertex 39223765  dist = 1
+    vertex  314985  dist = 1
+    vertex 33785663  dist = 1
+    vertex 57537750  dist = 1
+    vertex 14143499  dist = 1
+    vertex 5730397  dist = 1
+    vertex 18502639  dist = 1
+    vertex 40710842  dist = 1

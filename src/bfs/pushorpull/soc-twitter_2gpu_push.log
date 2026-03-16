@@ -1,0 +1,75 @@
+========================================
+Multi-GPU BFS (Push)
+  Graph     : /root/Project/GraphData/csrdata/soc-twitter
+  Ranks/GPUs: 2
+  Source    : 0
+  Partition : ebp
+========================================
+[Rank 0] using GPU 0
+[Rank 1] using GPU 1
+Graph: 21297772 vertices, 530051618 edges
+Partition sizes: 10137888 11159884 
+Building push communication plan...
+Total cross-partition push edges: 189589144
+Building subgraphs...
+[Rank 0] subgraph: 10137888 local vertices, 265027720 local edges, 94794572 cross-partition push edges
+[Rank 1] subgraph: 11159884 local vertices, 265023898 local edges, 94794572 cross-partition push edges
+
+Running BFS (push) from source 0...
+Level   frontier_nodes    frontier_edges     comm_ms  compute_ms        sent        recv
+0                  1                 1       3.673       0.264           0           0
+1                  1                 2       3.466       0.245           0           0
+2                  1                 2       3.424       0.245           0           0
+3                  1              2150       6.294       0.324         986           0
+4               2149           3759678       6.716       9.009     1625964      156908
+5             651554         344425896      28.436      50.635    69371747    64595098
+6           10234050         150191396      13.232       9.487    19424714    26853709
+7            7675243          27400816       5.488       2.703     3986230     2863568
+8            2180507           3513905       3.673       0.697      337706      279584
+9             441786            606497       3.485       0.342       38835       37295
+10             88934            117909       3.458       0.267        6700        6686
+11             18400             25968       3.458       0.248        1293        1360
+12              4005              5672       3.452       0.247         320         258
+13               866              1264       3.448       0.244          50          87
+14               208               363       3.453       0.244          24           9
+15                50                77       3.444       0.245           0           9
+16                13                19       3.445       0.244           3           0
+17                 3                 3       3.446       0.244           0           1
+
+========================================
+Timing over 18 BFS levels (max across ranks)
+  Communication total : 105.52 ms  (avg 5.862 ms/level)
+  Computation  total  : 77.25 ms  (avg 4.292 ms/level)
+  Wall-clock   total  : 191.18 ms
+----------------------------------------
+  [Fine-grained breakdown, rank 0 GPU]
+  ├─ memset(aggRes)    : 0.052 ms/level
+  ├─ push_local       : 3.438 ms/level
+  ├─ apply_recv_push  : 0.538 ms/level
+  └─ bfs_update       : 0.191 ms/level
+========================================
+
+=== BFS Results (source=0) ===
+  Reachable vertices: 21297772 / 21297772
+  Max distance (eccentricity): 17
+  First 20 vertices by BFS distance:
+    vertex       0  dist = 0
+    vertex       1  dist = 1
+    vertex       2  dist = 2
+    vertex  429844  dist = 3
+    vertex 8456877  dist = 4
+    vertex  433397  dist = 4
+    vertex 11414062  dist = 4
+    vertex 5229710  dist = 4
+    vertex  809613  dist = 4
+    vertex 11912696  dist = 4
+    vertex 10115175  dist = 4
+    vertex 10115106  dist = 4
+    vertex 4874734  dist = 4
+    vertex 10398637  dist = 4
+    vertex 10115006  dist = 4
+    vertex 10869496  dist = 4
+    vertex 10114926  dist = 4
+    vertex 17072345  dist = 4
+    vertex  434137  dist = 4
+    vertex 10397088  dist = 4

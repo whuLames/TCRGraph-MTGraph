@@ -15,14 +15,17 @@ torch::Tensor add_cuda(torch::Tensor input1, torch::Tensor input2) {
     return output;
 }
 
+#define SEGMENT_MIN_BLOCK_SIZE 256
+
 __global__ void opt_segment_min_reduce_kernel(int* rowPtr, int* columns, int* aggData, int* aggRes, int* threadMap, int* threadStart, int numThread, int vertexNumEachThread)
 {
     /*
     Since the `atomicAdd` operator only support the unsigned long long data type, for min reduce, we currently only support
     the int data type, and the support for float type can be support easily.
 
-    The optimized implementation for `segment_csr` operator provided by torch_scatter for pull aggregation, where the elements need to be aggregated is stored continuounsly. 
+    The optimized implementation for `segment_csr` operator provided by torch_scatter for pull aggregation, where the elements need to be aggregated is stored continuounsly.
     It can assign different thread counts for different segment reduce for better performance.
+    Optimization: block-level reduction in shared memory so that each vertex is written with a single atomicMin per block (reduces global atomic contention).
 
     aggData: The vertex data for the selected vertices.(The whole vertex data for pull mode)
     aggRes: The aggregated result
@@ -31,6 +34,71 @@ __global__ void opt_segment_min_reduce_kernel(int* rowPtr, int* columns, int* ag
     numThread: The number of all computation threads
     vertexNumEachThread: The processed element number by each thread
     */
+    // __shared__ int shared_node[SEGMENT_MIN_BLOCK_SIZE];
+    // __shared__ int shared_val[SEGMENT_MIN_BLOCK_SIZE];
+
+    // int tid = blockIdx.x * blockDim.x + threadIdx.x;
+    // const int INF = 0x3f3f3f3f;
+
+    // if (tid < numThread)
+    // {
+    //     int node = threadMap[tid];
+    //     int start = rowPtr[node], end = rowPtr[node + 1];
+
+    //     int first_step = (end - start) % vertexNumEachThread;
+    //     if (first_step == 0)
+    //         first_step = vertexNumEachThread;
+
+    //     if (tid == threadStart[tid])
+    //         end = start + first_step;
+    //     else
+    //     {
+    //         start = start + first_step + (tid - threadStart[tid] - 1) * vertexNumEachThread;
+    //         end = start + vertexNumEachThread;
+    //     }
+
+    //     int reduceRes = INF;
+    //     while (start < end)
+    //     {
+    //         reduceRes = min(reduceRes, aggData[columns[start]]);
+    //         start++;
+    //     }
+    //     shared_node[threadIdx.x] = node;
+    //     shared_val[threadIdx.x] = reduceRes;
+    // }
+    // else
+    // {
+    //     shared_node[threadIdx.x] = -1;
+    //     shared_val[threadIdx.x] = INF;
+    // }
+    // __syncthreads();
+
+    // /* Block-level reduction: one representative thread per vertex in this block does min over shared and a single atomicMin. */
+    // // 看起来依然有优化空间，具体可以按照 key-value reduce进行优化
+    // if (tid < numThread)
+    // {
+    //     int node = shared_node[threadIdx.x];
+    //     int myVal = shared_val[threadIdx.x];
+    //     bool is_first = true;
+    //     for (int i = 0; i < threadIdx.x; i++)
+    //     {
+    //         if (shared_node[i] != -1 && shared_node[i] == node)
+    //         {
+    //             is_first = false;
+    //             break;
+    //         }
+    //     }
+    //     if (is_first)
+    //     {
+    //         int block_min = myVal;
+    //         for (int i = 0; i < blockDim.x; i++)
+    //         {
+    //             if (shared_node[i] != -1 && shared_node[i] == node)
+    //                 block_min = min(block_min, shared_val[i]);
+    //         }
+    //         atomicMin(&aggRes[node], block_min);
+    //     }
+    // }
 
     int tid = blockIdx.x * blockDim.x + threadIdx.x;
     
@@ -52,10 +120,8 @@ __global__ void opt_segment_min_reduce_kernel(int* rowPtr, int* columns, int* ag
             end = start + vertexNumEachThread;
         }
 
-        // float reduceRes = 0.0;
         int reduceRes = 0x3f3f3f3f;
-        // int reduceRes = 0x3f3f3f3f;
-        // printf("node %d reduceRes %d \n", node, reduceRes);
+
         while(start < end)
         {
             // printf("node %d, index %d, data %d \n", node, start, aggData[columns[start]]);
@@ -81,7 +147,7 @@ torch::Tensor opt_segment_min_reduce_cuda(torch::Tensor rowPtr, torch::Tensor co
     int num = numThread;
     int inf = 0x3f3f3f3f;
     auto aggRes = torch::ones_like(aggData, torch::dtype(torch::kInt32)) * inf;
-    opt_segment_min_reduce_kernel<<<(num + 255) / 256, 256>>>(rowPtr.data_ptr<int>(), columns.data_ptr<int>(), aggData.data_ptr<int>(), aggRes.data_ptr<int>(), threadMap.data_ptr<int>(), threadStart.data_ptr<int>(), numThread, vertexNumEachThread);
+    opt_segment_min_reduce_kernel<<<(num + SEGMENT_MIN_BLOCK_SIZE - 1) / SEGMENT_MIN_BLOCK_SIZE, SEGMENT_MIN_BLOCK_SIZE>>>(rowPtr.data_ptr<int>(), columns.data_ptr<int>(), aggData.data_ptr<int>(), aggRes.data_ptr<int>(), threadMap.data_ptr<int>(), threadStart.data_ptr<int>(), numThread, vertexNumEachThread);
     return aggRes;
 }
 

@@ -1,0 +1,761 @@
+========================================
+[1/28] Testing GPU 0 <-> GPU 1
+========================================
+[Rank 1] GPU 1: Tesla V100-SXM2-32GB
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 0: Tesla V100-SXM2-32GB
+GPU Pair: 0 <-> 1
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    4.671 ms
+Min time:         4.659 ms
+Max time:         4.685 ms
+Std deviation:    0.006 ms
+Bandwidth:        44.90 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=4.671 ms, Bandwidth=44.90 GB/s
+
+========================================
+[2/28] Testing GPU 0 <-> GPU 2
+========================================
+[Rank 1] GPU 2: Tesla V100-SXM2-32GB
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 0: Tesla V100-SXM2-32GB
+GPU Pair: 0 <-> 2
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    2.388 ms
+Min time:         2.380 ms
+Max time:         2.398 ms
+Std deviation:    0.004 ms
+Bandwidth:        87.82 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=2.388 ms, Bandwidth=87.82 GB/s
+
+========================================
+[3/28] Testing GPU 0 <-> GPU 3
+========================================
+[Rank 1] GPU 3: Tesla V100-SXM2-32GB
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 0: Tesla V100-SXM2-32GB
+GPU Pair: 0 <-> 3
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    4.660 ms
+Min time:         4.650 ms
+Max time:         4.674 ms
+Std deviation:    0.006 ms
+Bandwidth:        45.00 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=4.660 ms, Bandwidth=45.00 GB/s
+
+========================================
+[4/28] Testing GPU 0 <-> GPU 4
+========================================
+[Rank 1] GPU 4: Tesla V100-SXM2-32GB
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 0: Tesla V100-SXM2-32GB
+GPU Pair: 0 <-> 4
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    11.127 ms
+Min time:         11.119 ms
+Max time:         11.144 ms
+Std deviation:    0.005 ms
+Bandwidth:        18.85 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=11.127 ms, Bandwidth=18.85 GB/s
+
+========================================
+[5/28] Testing GPU 0 <-> GPU 5
+========================================
+[Rank 1] GPU 5: Tesla V100-SXM2-32GB
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 0: Tesla V100-SXM2-32GB
+GPU Pair: 0 <-> 5
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    11.148 ms
+Min time:         11.135 ms
+Max time:         11.170 ms
+Std deviation:    0.006 ms
+Bandwidth:        18.81 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=11.148 ms, Bandwidth=18.81 GB/s
+
+========================================
+[6/28] Testing GPU 0 <-> GPU 6
+========================================
+[Rank 1] GPU 6: Tesla V100-SXM2-32GB
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 0: Tesla V100-SXM2-32GB
+GPU Pair: 0 <-> 6
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    11.167 ms
+Min time:         11.119 ms
+Max time:         13.028 ms
+Std deviation:    0.266 ms
+Bandwidth:        18.78 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=11.167 ms, Bandwidth=18.78 GB/s
+
+========================================
+[7/28] Testing GPU 0 <-> GPU 7
+========================================
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 0: Tesla V100-SXM2-32GB
+[Rank 1] GPU 7: Tesla V100-SXM2-32GB
+GPU Pair: 0 <-> 7
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    2.407 ms
+Min time:         2.368 ms
+Max time:         3.986 ms
+Std deviation:    0.226 ms
+Bandwidth:        87.13 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=2.407 ms, Bandwidth=87.13 GB/s
+
+========================================
+[8/28] Testing GPU 1 <-> GPU 2
+========================================
+[Rank 1] GPU 2: Tesla V100-SXM2-32GB
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 1: Tesla V100-SXM2-32GB
+GPU Pair: 1 <-> 2
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    4.665 ms
+Min time:         4.649 ms
+Max time:         4.737 ms
+Std deviation:    0.012 ms
+Bandwidth:        44.96 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=4.665 ms, Bandwidth=44.96 GB/s
+
+========================================
+[9/28] Testing GPU 1 <-> GPU 3
+========================================
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 1: Tesla V100-SXM2-32GB
+[Rank 1] GPU 3: Tesla V100-SXM2-32GB
+GPU Pair: 1 <-> 3
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    2.433 ms
+Min time:         2.369 ms
+Max time:         5.298 ms
+Std deviation:    0.409 ms
+Bandwidth:        86.18 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=2.433 ms, Bandwidth=86.18 GB/s
+
+========================================
+[10/28] Testing GPU 1 <-> GPU 4
+========================================
+[Rank 1] GPU 4: Tesla V100-SXM2-32GB
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 1: Tesla V100-SXM2-32GB
+GPU Pair: 1 <-> 4
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    10.117 ms
+Min time:         10.029 ms
+Max time:         12.092 ms
+Std deviation:    0.283 ms
+Bandwidth:        20.73 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=10.117 ms, Bandwidth=20.73 GB/s
+
+========================================
+[11/28] Testing GPU 1 <-> GPU 5
+========================================
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 1: Tesla V100-SXM2-32GB
+[Rank 1] GPU 5: Tesla V100-SXM2-32GB
+GPU Pair: 1 <-> 5
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    10.924 ms
+Min time:         10.800 ms
+Max time:         13.729 ms
+Std deviation:    0.410 ms
+Bandwidth:        19.20 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=10.924 ms, Bandwidth=19.20 GB/s
+
+========================================
+[12/28] Testing GPU 1 <-> GPU 6
+========================================
+[Rank 1] GPU 6: Tesla V100-SXM2-32GB
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 1: Tesla V100-SXM2-32GB
+GPU Pair: 1 <-> 6
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    2.374 ms
+Min time:         2.371 ms
+Max time:         2.378 ms
+Std deviation:    0.002 ms
+Bandwidth:        88.33 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=2.374 ms, Bandwidth=88.33 GB/s
+
+========================================
+[13/28] Testing GPU 1 <-> GPU 7
+========================================
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 1: Tesla V100-SXM2-32GB
+[Rank 1] GPU 7: Tesla V100-SXM2-32GB
+GPU Pair: 1 <-> 7
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    10.825 ms
+Min time:         10.803 ms
+Max time:         10.895 ms
+Std deviation:    0.013 ms
+Bandwidth:        19.37 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=10.825 ms, Bandwidth=19.37 GB/s
+
+========================================
+[14/28] Testing GPU 2 <-> GPU 3
+========================================
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 2: Tesla V100-SXM2-32GB
+[Rank 1] GPU 3: Tesla V100-SXM2-32GB
+GPU Pair: 2 <-> 3
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    2.418 ms
+Min time:         2.368 ms
+Max time:         4.528 ms
+Std deviation:    0.301 ms
+Bandwidth:        86.73 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=2.418 ms, Bandwidth=86.73 GB/s
+
+========================================
+[15/28] Testing GPU 2 <-> GPU 4
+========================================
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 2: Tesla V100-SXM2-32GB
+[Rank 1] GPU 4: Tesla V100-SXM2-32GB
+GPU Pair: 2 <-> 4
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    11.189 ms
+Min time:         11.115 ms
+Max time:         14.195 ms
+Std deviation:    0.430 ms
+Bandwidth:        18.74 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=11.189 ms, Bandwidth=18.74 GB/s
+
+========================================
+[16/28] Testing GPU 2 <-> GPU 5
+========================================
+[Rank 1] GPU 5: Tesla V100-SXM2-32GB
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 2: Tesla V100-SXM2-32GB
+GPU Pair: 2 <-> 5
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    4.661 ms
+Min time:         4.652 ms
+Max time:         4.672 ms
+Std deviation:    0.005 ms
+Bandwidth:        44.99 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=4.661 ms, Bandwidth=44.99 GB/s
+
+========================================
+[17/28] Testing GPU 2 <-> GPU 6
+========================================
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 2: Tesla V100-SXM2-32GB
+[Rank 1] GPU 6: Tesla V100-SXM2-32GB
+GPU Pair: 2 <-> 6
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    11.130 ms
+Min time:         11.117 ms
+Max time:         11.169 ms
+Std deviation:    0.009 ms
+Bandwidth:        18.84 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=11.130 ms, Bandwidth=18.84 GB/s
+
+========================================
+[18/28] Testing GPU 2 <-> GPU 7
+========================================
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 2: Tesla V100-SXM2-32GB
+[Rank 1] GPU 7: Tesla V100-SXM2-32GB
+GPU Pair: 2 <-> 7
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    11.152 ms
+Min time:         11.143 ms
+Max time:         11.190 ms
+Std deviation:    0.007 ms
+Bandwidth:        18.80 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=11.152 ms, Bandwidth=18.80 GB/s
+
+========================================
+[19/28] Testing GPU 3 <-> GPU 4
+========================================
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 3: Tesla V100-SXM2-32GB
+[Rank 1] GPU 4: Tesla V100-SXM2-32GB
+GPU Pair: 3 <-> 4
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    4.737 ms
+Min time:         4.654 ms
+Max time:         8.031 ms
+Std deviation:    0.471 ms
+Bandwidth:        44.27 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=4.737 ms, Bandwidth=44.27 GB/s
+
+========================================
+[20/28] Testing GPU 3 <-> GPU 5
+========================================
+[Rank 1] GPU 5: Tesla V100-SXM2-32GB
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 3: Tesla V100-SXM2-32GB
+GPU Pair: 3 <-> 5
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    10.819 ms
+Min time:         10.794 ms
+Max time:         10.847 ms
+Std deviation:    0.008 ms
+Bandwidth:        19.38 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=10.819 ms, Bandwidth=19.38 GB/s
+
+========================================
+[21/28] Testing GPU 3 <-> GPU 6
+========================================
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 3: Tesla V100-SXM2-32GB
+[Rank 1] GPU 6: Tesla V100-SXM2-32GB
+GPU Pair: 3 <-> 6
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    10.087 ms
+Min time:         10.050 ms
+Max time:         10.155 ms
+Std deviation:    0.024 ms
+Bandwidth:        20.79 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=10.087 ms, Bandwidth=20.79 GB/s
+
+========================================
+[22/28] Testing GPU 3 <-> GPU 7
+========================================
+[Rank 1] GPU 7: Tesla V100-SXM2-32GB
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 3: Tesla V100-SXM2-32GB
+GPU Pair: 3 <-> 7
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    10.822 ms
+Min time:         10.797 ms
+Max time:         10.856 ms
+Std deviation:    0.010 ms
+Bandwidth:        19.38 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=10.822 ms, Bandwidth=19.38 GB/s
+
+========================================
+[23/28] Testing GPU 4 <-> GPU 5
+========================================
+[Rank 1] GPU 5: Tesla V100-SXM2-32GB
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 4: Tesla V100-SXM2-32GB
+GPU Pair: 4 <-> 5
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    2.374 ms
+Min time:         2.368 ms
+Max time:         2.379 ms
+Std deviation:    0.003 ms
+Bandwidth:        88.34 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=2.374 ms, Bandwidth=88.34 GB/s
+
+========================================
+[24/28] Testing GPU 4 <-> GPU 6
+========================================
+[Rank 1] GPU 6: Tesla V100-SXM2-32GB
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 4: Tesla V100-SXM2-32GB
+GPU Pair: 4 <-> 6
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    2.374 ms
+Min time:         2.367 ms
+Max time:         2.379 ms
+Std deviation:    0.003 ms
+Bandwidth:        88.36 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=2.374 ms, Bandwidth=88.36 GB/s
+
+========================================
+[25/28] Testing GPU 4 <-> GPU 7
+========================================
+[Rank 1] GPU 7: Tesla V100-SXM2-32GB
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 4: Tesla V100-SXM2-32GB
+GPU Pair: 4 <-> 7
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    4.660 ms
+Min time:         4.649 ms
+Max time:         4.670 ms
+Std deviation:    0.005 ms
+Bandwidth:        45.00 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=4.660 ms, Bandwidth=45.00 GB/s
+
+========================================
+[26/28] Testing GPU 5 <-> GPU 6
+========================================
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 5: Tesla V100-SXM2-32GB
+[Rank 1] GPU 6: Tesla V100-SXM2-32GB
+GPU Pair: 5 <-> 6
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    4.688 ms
+Min time:         4.641 ms
+Max time:         5.962 ms
+Std deviation:    0.182 ms
+Bandwidth:        44.74 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=4.688 ms, Bandwidth=44.74 GB/s
+
+========================================
+[27/28] Testing GPU 5 <-> GPU 7
+========================================
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 5: Tesla V100-SXM2-32GB
+[Rank 1] GPU 7: Tesla V100-SXM2-32GB
+GPU Pair: 5 <-> 7
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    2.409 ms
+Min time:         2.368 ms
+Max time:         4.087 ms
+Std deviation:    0.240 ms
+Bandwidth:        87.06 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=2.409 ms, Bandwidth=87.06 GB/s
+
+========================================
+[28/28] Testing GPU 6 <-> GPU 7
+========================================
+[Rank 1] GPU 7: Tesla V100-SXM2-32GB
+
+========================================
+NCCL P2P Transfer Test
+========================================
+[Rank 0] GPU 6: Tesla V100-SXM2-32GB
+GPU Pair: 6 <-> 7
+Data Size: 100 MB
+Iterations: 50
+========================================
+
+
+========================================
+Test Results
+========================================
+Average time:    4.692 ms
+Min time:         4.646 ms
+Max time:         6.198 ms
+Std deviation:    0.215 ms
+Bandwidth:        44.70 GB/s
+Data size:        100.00 MB
+========================================
+Results: Avg=4.692 ms, Bandwidth=44.70 GB/s
+
+========================================
+All tests completed!
+Results saved to: nccl_p2p_results_20260122_043432.csv
+Log saved to: nccl_p2p_log_20260122_043432.txt
+========================================

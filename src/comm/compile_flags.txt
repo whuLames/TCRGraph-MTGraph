@@ -1,0 +1,15 @@
+-std=c++17
+-x
+c++
+-I/usr/local/cuda/include
+-I/usr/include
+-I/usr/local/include
+-I${workspaceFolder}/MTGraph/src
+-I${workspaceFolder}/MTGraph/src/comm
+-Wall
+-Wextra
+-Wno-unknown-pragmas
+-Wno-missing-field-initializers
+
+
+

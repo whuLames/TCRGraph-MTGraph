@@ -1,0 +1,33 @@
+========================================
+MPI P2P Graph Communication Benchmark
+========================================
+Test Date: Thu Jan 22 09:27:20 UTC 2026
+Graph Data Directory: /root/Project/GraphData/csrdata
+GPU Range: 2 - 8
+Number of Graphs: 5
+
+Graph Datasets:
+  - cit-Patents
+  - soc-sinaweibo
+  - soc-twitter
+  - uk-2005
+  - webbase-2001
+
+========================================
+Testing with 2 GPU(s)
+========================================
+
+  Testing graph: cit-Patents
+  Graph path: /root/Project/GraphData/csrdata/cit-Patents
+  [SUCCESS]
+  Results:
+
+  Testing graph: soc-sinaweibo
+  Graph path: /root/Project/GraphData/csrdata/soc-sinaweibo
+  [FAILED]
+  Error occurred during execution. Check benchmark_log_20260122_092720.txt for details.
+    row_ptr: 58655850 columns: 522642142
+    num_vertices: 58655849 num_edges: 522642142
+    get degrees !
+    The vertex in 1 subgraph is 58157745 
+

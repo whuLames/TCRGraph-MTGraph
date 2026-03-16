@@ -1,0 +1,1120 @@
+========================================
+Testing with 2 GPU(s)
+========================================
+
+  Testing graph: cit-Patents
+  Graph path: /root/Project/GraphData/csrdata/cit-Patents
+使用 2 个进程，每个进程对应一个 GPU
+row_ptr: 3774769 columns: 33037895
+num_vertices: 3774768 num_edges: 33037895
+get degrees !
+The vertex in 1 subgraph is 1293288 
+The Global Message Count: 2852603
+rank 0 needs to receive 1087849 elements (id+attr pairs)
+rank 1 needs to receive 1764754 elements (id+attr pairs)
+get degrees !
+The vertex in 1 subgraph is 1293288 
+构建子图...
+子图构建完成：局部顶点数=3774768, 线程数=2767143
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              0.924 ms
+步骤2 - 计算时间（总计）:       1.305 ms
+  ├─ 更新接收数据 (index_scatter): 0.031 ms
+  └─ 聚合计算 (opt_segment_sum):   1.274 ms
+步骤3 - 分配聚合结果时间:       0.044 ms
+总时间:                        2.272 ms
+通讯带宽:                      24.70 GB/s
+========================================
+
+  Testing graph: soc-sinaweibo
+  Graph path: /root/Project/GraphData/csrdata/soc-sinaweibo
+使用 2 个进程，每个进程对应一个 GPU
+row_ptr: 58655850 columns: 522642142
+num_vertices: 58655849 num_edges: 522642142
+get degrees !
+The vertex in 1 subgraph is 58157745 
+The Global Message Count: 57092076
+rank 0 needs to receive 56876068 elements (id+attr pairs)
+rank 1 needs to receive 216008 elements (id+attr pairs)
+get degrees !
+The vertex in 1 subgraph is 58157745 
+构建子图...
+子图构建完成：局部顶点数=58655849, 线程数=16649425
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              19.898 ms
+步骤2 - 计算时间（总计）:       43.707 ms
+  ├─ 更新接收数据 (index_scatter): 0.981 ms
+  └─ 聚合计算 (opt_segment_sum):   42.726 ms
+步骤3 - 分配聚合结果时间:       0.015 ms
+总时间:                        63.620 ms
+通讯带宽:                      22.95 GB/s
+========================================
+
+  Testing graph: soc-twitter
+  Graph path: /root/Project/GraphData/csrdata/soc-twitter
+使用 2 个进程，每个进程对应一个 GPU
+row_ptr: 21297773 columns: 530051618
+num_vertices: 21297772 num_edges: 530051618
+get degrees !
+The vertex in 1 subgraph is 11159884 
+The Global Message Count: 13017088
+rank 0 needs to receive 6246960 elements (id+attr pairs)
+rank 1 needs to receive 6770128 elements (id+attr pairs)
+get degrees !
+The vertex in 1 subgraph is 11159884 
+构建子图...
+子图构建完成：局部顶点数=21297772, 线程数=24381796
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              2.392 ms
+步骤2 - 计算时间（总计）:       11.017 ms
+  ├─ 更新接收数据 (index_scatter): 0.179 ms
+  └─ 聚合计算 (opt_segment_sum):   10.838 ms
+步骤3 - 分配聚合结果时间:       0.157 ms
+总时间:                        13.566 ms
+通讯带宽:                      43.54 GB/s
+========================================
+
+  Testing graph: uk-2005
+  Graph path: /root/Project/GraphData/csrdata/uk-2005
+使用 2 个进程，每个进程对应一个 GPU
+row_ptr: 39454464 columns: 1566054250
+num_vertices: 39454463 num_edges: 1566054250
+get degrees !
+The vertex in 1 subgraph is 14954956 
+The Global Message Count: 5084669
+rank 0 needs to receive 2355181 elements (id+attr pairs)
+rank 1 needs to receive 2729488 elements (id+attr pairs)
+get degrees !
+The vertex in 1 subgraph is 14954956 
+构建子图...
+子图构建完成：局部顶点数=39454463, 线程数=62879942
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              1.454 ms
+步骤2 - 计算时间（总计）:       7.160 ms
+  ├─ 更新接收数据 (index_scatter): 0.084 ms
+  └─ 聚合计算 (opt_segment_sum):   7.075 ms
+步骤3 - 分配聚合结果时间:       0.373 ms
+总时间:                        8.986 ms
+通讯带宽:                      27.97 GB/s
+========================================
+
+  Testing graph: webbase-2001
+  Graph path: /root/Project/GraphData/csrdata/webbase-2001
+使用 2 个进程，每个进程对应一个 GPU
+row_ptr: 115554442 columns: 1709619522
+num_vertices: 115554441 num_edges: 1709619522
+get degrees !
+The vertex in 1 subgraph is 51772713 
+The Global Message Count: 11538256
+rank 0 needs to receive 5369215 elements (id+attr pairs)
+rank 1 needs to receive 6169041 elements (id+attr pairs)
+get degrees !
+The vertex in 1 subgraph is 51772713 
+构建子图...
+子图构建完成：局部顶点数=115554441, 线程数=96761091
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              2.181 ms
+步骤2 - 计算时间（总计）:       10.944 ms
+  ├─ 更新接收数据 (index_scatter): 0.255 ms
+  └─ 聚合计算 (opt_segment_sum):   10.689 ms
+步骤3 - 分配聚合结果时间:       0.963 ms
+总时间:                        14.088 ms
+通讯带宽:                      42.33 GB/s
+========================================
+
+
+========================================
+Testing with 3 GPU(s)
+========================================
+
+  Testing graph: cit-Patents
+  Graph path: /root/Project/GraphData/csrdata/cit-Patents
+使用 3 个进程，每个进程对应一个 GPU
+row_ptr: 3774769 columns: 33037895
+num_vertices: 3774768 num_edges: 33037895
+get degrees !
+The vertex in 2 subgraph is 899910 
+The Global Message Count: 5156809
+rank 0 needs to receive 1276178 elements (id+attr pairs)
+rank 1 needs to receive 2164770 elements (id+attr pairs)
+rank 2 needs to receive 1715861 elements (id+attr pairs)
+get degrees !
+The vertex in 2 subgraph is 899910 
+构建子图...
+子图构建完成：局部顶点数=3774768, 线程数=2222896
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              1.230 ms
+步骤2 - 计算时间（总计）:       0.854 ms
+  ├─ 更新接收数据 (index_scatter): 0.039 ms
+  └─ 聚合计算 (opt_segment_sum):   0.815 ms
+步骤3 - 分配聚合结果时间:       0.037 ms
+总时间:                        2.121 ms
+通讯带宽:                      33.54 GB/s
+========================================
+
+  Testing graph: soc-sinaweibo
+  Graph path: /root/Project/GraphData/csrdata/soc-sinaweibo
+使用 3 个进程，每个进程对应一个 GPU
+row_ptr: 58655850 columns: 522642142
+num_vertices: 58655849 num_edges: 522642142
+get degrees !
+The vertex in 2 subgraph is 42074355 
+The Global Message Count: 70273453
+rank 0 needs to receive 45826987 elements (id+attr pairs)
+rank 1 needs to receive 24228831 elements (id+attr pairs)
+rank 2 needs to receive 217635 elements (id+attr pairs)
+get degrees !
+The vertex in 2 subgraph is 42074355 
+构建子图...
+子图构建完成：局部顶点数=58655849, 线程数=11038344
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              26.173 ms
+步骤2 - 计算时间（总计）:       29.346 ms
+  ├─ 更新接收数据 (index_scatter): 1.054 ms
+  └─ 聚合计算 (opt_segment_sum):   28.292 ms
+步骤3 - 分配聚合结果时间:       0.011 ms
+总时间:                        55.530 ms
+通讯带宽:                      21.48 GB/s
+========================================
+
+  Testing graph: soc-twitter
+  Graph path: /root/Project/GraphData/csrdata/soc-twitter
+使用 3 个进程，每个进程对应一个 GPU
+row_ptr: 21297773 columns: 530051618
+num_vertices: 21297772 num_edges: 530051618
+get degrees !
+The vertex in 2 subgraph is 10781254 
+The Global Message Count: 18004606
+rank 0 needs to receive 6061933 elements (id+attr pairs)
+rank 1 needs to receive 5293481 elements (id+attr pairs)
+rank 2 needs to receive 6649192 elements (id+attr pairs)
+get degrees !
+The vertex in 2 subgraph is 10781254 
+构建子图...
+子图构建完成：局部顶点数=21297772, 线程数=18851755
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              5.545 ms
+步骤2 - 计算时间（总计）:       8.089 ms
+  ├─ 更新接收数据 (index_scatter): 0.177 ms
+  └─ 聚合计算 (opt_segment_sum):   7.912 ms
+步骤3 - 分配聚合结果时间:       0.157 ms
+总时间:                        13.791 ms
+通讯带宽:                      25.97 GB/s
+========================================
+
+  Testing graph: uk-2005
+  Graph path: /root/Project/GraphData/csrdata/uk-2005
+使用 3 个进程，每个进程对应一个 GPU
+row_ptr: 39454464 columns: 1566054250
+num_vertices: 39454463 num_edges: 1566054250
+get degrees !
+The vertex in 2 subgraph is 8508948 
+The Global Message Count: 7635444
+rank 0 needs to receive 2468148 elements (id+attr pairs)
+rank 1 needs to receive 2818446 elements (id+attr pairs)
+rank 2 needs to receive 2348850 elements (id+attr pairs)
+get degrees !
+The vertex in 2 subgraph is 8508948 
+构建子图...
+子图构建完成：局部顶点数=39454463, 线程数=42487185
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              1.513 ms
+步骤2 - 计算时间（总计）:       4.757 ms
+  ├─ 更新接收数据 (index_scatter): 0.103 ms
+  └─ 聚合计算 (opt_segment_sum):   4.654 ms
+步骤3 - 分配聚合结果时间:       0.263 ms
+总时间:                        6.534 ms
+通讯带宽:                      40.36 GB/s
+========================================
+
+  Testing graph: webbase-2001
+  Graph path: /root/Project/GraphData/csrdata/webbase-2001
+使用 3 个进程，每个进程对应一个 GPU
+row_ptr: 115554442 columns: 1709619522
+num_vertices: 115554441 num_edges: 1709619522
+get degrees !
+The vertex in 2 subgraph is 33642359 
+The Global Message Count: 17314674
+rank 0 needs to receive 5640855 elements (id+attr pairs)
+rank 1 needs to receive 5252364 elements (id+attr pairs)
+rank 2 needs to receive 6421455 elements (id+attr pairs)
+get degrees !
+The vertex in 2 subgraph is 33642359 
+构建子图...
+子图构建完成：局部顶点数=115554441, 线程数=66090055
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              3.949 ms
+步骤2 - 计算时间（总计）:       7.581 ms
+  ├─ 更新接收数据 (index_scatter): 0.319 ms
+  └─ 聚合计算 (opt_segment_sum):   7.263 ms
+步骤3 - 分配聚合结果时间:       0.674 ms
+总时间:                        12.204 ms
+通讯带宽:                      35.08 GB/s
+========================================
+
+
+========================================
+Testing with 4 GPU(s)
+========================================
+
+  Testing graph: cit-Patents
+  Graph path: /root/Project/GraphData/csrdata/cit-Patents
+使用 4 个进程，每个进程对应一个 GPU
+row_ptr: 3774769 columns: 33037895
+num_vertices: 3774768 num_edges: 33037895
+get degrees !
+The vertex in 3 subgraph is 694258 
+The Global Message Count: 7079567
+rank 0 needs to receive 1354307 elements (id+attr pairs)
+rank 1 needs to receive 2132620 elements (id+attr pairs)
+rank 2 needs to receive 1952163 elements (id+attr pairs)
+rank 3 needs to receive 1640477 elements (id+attr pairs)
+get degrees !
+The vertex in 3 subgraph is 694258 
+构建子图...
+子图构建完成：局部顶点数=3774768, 线程数=1939543
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              0.797 ms
+步骤2 - 计算时间（总计）:       0.619 ms
+  ├─ 更新接收数据 (index_scatter): 0.039 ms
+  └─ 聚合计算 (opt_segment_sum):   0.580 ms
+步骤3 - 分配聚合结果时间:       0.034 ms
+总时间:                        1.449 ms
+通讯带宽:                      71.09 GB/s
+========================================
+
+  Testing graph: soc-sinaweibo
+  Graph path: /root/Project/GraphData/csrdata/soc-sinaweibo
+使用 4 个进程，每个进程对应一个 GPU
+row_ptr: 58655850 columns: 522642142
+num_vertices: 58655849 num_edges: 522642142
+get degrees !
+The vertex in 3 subgraph is 32986058 
+The Global Message Count: 84015698
+rank 0 needs to receive 38214310 elements (id+attr pairs)
+rank 1 needs to receive 41690750 elements (id+attr pairs)
+rank 2 needs to receive 3895561 elements (id+attr pairs)
+rank 3 needs to receive 215077 elements (id+attr pairs)
+get degrees !
+The vertex in 3 subgraph is 32986058 
+构建子图...
+子图构建完成：局部顶点数=58655849, 线程数=8304778
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              11.834 ms
+步骤2 - 计算时间（总计）:       21.985 ms
+  ├─ 更新接收数据 (index_scatter): 0.977 ms
+  └─ 聚合计算 (opt_segment_sum):   21.007 ms
+步骤3 - 分配聚合结果时间:       0.011 ms
+总时间:                        33.830 ms
+通讯带宽:                      56.79 GB/s
+========================================
+
+  Testing graph: soc-twitter
+  Graph path: /root/Project/GraphData/csrdata/soc-twitter
+使用 4 个进程，每个进程对应一个 GPU
+row_ptr: 21297773 columns: 530051618
+num_vertices: 21297772 num_edges: 530051618
+get degrees !
+The vertex in 3 subgraph is 9511059 
+The Global Message Count: 22879003
+rank 0 needs to receive 5800018 elements (id+attr pairs)
+rank 1 needs to receive 3716139 elements (id+attr pairs)
+rank 2 needs to receive 6470925 elements (id+attr pairs)
+rank 3 needs to receive 6891921 elements (id+attr pairs)
+get degrees !
+The vertex in 3 subgraph is 9511059 
+构建子图...
+子图构建完成：局部顶点数=21297772, 线程数=16087057
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              2.927 ms
+步骤2 - 计算时间（总计）:       6.838 ms
+  ├─ 更新接收数据 (index_scatter): 0.170 ms
+  └─ 聚合计算 (opt_segment_sum):   6.668 ms
+步骤3 - 分配聚合结果时间:       0.157 ms
+总时间:                        9.922 ms
+通讯带宽:                      62.53 GB/s
+========================================
+
+  Testing graph: uk-2005
+  Graph path: /root/Project/GraphData/csrdata/uk-2005
+使用 4 个进程，每个进程对应一个 GPU
+row_ptr: 39454464 columns: 1566054250
+num_vertices: 39454463 num_edges: 1566054250
+get degrees !
+The vertex in 3 subgraph is 5860419 
+The Global Message Count: 10849895
+rank 0 needs to receive 2317125 elements (id+attr pairs)
+rank 1 needs to receive 2443249 elements (id+attr pairs)
+rank 2 needs to receive 3163331 elements (id+attr pairs)
+rank 3 needs to receive 2926190 elements (id+attr pairs)
+get degrees !
+The vertex in 3 subgraph is 5860419 
+构建子图...
+子图构建完成：局部顶点数=39454463, 线程数=32027560
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              0.996 ms
+步骤2 - 计算时间（总计）:       3.646 ms
+  ├─ 更新接收数据 (index_scatter): 0.117 ms
+  └─ 聚合计算 (opt_segment_sum):   3.529 ms
+步骤3 - 分配聚合结果时间:       0.204 ms
+总时间:                        4.845 ms
+通讯带宽:                      87.16 GB/s
+========================================
+
+  Testing graph: webbase-2001
+  Graph path: /root/Project/GraphData/csrdata/webbase-2001
+使用 4 个进程，每个进程对应一个 GPU
+row_ptr: 115554442 columns: 1709619522
+num_vertices: 115554441 num_edges: 1709619522
+get degrees !
+The vertex in 3 subgraph is 25335181 
+The Global Message Count: 20815983
+rank 0 needs to receive 5222000 elements (id+attr pairs)
+rank 1 needs to receive 4396005 elements (id+attr pairs)
+rank 2 needs to receive 4944123 elements (id+attr pairs)
+rank 3 needs to receive 6253855 elements (id+attr pairs)
+get degrees !
+The vertex in 3 subgraph is 25335181 
+构建子图...
+子图构建完成：局部顶点数=115554441, 线程数=50379295
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              1.877 ms
+步骤2 - 计算时间（总计）:       5.843 ms
+  ├─ 更新接收数据 (index_scatter): 0.344 ms
+  └─ 聚合计算 (opt_segment_sum):   5.499 ms
+步骤3 - 分配聚合结果时间:       0.525 ms
+总时间:                        8.245 ms
+通讯带宽:                      88.73 GB/s
+========================================
+
+
+========================================
+Testing with 5 GPU(s)
+========================================
+
+  Testing graph: cit-Patents
+  Graph path: /root/Project/GraphData/csrdata/cit-Patents
+使用 5 个进程，每个进程对应一个 GPU
+row_ptr: 3774769 columns: 33037895
+num_vertices: 3774768 num_edges: 33037895
+get degrees !
+The vertex in 4 subgraph is 567585 
+The Global Message Count: 8716437
+rank 0 needs to receive 1387023 elements (id+attr pairs)
+rank 1 needs to receive 2019092 elements (id+attr pairs)
+rank 2 needs to receive 1957844 elements (id+attr pairs)
+rank 3 needs to receive 1795907 elements (id+attr pairs)
+rank 4 needs to receive 1556571 elements (id+attr pairs)
+get degrees !
+The vertex in 4 subgraph is 567585 
+构建子图...
+子图构建完成：局部顶点数=3774768, 线程数=1765659
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              1.973 ms
+步骤2 - 计算时间（总计）:       0.479 ms
+  ├─ 更新接收数据 (index_scatter): 0.040 ms
+  └─ 聚合计算 (opt_segment_sum):   0.439 ms
+步骤3 - 分配聚合结果时间:       0.032 ms
+总时间:                        2.484 ms
+通讯带宽:                      35.35 GB/s
+========================================
+
+  Testing graph: soc-sinaweibo
+  Graph path: /root/Project/GraphData/csrdata/soc-sinaweibo
+使用 5 个进程，每个进程对应一个 GPU
+row_ptr: 58655850 columns: 522642142
+num_vertices: 58655849 num_edges: 522642142
+get degrees !
+The vertex in 4 subgraph is 26549082 
+The Global Message Count: 91167249
+rank 0 needs to receive 33337872 elements (id+attr pairs)
+rank 1 needs to receive 36896797 elements (id+attr pairs)
+rank 2 needs to receive 20499160 elements (id+attr pairs)
+rank 3 needs to receive 219930 elements (id+attr pairs)
+rank 4 needs to receive 213490 elements (id+attr pairs)
+get degrees !
+The vertex in 4 subgraph is 26549082 
+构建子图...
+子图构建完成：局部顶点数=58655849, 线程数=6650967
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              37.907 ms
+步骤2 - 计算时间（总计）:       17.704 ms
+  ├─ 更新接收数据 (index_scatter): 0.973 ms
+  └─ 聚合计算 (opt_segment_sum):   16.731 ms
+步骤3 - 分配聚合结果时间:       0.011 ms
+总时间:                        55.622 ms
+通讯带宽:                      19.24 GB/s
+========================================
+
+  Testing graph: soc-twitter
+  Graph path: /root/Project/GraphData/csrdata/soc-twitter
+使用 5 个进程，每个进程对应一个 GPU
+row_ptr: 21297773 columns: 530051618
+num_vertices: 21297772 num_edges: 530051618
+get degrees !
+The vertex in 4 subgraph is 8826395 
+The Global Message Count: 26779955
+rank 0 needs to receive 5657079 elements (id+attr pairs)
+rank 1 needs to receive 3528124 elements (id+attr pairs)
+rank 2 needs to receive 3941804 elements (id+attr pairs)
+rank 3 needs to receive 7798642 elements (id+attr pairs)
+rank 4 needs to receive 5854306 elements (id+attr pairs)
+get degrees !
+The vertex in 4 subgraph is 8826395 
+构建子图...
+子图构建完成：局部顶点数=21297772, 线程数=14419465
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              11.447 ms
+步骤2 - 计算时间（总计）:       6.233 ms
+  ├─ 更新接收数据 (index_scatter): 0.173 ms
+  └─ 聚合计算 (opt_segment_sum):   6.060 ms
+步骤3 - 分配聚合结果时间:       0.158 ms
+总时间:                        17.838 ms
+通讯带宽:                      18.72 GB/s
+========================================
+
+  Testing graph: uk-2005
+  Graph path: /root/Project/GraphData/csrdata/uk-2005
+使用 5 个进程，每个进程对应一个 GPU
+row_ptr: 39454464 columns: 1566054250
+num_vertices: 39454463 num_edges: 1566054250
+get degrees !
+The vertex in 4 subgraph is 5400053 
+The Global Message Count: 11886711
+rank 0 needs to receive 2106501 elements (id+attr pairs)
+rank 1 needs to receive 2183050 elements (id+attr pairs)
+rank 2 needs to receive 2196494 elements (id+attr pairs)
+rank 3 needs to receive 2063462 elements (id+attr pairs)
+rank 4 needs to receive 3337204 elements (id+attr pairs)
+get degrees !
+The vertex in 4 subgraph is 5400053 
+构建子图...
+子图构建完成：局部顶点数=39454463, 线程数=25614761
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              2.463 ms
+步骤2 - 计算时间（总计）:       2.933 ms
+  ├─ 更新接收数据 (index_scatter): 0.125 ms
+  └─ 聚合计算 (opt_segment_sum):   2.808 ms
+步骤3 - 分配聚合结果时间:       0.163 ms
+总时间:                        5.559 ms
+通讯带宽:                      38.60 GB/s
+========================================
+
+  Testing graph: webbase-2001
+  Graph path: /root/Project/GraphData/csrdata/webbase-2001
+使用 5 个进程，每个进程对应一个 GPU
+row_ptr: 115554442 columns: 1709619522
+num_vertices: 115554441 num_edges: 1709619522
+get degrees !
+The vertex in 4 subgraph is 20501219 
+The Global Message Count: 23427195
+rank 0 needs to receive 4831892 elements (id+attr pairs)
+rank 1 needs to receive 3856593 elements (id+attr pairs)
+rank 2 needs to receive 4326590 elements (id+attr pairs)
+rank 3 needs to receive 4342935 elements (id+attr pairs)
+rank 4 needs to receive 6069185 elements (id+attr pairs)
+get degrees !
+The vertex in 4 subgraph is 20501219 
+构建子图...
+子图构建完成：局部顶点数=115554441, 线程数=40219850
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              4.680 ms
+步骤2 - 计算时间（总计）:       4.863 ms
+  ├─ 更新接收数据 (index_scatter): 0.364 ms
+  └─ 聚合计算 (opt_segment_sum):   4.499 ms
+步骤3 - 分配聚合结果时间:       0.443 ms
+总时间:                        9.986 ms
+通讯带宽:                      40.04 GB/s
+========================================
+
+
+========================================
+Testing with 6 GPU(s)
+========================================
+
+  Testing graph: cit-Patents
+  Graph path: /root/Project/GraphData/csrdata/cit-Patents
+使用 6 个进程，每个进程对应一个 GPU
+row_ptr: 3774769 columns: 33037895
+num_vertices: 3774768 num_edges: 33037895
+get degrees !
+The vertex in 5 subgraph is 479690 
+The Global Message Count: 10037310
+rank 0 needs to receive 1344867 elements (id+attr pairs)
+rank 1 needs to receive 1860793 elements (id+attr pairs)
+rank 2 needs to receive 1885430 elements (id+attr pairs)
+rank 3 needs to receive 1796289 elements (id+attr pairs)
+rank 4 needs to receive 1668405 elements (id+attr pairs)
+rank 5 needs to receive 1481526 elements (id+attr pairs)
+get degrees !
+The vertex in 5 subgraph is 479690 
+构建子图...
+子图构建完成：局部顶点数=3774768, 线程数=1624036
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              1.159 ms
+步骤2 - 计算时间（总计）:       0.387 ms
+  ├─ 更新接收数据 (index_scatter): 0.041 ms
+  └─ 聚合计算 (opt_segment_sum):   0.346 ms
+步骤3 - 分配聚合结果时间:       0.030 ms
+总时间:                        1.576 ms
+通讯带宽:                      69.27 GB/s
+========================================
+
+  Testing graph: soc-sinaweibo
+  Graph path: /root/Project/GraphData/csrdata/soc-sinaweibo
+使用 6 个进程，每个进程对应一个 GPU
+row_ptr: 58655850 columns: 522642142
+num_vertices: 58655849 num_edges: 522642142
+get degrees !
+The vertex in 5 subgraph is 22583868 
+The Global Message Count: 99254442
+rank 0 needs to receive 30029665 elements (id+attr pairs)
+rank 1 needs to receive 32449344 elements (id+attr pairs)
+rank 2 needs to receive 31336231 elements (id+attr pairs)
+rank 3 needs to receive 5010362 elements (id+attr pairs)
+rank 4 needs to receive 217889 elements (id+attr pairs)
+rank 5 needs to receive 210951 elements (id+attr pairs)
+get degrees !
+The vertex in 5 subgraph is 22583868 
+构建子图...
+子图构建完成：局部顶点数=58655849, 线程数=5544205
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              38.331 ms
+步骤2 - 计算时间（总计）:       14.849 ms
+  ├─ 更新接收数据 (index_scatter): 0.883 ms
+  └─ 聚合计算 (opt_segment_sum):   13.966 ms
+步骤3 - 分配聚合结果时间:       0.012 ms
+总时间:                        53.192 ms
+通讯带宽:                      20.72 GB/s
+========================================
+
+  Testing graph: soc-twitter
+  Graph path: /root/Project/GraphData/csrdata/soc-twitter
+使用 6 个进程，每个进程对应一个 GPU
+row_ptr: 21297773 columns: 530051618
+num_vertices: 21297772 num_edges: 530051618
+get degrees !
+The vertex in 5 subgraph is 7987340 
+The Global Message Count: 30007576
+rank 0 needs to receive 5483269 elements (id+attr pairs)
+rank 1 needs to receive 3799435 elements (id+attr pairs)
+rank 2 needs to receive 2615999 elements (id+attr pairs)
+rank 3 needs to receive 4612281 elements (id+attr pairs)
+rank 4 needs to receive 7717137 elements (id+attr pairs)
+rank 5 needs to receive 5779455 elements (id+attr pairs)
+get degrees !
+The vertex in 5 subgraph is 7987340 
+构建子图...
+子图构建完成：局部顶点数=21297772, 线程数=13307265
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              11.247 ms
+步骤2 - 计算时间（总计）:       5.878 ms
+  ├─ 更新接收数据 (index_scatter): 0.171 ms
+  └─ 聚合计算 (opt_segment_sum):   5.708 ms
+步骤3 - 分配聚合结果时间:       0.156 ms
+总时间:                        17.281 ms
+通讯带宽:                      21.34 GB/s
+========================================
+
+  Testing graph: uk-2005
+  Graph path: /root/Project/GraphData/csrdata/uk-2005
+使用 6 个进程，每个进程对应一个 GPU
+row_ptr: 39454464 columns: 1566054250
+num_vertices: 39454463 num_edges: 1566054250
+get degrees !
+The vertex in 5 subgraph is 4638342 
+The Global Message Count: 10957901
+rank 0 needs to receive 1996136 elements (id+attr pairs)
+rank 1 needs to receive 1751242 elements (id+attr pairs)
+rank 2 needs to receive 2043461 elements (id+attr pairs)
+rank 3 needs to receive 2148417 elements (id+attr pairs)
+rank 4 needs to receive 1035805 elements (id+attr pairs)
+rank 5 needs to receive 1982840 elements (id+attr pairs)
+get degrees !
+The vertex in 5 subgraph is 4638342 
+构建子图...
+子图构建完成：局部顶点数=39454463, 线程数=21411579
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              1.092 ms
+步骤2 - 计算时间（总计）:       2.536 ms
+  ├─ 更新接收数据 (index_scatter): 0.134 ms
+  └─ 聚合计算 (opt_segment_sum):   2.402 ms
+步骤3 - 分配聚合结果时间:       0.138 ms
+总时间:                        3.766 ms
+通讯带宽:                      80.27 GB/s
+========================================
+
+  Testing graph: webbase-2001
+  Graph path: /root/Project/GraphData/csrdata/webbase-2001
+使用 6 个进程，每个进程对应一个 GPU
+row_ptr: 115554442 columns: 1709619522
+num_vertices: 115554441 num_edges: 1709619522
+get degrees !
+The vertex in 5 subgraph is 16909572 
+The Global Message Count: 25160658
+rank 0 needs to receive 4464026 elements (id+attr pairs)
+rank 1 needs to receive 3560893 elements (id+attr pairs)
+rank 2 needs to receive 3373813 elements (id+attr pairs)
+rank 3 needs to receive 3948936 elements (id+attr pairs)
+rank 4 needs to receive 4246605 elements (id+attr pairs)
+rank 5 needs to receive 5566385 elements (id+attr pairs)
+get degrees !
+The vertex in 5 subgraph is 16909572 
+构建子图...
+子图构建完成：局部顶点数=115554441, 线程数=33606997
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              3.775 ms
+步骤2 - 计算时间（总计）:       4.112 ms
+  ├─ 更新接收数据 (index_scatter): 0.361 ms
+  └─ 聚合计算 (opt_segment_sum):   3.751 ms
+步骤3 - 分配聚合结果时间:       0.375 ms
+总时间:                        8.262 ms
+通讯带宽:                      53.32 GB/s
+========================================
+
+
+========================================
+Testing with 7 GPU(s)
+========================================
+
+  Testing graph: cit-Patents
+  Graph path: /root/Project/GraphData/csrdata/cit-Patents
+使用 7 个进程，每个进程对应一个 GPU
+row_ptr: 3774769 columns: 33037895
+num_vertices: 3774768 num_edges: 33037895
+get degrees !
+The vertex in 6 subgraph is 415554 
+The Global Message Count: 11074529
+rank 0 needs to receive 1237200 elements (id+attr pairs)
+rank 1 needs to receive 1654637 elements (id+attr pairs)
+rank 2 needs to receive 1792894 elements (id+attr pairs)
+rank 3 needs to receive 1750840 elements (id+attr pairs)
+rank 4 needs to receive 1668611 elements (id+attr pairs)
+rank 5 needs to receive 1556957 elements (id+attr pairs)
+rank 6 needs to receive 1413390 elements (id+attr pairs)
+get degrees !
+The vertex in 6 subgraph is 415554 
+构建子图...
+子图构建完成：局部顶点数=3774768, 线程数=1492047
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              0.617 ms
+步骤2 - 计算时间（总计）:       0.338 ms
+  ├─ 更新接收数据 (index_scatter): 0.039 ms
+  └─ 聚合计算 (opt_segment_sum):   0.299 ms
+步骤3 - 分配聚合结果时间:       0.029 ms
+总时间:                        0.983 ms
+通讯带宽:                      143.62 GB/s
+========================================
+
+  Testing graph: soc-sinaweibo
+  Graph path: /root/Project/GraphData/csrdata/soc-sinaweibo
+使用 7 个进程，每个进程对应一个 GPU
+row_ptr: 58655850 columns: 522642142
+num_vertices: 58655849 num_edges: 522642142
+get degrees !
+The vertex in 6 subgraph is 19300722 
+The Global Message Count: 105016717
+rank 0 needs to receive 27391995 elements (id+attr pairs)
+rank 1 needs to receive 29035492 elements (id+attr pairs)
+rank 2 needs to receive 30183215 elements (id+attr pairs)
+rank 3 needs to receive 17753307 elements (id+attr pairs)
+rank 4 needs to receive 226038 elements (id+attr pairs)
+rank 5 needs to receive 216695 elements (id+attr pairs)
+rank 6 needs to receive 209975 elements (id+attr pairs)
+get degrees !
+The vertex in 6 subgraph is 19300722 
+构建子图...
+子图构建完成：局部顶点数=58655849, 线程数=4750702
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              12.206 ms
+步骤2 - 计算时间（总计）:       12.906 ms
+  ├─ 更新接收数据 (index_scatter): 0.849 ms
+  └─ 聚合计算 (opt_segment_sum):   12.056 ms
+步骤3 - 分配聚合结果时间:       0.012 ms
+总时间:                        25.123 ms
+通讯带宽:                      68.83 GB/s
+========================================
+
+  Testing graph: soc-twitter
+  Graph path: /root/Project/GraphData/csrdata/soc-twitter
+使用 7 个进程，每个进程对应一个 GPU
+row_ptr: 21297773 columns: 530051618
+num_vertices: 21297772 num_edges: 530051618
+get degrees !
+The vertex in 6 subgraph is 6958799 
+The Global Message Count: 33526065
+rank 0 needs to receive 5352999 elements (id+attr pairs)
+rank 1 needs to receive 3618875 elements (id+attr pairs)
+rank 2 needs to receive 2781936 elements (id+attr pairs)
+rank 3 needs to receive 3273793 elements (id+attr pairs)
+rank 4 needs to receive 5338931 elements (id+attr pairs)
+rank 5 needs to receive 7350336 elements (id+attr pairs)
+rank 6 needs to receive 5809195 elements (id+attr pairs)
+get degrees !
+The vertex in 6 subgraph is 6958799 
+构建子图...
+子图构建完成：局部顶点数=21297772, 线程数=12470480
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              5.482 ms
+步骤2 - 计算时间（总计）:       5.410 ms
+  ├─ 更新接收数据 (index_scatter): 0.169 ms
+  └─ 聚合计算 (opt_segment_sum):   5.241 ms
+步骤3 - 分配聚合结果时间:       0.156 ms
+总时间:                        11.048 ms
+通讯带宽:                      48.92 GB/s
+========================================
+
+  Testing graph: uk-2005
+  Graph path: /root/Project/GraphData/csrdata/uk-2005
+使用 7 个进程，每个进程对应一个 GPU
+row_ptr: 39454464 columns: 1566054250
+num_vertices: 39454463 num_edges: 1566054250
+get degrees !
+The vertex in 6 subgraph is 3943469 
+The Global Message Count: 11564342
+rank 0 needs to receive 1904385 elements (id+attr pairs)
+rank 1 needs to receive 1539453 elements (id+attr pairs)
+rank 2 needs to receive 1840775 elements (id+attr pairs)
+rank 3 needs to receive 1864464 elements (id+attr pairs)
+rank 4 needs to receive 2108259 elements (id+attr pairs)
+rank 5 needs to receive 633729 elements (id+attr pairs)
+rank 6 needs to receive 1673277 elements (id+attr pairs)
+get degrees !
+The vertex in 6 subgraph is 3943469 
+构建子图...
+子图构建完成：局部顶点数=39454463, 线程数=18406002
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              0.967 ms
+步骤2 - 计算时间（总计）:       2.214 ms
+  ├─ 更新接收数据 (index_scatter): 0.133 ms
+  └─ 聚合计算 (opt_segment_sum):   2.081 ms
+步骤3 - 分配聚合结果时间:       0.120 ms
+总时间:                        3.301 ms
+通讯带宽:                      95.69 GB/s
+========================================
+
+  Testing graph: webbase-2001
+  Graph path: /root/Project/GraphData/csrdata/webbase-2001
+使用 7 个进程，每个进程对应一个 GPU
+row_ptr: 115554442 columns: 1709619522
+num_vertices: 115554441 num_edges: 1709619522
+get degrees !
+The vertex in 6 subgraph is 14807171 
+The Global Message Count: 26548961
+rank 0 needs to receive 4154624 elements (id+attr pairs)
+rank 1 needs to receive 2938824 elements (id+attr pairs)
+rank 2 needs to receive 3170088 elements (id+attr pairs)
+rank 3 needs to receive 3616307 elements (id+attr pairs)
+rank 4 needs to receive 3411162 elements (id+attr pairs)
+rank 5 needs to receive 3901308 elements (id+attr pairs)
+rank 6 needs to receive 5356648 elements (id+attr pairs)
+get degrees !
+The vertex in 6 subgraph is 14807171 
+构建子图...
+子图构建完成：局部顶点数=115554441, 线程数=28996696
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              1.673 ms
+步骤2 - 计算时间（总计）:       3.633 ms
+  ├─ 更新接收数据 (index_scatter): 0.367 ms
+  └─ 聚合计算 (opt_segment_sum):   3.266 ms
+步骤3 - 分配聚合结果时间:       0.303 ms
+总时间:                        5.610 ms
+通讯带宽:                      126.93 GB/s
+========================================
+
+
+========================================
+Testing with 8 GPU(s)
+========================================
+
+  Testing graph: cit-Patents
+  Graph path: /root/Project/GraphData/csrdata/cit-Patents
+使用 8 个进程，每个进程对应一个 GPU
+row_ptr: 3774769 columns: 33037895
+num_vertices: 3774768 num_edges: 33037895
+get degrees !
+The vertex in 7 subgraph is 366901 
+The Global Message Count: 12021525
+rank 0 needs to receive 1142298 elements (id+attr pairs)
+rank 1 needs to receive 1490837 elements (id+attr pairs)
+rank 2 needs to receive 1704479 elements (id+attr pairs)
+rank 3 needs to receive 1681264 elements (id+attr pairs)
+rank 4 needs to receive 1628187 elements (id+attr pairs)
+rank 5 needs to receive 1558733 elements (id+attr pairs)
+rank 6 needs to receive 1464196 elements (id+attr pairs)
+rank 7 needs to receive 1351531 elements (id+attr pairs)
+get degrees !
+The vertex in 7 subgraph is 366901 
+构建子图...
+子图构建完成：局部顶点数=3774768, 线程数=1381167
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              0.704 ms
+步骤2 - 计算时间（总计）:       0.299 ms
+  ├─ 更新接收数据 (index_scatter): 0.038 ms
+  └─ 聚合计算 (opt_segment_sum):   0.261 ms
+步骤3 - 分配聚合结果时间:       0.027 ms
+总时间:                        1.029 ms
+通讯带宽:                      136.67 GB/s
+========================================
+
+  Testing graph: soc-sinaweibo
+  Graph path: /root/Project/GraphData/csrdata/soc-sinaweibo
+使用 8 个进程，每个进程对应一个 GPU
+row_ptr: 58655850 columns: 522642142
+num_vertices: 58655849 num_edges: 522642142
+get degrees !
+The vertex in 7 subgraph is 16980339 
+The Global Message Count: 110937646
+rank 0 needs to receive 25231494 elements (id+attr pairs)
+rank 1 needs to receive 25995199 elements (id+attr pairs)
+rank 2 needs to receive 28181331 elements (id+attr pairs)
+rank 3 needs to receive 25309635 elements (id+attr pairs)
+rank 4 needs to receive 5578711 elements (id+attr pairs)
+rank 5 needs to receive 219290 elements (id+attr pairs)
+rank 6 needs to receive 212965 elements (id+attr pairs)
+rank 7 needs to receive 209021 elements (id+attr pairs)
+get degrees !
+The vertex in 7 subgraph is 16980339 
+构建子图...
+子图构建完成：局部顶点数=58655849, 线程数=4157603
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              6.719 ms
+步骤2 - 计算时间（总计）:       11.636 ms
+  ├─ 更新接收数据 (index_scatter): 0.835 ms
+  └─ 聚合计算 (opt_segment_sum):   10.801 ms
+步骤3 - 分配聚合结果时间:       0.010 ms
+总时间:                        18.365 ms
+通讯带宽:                      132.09 GB/s
+========================================
+
+  Testing graph: soc-twitter
+  Graph path: /root/Project/GraphData/csrdata/soc-twitter
+使用 8 个进程，每个进程对应一个 GPU
+row_ptr: 21297773 columns: 530051618
+num_vertices: 21297772 num_edges: 530051618
+get degrees !
+The vertex in 7 subgraph is 6415371 
+The Global Message Count: 36672907
+rank 0 needs to receive 5363895 elements (id+attr pairs)
+rank 1 needs to receive 4130609 elements (id+attr pairs)
+rank 2 needs to receive 2814984 elements (id+attr pairs)
+rank 3 needs to receive 2420510 elements (id+attr pairs)
+rank 4 needs to receive 3757139 elements (id+attr pairs)
+rank 5 needs to receive 5387518 elements (id+attr pairs)
+rank 6 needs to receive 7020168 elements (id+attr pairs)
+rank 7 needs to receive 5778084 elements (id+attr pairs)
+get degrees !
+The vertex in 7 subgraph is 6415371 
+构建子图...
+子图构建完成：局部顶点数=21297772, 线程数=11655540
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              2.712 ms
+步骤2 - 计算时间（总计）:       4.986 ms
+  ├─ 更新接收数据 (index_scatter): 0.170 ms
+  └─ 聚合计算 (opt_segment_sum):   4.816 ms
+步骤3 - 分配聚合结果时间:       0.150 ms
+总时间:                        7.849 ms
+通讯带宽:                      108.17 GB/s
+========================================
+
+  Testing graph: uk-2005
+  Graph path: /root/Project/GraphData/csrdata/uk-2005
+使用 8 个进程，每个进程对应一个 GPU
+row_ptr: 39454464 columns: 1566054250
+num_vertices: 39454463 num_edges: 1566054250
+get degrees !
+The vertex in 7 subgraph is 3271688 
+The Global Message Count: 13605599
+rank 0 needs to receive 1802461 elements (id+attr pairs)
+rank 1 needs to receive 1331043 elements (id+attr pairs)
+rank 2 needs to receive 1433572 elements (id+attr pairs)
+rank 3 needs to receive 1788224 elements (id+attr pairs)
+rank 4 needs to receive 1775985 elements (id+attr pairs)
+rank 5 needs to receive 2150779 elements (id+attr pairs)
+rank 6 needs to receive 1829206 elements (id+attr pairs)
+rank 7 needs to receive 1494329 elements (id+attr pairs)
+get degrees !
+The vertex in 7 subgraph is 3271688 
+构建子图...
+子图构建完成：局部顶点数=39454463, 线程数=16150270
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              0.638 ms
+步骤2 - 计算时间（总计）:       1.994 ms
+  ├─ 更新接收数据 (index_scatter): 0.136 ms
+  └─ 聚合计算 (opt_segment_sum):   1.858 ms
+步骤3 - 分配聚合结果时间:       0.108 ms
+总时间:                        2.739 ms
+通讯带宽:                      170.69 GB/s
+========================================
+
+  Testing graph: webbase-2001
+  Graph path: /root/Project/GraphData/csrdata/webbase-2001
+使用 8 个进程，每个进程对应一个 GPU
+row_ptr: 115554442 columns: 1709619522
+num_vertices: 115554441 num_edges: 1709619522
+get degrees !
+The vertex in 7 subgraph is 13173626 
+The Global Message Count: 27662810
+rank 0 needs to receive 3857974 elements (id+attr pairs)
+rank 1 needs to receive 2746282 elements (id+attr pairs)
+rank 2 needs to receive 2832357 elements (id+attr pairs)
+rank 3 needs to receive 2889315 elements (id+attr pairs)
+rank 4 needs to receive 3332305 elements (id+attr pairs)
+rank 5 needs to receive 3301272 elements (id+attr pairs)
+rank 6 needs to receive 3643676 elements (id+attr pairs)
+rank 7 needs to receive 5059629 elements (id+attr pairs)
+get degrees !
+The vertex in 7 subgraph is 13173626 
+构建子图...
+子图构建完成：局部顶点数=115554441, 线程数=25467326
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              1.160 ms
+步骤2 - 计算时间（总计）:       3.241 ms
+  ├─ 更新接收数据 (index_scatter): 0.359 ms
+  └─ 聚合计算 (opt_segment_sum):   2.882 ms
+步骤3 - 分配聚合结果时间:       0.271 ms
+总时间:                        4.672 ms
+通讯带宽:                      190.85 GB/s
+========================================
+
+

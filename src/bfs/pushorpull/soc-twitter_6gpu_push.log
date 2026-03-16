@@ -1,0 +1,83 @@
+[Rank 4] using GPU 4
+[Rank 5] using GPU 5
+[Rank 2] using GPU 2
+========================================
+Multi-GPU BFS (Push)
+  Graph     : /root/Project/GraphData/csrdata/soc-twitter
+  Ranks/GPUs: 6
+  Source    : 0
+  Partition : ebp
+========================================
+[Rank 0] using GPU 0
+[Rank 1] using GPU 1
+[Rank 3] using GPU 3
+Graph: 21297772 vertices, 530051618 edges
+Partition sizes: 10070271 49025 18593 378629 2793914 7987340 
+Building push communication plan...
+Total cross-partition push edges: 327054970
+Building subgraphs...
+[Rank 2] subgraph: 18593 local vertices, 88342806 local edges, 63688040 cross-partition push edges
+[Rank 1] subgraph: 49025 local vertices, 88343702 local edges, 63571114 cross-partition push edges
+[Rank 3] subgraph: 378629 local vertices, 88342053 local edges, 63646041 cross-partition push edges
+[Rank 4] subgraph: 2793914 local vertices, 88341968 local edges, 48288994 cross-partition push edges
+[Rank 5] subgraph: 7987340 local vertices, 88338462 local edges, 41598314 cross-partition push edges
+[Rank 0] subgraph: 10070271 local vertices, 88342627 local edges, 46262467 cross-partition push edges
+
+Running BFS (push) from source 0...
+Level   frontier_nodes    frontier_edges     comm_ms  compute_ms        sent        recv
+0                  1                 1       3.188       0.271           0           0
+1                  1                 2       2.684       0.252           0           0
+2                  1                 2       2.652       0.251           0           0
+3                  1              2150      13.160       0.341        1231           0
+4               2149           3759678      24.868       0.529       62046      413507
+5             651554         344425896      34.880       9.688    18021343    27441597
+6           10234050         150191396      23.544       8.715    23804236    15221171
+7            7675243          27400816       8.725       2.897     3988682     2860903
+8            2180507           3513905       3.079       0.732      337704      279584
+9             441786            606497       2.683       0.347       38835       37295
+10             88934            117909       2.600       0.273        6700        6686
+11             18400             25968       2.602       0.258        1293        1360
+12              4005              5672       2.597       0.256         320         258
+13               866              1264       2.592       0.255          50          87
+14               208               363       2.602       0.253          24           9
+15                50                77       2.580       0.254           0           9
+16                13                19       2.582       0.251           3           0
+17                 3                 3       2.579       0.254           0           1
+
+========================================
+Timing over 18 BFS levels (max across ranks)
+  Communication total : 153.96 ms  (avg 8.554 ms/level)
+  Computation  total  : 51.73 ms  (avg 2.874 ms/level)
+  Wall-clock   total  : 236.58 ms
+----------------------------------------
+  [Fine-grained breakdown, rank 0 GPU]
+  ├─ memset(aggRes)    : 0.053 ms/level
+  ├─ push_local       : 0.638 ms/level
+  ├─ apply_recv_push  : 0.553 ms/level
+  └─ bfs_update       : 0.205 ms/level
+========================================
+
+=== BFS Results (source=0) ===
+  Reachable vertices: 21297772 / 21297772
+  Max distance (eccentricity): 17
+  First 20 vertices by BFS distance:
+    vertex       0  dist = 0
+    vertex       1  dist = 1
+    vertex       2  dist = 2
+    vertex  429844  dist = 3
+    vertex 8456877  dist = 4
+    vertex  433397  dist = 4
+    vertex 11414062  dist = 4
+    vertex 5229710  dist = 4
+    vertex  809613  dist = 4
+    vertex 11912696  dist = 4
+    vertex 10115175  dist = 4
+    vertex 10115106  dist = 4
+    vertex 4874734  dist = 4
+    vertex 10398637  dist = 4
+    vertex 10115006  dist = 4
+    vertex 10869496  dist = 4
+    vertex 10114926  dist = 4
+    vertex 17072345  dist = 4
+    vertex  434137  dist = 4
+    vertex 10397088  dist = 4

@@ -1,0 +1,82 @@
+========================================
+Multi-GPU BFS (Push)
+  Graph     : /root/Project/GraphData/csrdata/uk-2005
+  Ranks/GPUs: 3
+  Source    : 0
+  Partition : ebp
+========================================
+[Rank 0] using GPU 0
+[Rank 2] using GPU 2
+[Rank 1] using GPU 1
+Graph: 39454463 vertices, 1566054250 edges
+Partition sizes: 17192165 13753350 8508948 
+Building push communication plan...
+Total cross-partition push edges: 29466918
+Building subgraphs...
+[Rank 2] subgraph: 8508948 local vertices, 522018011 local edges, 9086841 cross-partition push edges
+[Rank 1] subgraph: 13753350 local vertices, 522018108 local edges, 11144028 cross-partition push edges
+[Rank 0] subgraph: 17192165 local vertices, 522018131 local edges, 9236049 cross-partition push edges
+
+Running BFS (push) from source 0...
+Level   frontier_nodes    frontier_edges     comm_ms  compute_ms        sent        recv
+0                  1                12       0.953       0.446           0           0
+1                 12               273       4.879       0.421           3           0
+2                 21               323       6.579       0.436           4          11
+3                 75               797       4.114       0.421           4           9
+4                230              4962       6.707       0.423         188          35
+5                654            124679       0.744       0.618        6674       10233
+6              67747           4516332       0.883       1.127      102932      186983
+7             849393         115743080       2.483       6.218     1875592     2430845
+8            9582615         528046261       4.063      10.020     5153275     4618522
+9           14787317         655662123       1.768       8.549     1755112     1716491
+10           8637027         190680560       0.954       4.022      295073      227285
+11           3351504          50297851       0.748       1.516       42026       39683
+12           1291035          13207316       0.717       0.718        4520        5228
+13            447397           3144136       0.724       0.493         550         650
+14            156332           1005937       0.712       0.449          81          67
+15             54611            308731       0.708       0.454          15           5
+16             19019             90495       0.705       0.454           0           2
+17              5700             38172       0.677       0.417           0           0
+18              1530              4976       0.674       0.417           0           0
+19               543              2088       0.675       0.417           0           0
+20                64               487       0.683       0.414           0           0
+21                51               192       0.676       0.415           0           0
+22                 1                 1       0.675       0.417           0           0
+
+========================================
+Timing over 23 BFS levels (max across ranks)
+  Communication total : 43.35 ms  (avg 1.885 ms/level)
+  Computation  total  : 435.56 ms  (avg 18.937 ms/level)
+  Wall-clock   total  : 494.07 ms
+----------------------------------------
+  [Fine-grained breakdown, rank 0 GPU]
+  ├─ memset(aggRes)    : 0.085 ms/level
+  ├─ push_local       : 1.306 ms/level
+  ├─ apply_recv_push  : 0.058 ms/level
+  └─ bfs_update       : 0.259 ms/level
+========================================
+
+=== BFS Results (source=0) ===
+  Reachable vertices: 39252879 / 39454463
+  Max distance (eccentricity): 22
+  First 20 vertices by BFS distance:
+    vertex       0  dist = 0
+    vertex       1  dist = 1
+    vertex       2  dist = 1
+    vertex       3  dist = 1
+    vertex       4  dist = 1
+    vertex       5  dist = 1
+    vertex      21  dist = 1
+    vertex      20  dist = 1
+    vertex      19  dist = 1
+    vertex      17  dist = 1
+    vertex      13  dist = 1
+    vertex      14  dist = 1
+    vertex      15  dist = 1
+    vertex      24  dist = 2
+    vertex      26  dist = 2
+    vertex      25  dist = 2
+    vertex      27  dist = 2
+    vertex      28  dist = 2
+    vertex      29  dist = 2
+    vertex      30  dist = 2

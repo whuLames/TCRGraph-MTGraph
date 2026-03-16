@@ -1,0 +1,31 @@
+[
+  {
+    "directory": "/root/Project/MTGraph/src/comm",
+    "command": "nvcc -std=c++17 -x c++ -I/root/Project/MTGraph/src/comm -I/root/Project/MTGraph/src -I/usr/local/cuda/include -I/usr/include  -c allreduce.cu",
+    "file": "allreduce.cu"
+  }
+,
+  {
+    "directory": "/root/Project/MTGraph/src/comm",
+    "command": "nvcc -std=c++17 -x c++ -I/root/Project/MTGraph/src/comm -I/root/Project/MTGraph/src -I/usr/local/cuda/include -I/usr/include  -c graph_p2p.cu",
+    "file": "graph_p2p.cu"
+  }
+,
+  {
+    "directory": "/root/Project/MTGraph/src/comm",
+    "command": "nvcc -std=c++17 -x c++ -I/root/Project/MTGraph/src/comm -I/root/Project/MTGraph/src -I/usr/local/cuda/include -I/usr/include  -c p2p.cu",
+    "file": "p2p.cu"
+  }
+,
+  {
+    "directory": "/root/Project/MTGraph/src/comm",
+    "command": "nvcc -std=c++17 -x c++ -I/root/Project/MTGraph/src/comm -I/root/Project/MTGraph/src -I/usr/local/cuda/include -I/usr/include  -c p2p_random_all2all.cu",
+    "file": "p2p_random_all2all.cu"
+  }
+,
+  {
+    "directory": "/root/Project/MTGraph/src/comm",
+    "command": "nvcc -std=c++17 -x c++ -I/root/Project/MTGraph/src/comm -I/root/Project/MTGraph/src -I/usr/local/cuda/include -I/usr/include  -c p2pmp.cu",
+    "file": "p2pmp.cu"
+  }
+]

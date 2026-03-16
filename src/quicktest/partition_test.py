@@ -58,7 +58,10 @@ def DSP(row_ptr, columns, n):
 
         part_columns_index = multi_arange(part_starts, part_ends)
         part_columns = columns[part_columns_index]
-    
+
+        part_row_ptr = part_row_ptr.to(torch.int32)
+        part_columns = part_columns.to(torch.int32)
+        
         parts_row_ptr.append(part_row_ptr)
         parts_columns.append(part_columns)
     
@@ -71,6 +74,9 @@ def DSP_Eval(path, n):
     vertex_data = torch.rand((len(row_ptr) - 1,), dtype=torch.float64, device='cuda')
     parts_vertices, parts_row_ptr, parts_columns = DSP(row_ptr, columns, n)
 
+    print("--------------------------------")
+    print("DSP Test")
+
     for i in range(len(parts_vertices)):
         max_d, min_d, std_d, sum_d = get_degree_characteristic(torch.diff(parts_row_ptr[i]))
         print(f"subgraph {i} max_d: {max_d} min_d: {min_d} std_d: {std_d} sum_d: {sum_d}")
@@ -82,14 +88,15 @@ def DSP_Eval(path, n):
         columns_cuda = part_columns.cuda()
         aggData = vertex_data[columns_cuda]
         aggRes = segment_csr(aggData, row_ptr_cuda) # warm up
-
+        print("--------------------------------")
         torch.cuda.synchronize()
         t1 = time.time()
         for _ in range(10):
-            aggRes = segment_csr(aggData, row_ptr_cuda)
+            aggRes, op_time = segment_csr(aggData, row_ptr_cuda)
         torch.cuda.synchronize()
         t2 = time.time()
         print(f"subgraph {i} average_time: {(t2-t1) * 1000 / 10}")
+        print("--------------------------------")
 
 def EBP_Eval(path, n):
     row_ptr, columns = readGraphBinary(path)
@@ -97,6 +104,8 @@ def EBP_Eval(path, n):
 
     vertex_data = torch.rand((len(row_ptr) - 1,), dtype=torch.float64, device='cuda')
 
+    print("--------------------------------")
+    print("EBP Test")
     for i in range(n):
         max_d, min_d, std_d, sum_d = get_degree_characteristic(torch.diff(parts_row_ptr[i]))
         print(f"subgraph {i} max_d: {max_d} min_d: {min_d} std_d: {std_d} sum_d: {sum_d}")
@@ -111,15 +120,16 @@ def EBP_Eval(path, n):
 
         torch.cuda.synchronize()
         t1 = time.time()
+        
         for _ in range(10):
             aggRes = segment_csr(aggData, row_ptr_cuda)
         torch.cuda.synchronize()
         t2 = time.time()
         print(f"subgraph {i} average_time: {(t2-t1) * 1000 / 10}")
-
+        print("--------------------------------")
 if __name__ == '__main__':
     path = sys.argv[1]
-    n = 4
+    n = int(sys.argv[2])
 
     DSP_Eval(path, n)
     EBP_Eval(path, n)

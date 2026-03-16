@@ -1,0 +1,36 @@
+========================================
+Push vs Pull BFS Comparison Test Started
+Start time: Mon Mar  2 17:33:13 UTC 2026
+========================================
+
+========================================
+Testing dataset: cit-Patents
+Path: /root/Project/GraphData/csrdata/cit-Patents
+Source: 0
+========================================
+
+[17:33:13] Testing cit-Patents with 2 GPUs...
+========================================
+Push vs Pull BFS Comparison Test Started
+Start time: Mon Mar  2 17:34:10 UTC 2026
+========================================
+
+========================================
+Testing dataset: cit-Patents
+Path: /root/Project/GraphData/csrdata/cit-Patents
+Source: 0
+========================================
+
+[17:34:10] Testing cit-Patents with 2 GPUs...
+========================================
+Push vs Pull BFS Comparison Test Started
+Start time: Mon Mar  2 17:34:38 UTC 2026
+========================================
+
+========================================
+Testing dataset: cit-Patents
+Path: /root/Project/GraphData/csrdata/cit-Patents
+Source: 0
+========================================
+
+[17:34:38] Testing cit-Patents with 2 GPUs...

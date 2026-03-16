@@ -1,0 +1,1 @@
+/usr/bin/g++ CMakeFiles/segment_reduce_all.dir/segment_reduce_all.cu.o CMakeFiles/segment_reduce_all.dir/cmake_device_link.o -o bin/segment_reduce_all  -lcudadevrt -lcudart_static -lrt -lpthread -ldl  -L"/usr/local/cuda/targets/x86_64-linux/lib/stubs" -L"/usr/local/cuda/targets/x86_64-linux/lib"

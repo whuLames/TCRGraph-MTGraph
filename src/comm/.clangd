@@ -1,0 +1,54 @@
+CompileFlags:
+  Add:
+    - -std=c++17
+    - -x
+    - c++
+    # CUDA 相关路径
+    - -I/usr/local/cuda/include
+    # NCCL 路径
+    - -I/usr/local/include
+    # 项目路径
+    - -I${workspaceFolder}/MTGraph/src
+    - -I${workspaceFolder}/MTGraph/src/comm
+    # 定义宏以忽略 CUDA 特定语法
+    - -D__CUDACC__
+    - -D__host__=
+    - -D__device__=
+    - -D__global__=
+    - -D__shared__=
+    - -D__constant__=
+  Remove:
+    # 移除可能导致问题的选项
+    - -Werror
+    - -pedantic-errors
+
+Diagnostics:
+  # 禁用大部分诊断（clangd 对 CUDA 支持有限）
+  UnusedIncludes: None
+  MissingIncludes: None
+  Suppress:
+    - unused-includes
+    - missing-includes
+    - undeclared-identifier
+    - implicit-function-declaration
+    - incomplete-type
+    - no-member
+    - too-many-errors
+
+If:
+  PathMatch: .*\.cu$
+  CompileFlags:
+    Add:
+      # 对于 .cu 文件，进一步放宽限制
+      - -Wno-everything
+
+Index:
+  # 索引配置
+  Background: Build
+
+InlayHints:
+  Enabled: Yes
+  ParameterNames: Yes
+  DeducedTypes: Yes
+
+

@@ -1,0 +1,62 @@
+========================================
+Multi-GPU BFS
+  Graph     : /root/Project/GraphData/csrdata/soc-sinaweibo
+  Ranks/GPUs: 2
+  Source    : 0
+  Partition : ebp
+========================================
+[Rank 0] using GPU 0
+[Rank 1] using GPU 1
+Graph: 58655849 vertices, 522642142 edges
+Partition sizes: 498104 58157745 
+Building communication plan...
+Total potential cross-partition vertex transfers: 57092076
+Building subgraphs...
+[Rank 0] subgraph: 498104 local vertices, 311194 small, 2121964 large warps
+[Rank 1] subgraph: 58157745 local vertices, 57200174 small, 1136168 large warps
+
+Running BFS from source 0...
+Level   frontier_nodes    frontier_edges     comm_ms  compute_ms        sent        recv
+0                  1              2143       5.951      39.280           1           0
+1               2143            595292       5.472      39.234          63        2065
+2             545389         209736519       3.178      39.235       78886      463436
+3           49247235         301648909      21.804      39.239      136462    48441712
+4            8857324          10655489       6.678      39.180         596     7966698
+5               3728              3760       2.692      39.227           0        2157
+
+========================================
+Timing over 6 BFS levels (max across ranks)
+  Communication total : 45.77 ms  (avg 7.629 ms/level)
+  Computation  total  : 235.45 ms  (avg 39.242 ms/level)
+  Wall-clock   total  : 281.51 ms
+----------------------------------------
+  [Fine-grained breakdown, rank 0 GPU]
+  ├─ memset(aggRes)    : 0.009 ms/level
+  ├─ segment_min(V5)  : 39.201 ms/level
+  └─ bfs_update       : 0.023 ms/level
+========================================
+
+=== BFS Results (source=0) ===
+  Reachable vertices: 58655820 / 58655849
+  Max distance (eccentricity): 5
+  First 20 vertices by BFS distance:
+    vertex       0  dist = 0
+    vertex 16583233  dist = 1
+    vertex 41155159  dist = 1
+    vertex 52500101  dist = 1
+    vertex 8594663  dist = 1
+    vertex 11635166  dist = 1
+    vertex 29282346  dist = 1
+    vertex 14820312  dist = 1
+    vertex 1761310  dist = 1
+    vertex 37976706  dist = 1
+    vertex 29281996  dist = 1
+    vertex 25121895  dist = 1
+    vertex 39223765  dist = 1
+    vertex  314985  dist = 1
+    vertex 33785663  dist = 1
+    vertex 57537750  dist = 1
+    vertex 14143499  dist = 1
+    vertex 5730397  dist = 1
+    vertex 18502639  dist = 1
+    vertex 40710842  dist = 1

@@ -1,0 +1,469 @@
+row_ptr: 58655850 columns: 522642142
+num_vertices: 58655849 num_edges: 522642142
+Successfully loaded partition from /root/Project/GraphData/csrdata/soc-sinaweibo/.part.2 (58655849 vertices)
+Partition: loaded from file /root/Project/GraphData/csrdata/soc-sinaweibo/.part.2
+partitioned_graph size: 58655849
+1
+2
+3
+The Global Message Count: 16826353
+rank 0 needs to receive 11434524 elements (id+attr pairs), needs to send 5391829 elements (id+attr pairs)
+rank 1 needs to receive 5391829 elements (id+attr pairs), needs to send 11434524 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  
+rank0       0 5391829 
+rank1  11434524      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 0
+  rank 1 -> GPU 2
+========================================
+
+[Rank 1] 使用 GPU 2
+使用 2 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 0
+Successfully loaded partition from /root/Project/GraphData/csrdata/soc-sinaweibo/.part.2 (58655849 vertices)
+构建子图...
+子图构建完成：局部顶点数=58655849, 线程数=48760940
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              2.062 ms
+步骤2 - 计算时间（总计）:       40.678 ms
+  ├─ 更新接收数据 (index_scatter): 0.615 ms
+  └─ 聚合计算 (opt_segment_sum):   40.063 ms
+步骤3 - 分配聚合结果时间:       0.877 ms
+总时间:                        43.617 ms
+通讯带宽:                      65.27 GB/s
+========================================
+row_ptr: 58655850 columns: 522642142
+num_vertices: 58655849 num_edges: 522642142
+Successfully loaded partition from /root/Project/GraphData/csrdata/soc-sinaweibo/.part.3 (58655849 vertices)
+Partition: loaded from file /root/Project/GraphData/csrdata/soc-sinaweibo/.part.3
+partitioned_graph size: 58655849
+1
+2
+3
+The Global Message Count: 27462301
+rank 0 needs to receive 5117578 elements (id+attr pairs), needs to send 7258412 elements (id+attr pairs)
+rank 1 needs to receive 17377083 elements (id+attr pairs), needs to send 7581462 elements (id+attr pairs)
+rank 2 needs to receive 4967640 elements (id+attr pairs), needs to send 12622427 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  
+rank0       0 6533178 725234 
+rank1  3339056      0 4242406 
+rank2  1778522 10843905      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 7
+  rank 1 -> GPU 0
+  rank 2 -> GPU 2
+========================================
+
+使用 3 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 7
+[Rank 1] 使用 GPU 0
+[Rank 2] 使用 GPU 2
+Successfully loaded partition from /root/Project/GraphData/csrdata/soc-sinaweibo/.part.3 (58655849 vertices)
+构建子图...
+子图构建完成：局部顶点数=58655849, 线程数=21506264
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              5.550 ms
+步骤2 - 计算时间（总计）:       7.183 ms
+  ├─ 更新接收数据 (index_scatter): 0.772 ms
+  └─ 聚合计算 (opt_segment_sum):   6.410 ms
+步骤3 - 分配聚合结果时间:       0.728 ms
+总时间:                        13.461 ms
+通讯带宽:                      39.58 GB/s
+========================================
+row_ptr: 58655850 columns: 522642142
+num_vertices: 58655849 num_edges: 522642142
+Successfully loaded partition from /root/Project/GraphData/csrdata/soc-sinaweibo/.part.4 (58655849 vertices)
+Partition: loaded from file /root/Project/GraphData/csrdata/soc-sinaweibo/.part.4
+partitioned_graph size: 58655849
+1
+2
+3
+The Global Message Count: 30798905
+rank 0 needs to receive 9110351 elements (id+attr pairs), needs to send 8832247 elements (id+attr pairs)
+rank 1 needs to receive 13052789 elements (id+attr pairs), needs to send 9227093 elements (id+attr pairs)
+rank 2 needs to receive 4295675 elements (id+attr pairs), needs to send 6695972 elements (id+attr pairs)
+rank 3 needs to receive 4340090 elements (id+attr pairs), needs to send 6043593 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  
+rank0       0 5399426 1924048 1508773 
+rank1  5222687      0 2160882 1843524 
+rank2  2138303 3569876      0 987793 
+rank3  1749361 4083487 210745      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 0
+  rank 1 -> GPU 2
+  rank 2 -> GPU 1
+  rank 3 -> GPU 3
+========================================
+
+使用 4 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 0
+[Rank 2] 使用 GPU 1
+[Rank 3] 使用 GPU 3
+[Rank 1] 使用 GPU 2
+Successfully loaded partition from /root/Project/GraphData/csrdata/soc-sinaweibo/.part.4 (58655849 vertices)
+构建子图...
+子图构建完成：局部顶点数=58655849, 线程数=24239315
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              2.162 ms
+步骤2 - 计算时间（总计）:       20.441 ms
+  ├─ 更新接收数据 (index_scatter): 1.155 ms
+  └─ 聚合计算 (opt_segment_sum):   19.286 ms
+步骤3 - 分配聚合结果时间:       0.665 ms
+总时间:                        23.268 ms
+通讯带宽:                      113.94 GB/s
+========================================
+row_ptr: 58655850 columns: 522642142
+num_vertices: 58655849 num_edges: 522642142
+Successfully loaded partition from /root/Project/GraphData/csrdata/soc-sinaweibo/.part.5 (58655849 vertices)
+Partition: loaded from file /root/Project/GraphData/csrdata/soc-sinaweibo/.part.5
+partitioned_graph size: 58655849
+1
+2
+3
+The Global Message Count: 37864704
+rank 0 needs to receive 3697962 elements (id+attr pairs), needs to send 5823323 elements (id+attr pairs)
+rank 1 needs to receive 4393694 elements (id+attr pairs), needs to send 4034100 elements (id+attr pairs)
+rank 2 needs to receive 3909608 elements (id+attr pairs), needs to send 10198564 elements (id+attr pairs)
+rank 3 needs to receive 14173741 elements (id+attr pairs), needs to send 9376282 elements (id+attr pairs)
+rank 4 needs to receive 11689699 elements (id+attr pairs), needs to send 8432435 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  rank4  
+rank0       0 262772 178585 3470661 1911305 
+rank1  322472      0 260585 1823598 1627445 
+rank2  648506 767707      0 4836177 3946174 
+rank3  1563921 1770864 1836722      0 4204775 
+rank4  1163063 1592351 1633716 4043305      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 1
+  rank 1 -> GPU 3
+  rank 2 -> GPU 7
+  rank 3 -> GPU 0
+  rank 4 -> GPU 2
+========================================
+
+[Rank 2] 使用 GPU 7
+使用 5 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 1
+[Rank 1] 使用 GPU 3
+[Rank 3] 使用 GPU 0
+[Rank 4] 使用 GPU 2
+Successfully loaded partition from /root/Project/GraphData/csrdata/soc-sinaweibo/.part.5 (58655849 vertices)
+构建子图...
+子图构建完成：局部顶点数=58655849, 线程数=12358481
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              4.768 ms
+步骤2 - 计算时间（总计）:       4.241 ms
+  ├─ 更新接收数据 (index_scatter): 1.049 ms
+  └─ 聚合计算 (opt_segment_sum):   3.191 ms
+步骤3 - 分配聚合结果时间:       0.591 ms
+总时间:                        9.600 ms
+通讯带宽:                      63.53 GB/s
+========================================
+row_ptr: 58655850 columns: 522642142
+num_vertices: 58655849 num_edges: 522642142
+Successfully loaded partition from /root/Project/GraphData/csrdata/soc-sinaweibo/.part.6 (58655849 vertices)
+Partition: loaded from file /root/Project/GraphData/csrdata/soc-sinaweibo/.part.6
+partitioned_graph size: 58655849
+1
+2
+3
+The Global Message Count: 41589851
+rank 0 needs to receive 2752512 elements (id+attr pairs), needs to send 5242565 elements (id+attr pairs)
+rank 1 needs to receive 4370409 elements (id+attr pairs), needs to send 3948557 elements (id+attr pairs)
+rank 2 needs to receive 3869691 elements (id+attr pairs), needs to send 4509056 elements (id+attr pairs)
+rank 3 needs to receive 3533102 elements (id+attr pairs), needs to send 10529720 elements (id+attr pairs)
+rank 4 needs to receive 15615918 elements (id+attr pairs), needs to send 8921714 elements (id+attr pairs)
+rank 5 needs to receive 11448219 elements (id+attr pairs), needs to send 8438239 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  rank4  rank5  
+rank0       0 140852 111564  51001 3276022 1663126 
+rank1  198521      0 381065 212699 1880996 1275276 
+rank2  264760 623847      0 218401 2208433 1193615 
+rank3  347784 622676 565971      0 4801564 4191725 
+rank4  1097566 1641756 1629375 1428540      0 3124477 
+rank5  843881 1341278 1181716 1622461 3448903      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 1
+  rank 1 -> GPU 4
+  rank 2 -> GPU 3
+  rank 3 -> GPU 7
+  rank 4 -> GPU 0
+  rank 5 -> GPU 2
+========================================
+
+使用 6 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 1
+[Rank 2] 使用 GPU 3
+[Rank 4] 使用 GPU 0
+[Rank 3] 使用 GPU 7
+[Rank 5] 使用 GPU 2
+[Rank 1] 使用 GPU 4
+Successfully loaded partition from /root/Project/GraphData/csrdata/soc-sinaweibo/.part.6 (58655849 vertices)
+构建子图...
+子图构建完成：局部顶点数=58655849, 线程数=10468179
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              5.267 ms
+步骤2 - 计算时间（总计）:       3.274 ms
+  ├─ 更新接收数据 (index_scatter): 0.941 ms
+  └─ 聚合计算 (opt_segment_sum):   2.333 ms
+步骤3 - 分配聚合结果时间:       0.547 ms
+总时间:                        9.087 ms
+通讯带宽:                      63.17 GB/s
+========================================
+row_ptr: 58655850 columns: 522642142
+num_vertices: 58655849 num_edges: 522642142
+Successfully loaded partition from /root/Project/GraphData/csrdata/soc-sinaweibo/.part.7 (58655849 vertices)
+Partition: loaded from file /root/Project/GraphData/csrdata/soc-sinaweibo/.part.7
+partitioned_graph size: 58655849
+1
+2
+3
+The Global Message Count: 42521631
+rank 0 needs to receive 2460392 elements (id+attr pairs), needs to send 5098594 elements (id+attr pairs)
+rank 1 needs to receive 3270146 elements (id+attr pairs), needs to send 3238118 elements (id+attr pairs)
+rank 2 needs to receive 3242469 elements (id+attr pairs), needs to send 3072401 elements (id+attr pairs)
+rank 3 needs to receive 11736632 elements (id+attr pairs), needs to send 8877615 elements (id+attr pairs)
+rank 4 needs to receive 6278174 elements (id+attr pairs), needs to send 6873754 elements (id+attr pairs)
+rank 5 needs to receive 6520081 elements (id+attr pairs), needs to send 7467846 elements (id+attr pairs)
+rank 6 needs to receive 9013737 elements (id+attr pairs), needs to send 7893303 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  rank4  rank5  rank6  
+rank0       0 220900 174234 2295102 867297 391676 1149385 
+rank1  131053      0 293023 967361 565178 590782 690721 
+rank2  115246 280446      0 916879 423117 600222 736491 
+rank3  771674 926019 937515      0 2024822 1818546 2399039 
+rank4  520836 563408 427369 2714092      0 1189442 1458607 
+rank5  356168 520551 586892 2257373 1167368      0 2579494 
+rank6  565415 758822 823436 2585825 1230392 1929413      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 1
+  rank 1 -> GPU 4
+  rank 2 -> GPU 5
+  rank 3 -> GPU 0
+  rank 4 -> GPU 7
+  rank 5 -> GPU 3
+  rank 6 -> GPU 2
+========================================
+
+使用 7 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 1
+[Rank 1] 使用 GPU 4
+[Rank 3] 使用 GPU 0
+[Rank 5] 使用 GPU 3
+[Rank 2] 使用 GPU 5
+[Rank 4] 使用 GPU 7
+[Rank 6] 使用 GPU 2
+Successfully loaded partition from /root/Project/GraphData/csrdata/soc-sinaweibo/.part.7 (58655849 vertices)
+构建子图...
+子图构建完成：局部顶点数=58655849, 线程数=8443366
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              3.369 ms
+步骤2 - 计算时间（总计）:       2.883 ms
+  ├─ 更新接收数据 (index_scatter): 0.921 ms
+  └─ 聚合计算 (opt_segment_sum):   1.962 ms
+步骤3 - 分配聚合结果时间:       0.501 ms
+总时间:                        6.752 ms
+通讯带宽:                      100.97 GB/s
+========================================
+row_ptr: 58655850 columns: 522642142
+num_vertices: 58655849 num_edges: 522642142
+Successfully loaded partition from /root/Project/GraphData/csrdata/soc-sinaweibo/.part.8 (58655849 vertices)
+Partition: loaded from file /root/Project/GraphData/csrdata/soc-sinaweibo/.part.8
+partitioned_graph size: 58655849
+1
+2
+3
+The Global Message Count: 45577855
+rank 0 needs to receive 3305179 elements (id+attr pairs), needs to send 1639045 elements (id+attr pairs)
+rank 1 needs to receive 2270343 elements (id+attr pairs), needs to send 4705936 elements (id+attr pairs)
+rank 2 needs to receive 2980680 elements (id+attr pairs), needs to send 4197421 elements (id+attr pairs)
+rank 3 needs to receive 2985254 elements (id+attr pairs), needs to send 4810392 elements (id+attr pairs)
+rank 4 needs to receive 8487108 elements (id+attr pairs), needs to send 7558378 elements (id+attr pairs)
+rank 5 needs to receive 7295198 elements (id+attr pairs), needs to send 7472751 elements (id+attr pairs)
+rank 6 needs to receive 13057361 elements (id+attr pairs), needs to send 8649986 elements (id+attr pairs)
+rank 7 needs to receive 5196732 elements (id+attr pairs), needs to send 6543946 elements (id+attr pairs)
+
+发送数据量矩阵 (send_counts[src][dst]):
+      rank0  rank1  rank2  rank3  rank4  rank5  rank6  rank7  
+rank0       0  48945  91847  77833 345709 252545 661503 160663 
+rank1  129214      0 110838  72107 901851 714368 2346527 431031 
+rank2  350976 194850      0 337331 822603 670400 1281480 539781 
+rank3  358613 203681 410715      0 980984 967357 1418791 470251 
+rank4  693861 459586 645439 712400      0 1856941 2311515 878636 
+rank5  513466 321518 448809 609120 2242788      0 2249496 1087554 
+rank6  893082 667690 838948 863279 2016685 1741486      0 1628816 
+rank7  365967 374073 434084 313184 1176488 1092101 2788049      0 
+
+========================================
+拓扑感知GPU映射优化
+========================================
+检测到 8 个GPU
+GPU拓扑矩阵（权重越大表示带宽越高）:
+0.0 2.0 3.0 2.0 0.5 0.5 0.5 3.0 
+2.0 0.0 2.0 3.0 0.5 0.5 3.0 0.5 
+3.0 2.0 0.0 3.0 0.5 2.0 0.5 0.5 
+2.0 3.0 3.0 0.0 2.0 0.5 0.5 0.5 
+0.5 0.5 0.5 2.0 0.0 3.0 3.0 2.0 
+0.5 0.5 2.0 0.5 3.0 0.0 2.0 3.0 
+0.5 3.0 0.5 0.5 3.0 2.0 0.0 2.0 
+3.0 0.5 0.5 0.5 2.0 3.0 2.0 0.0 
+
+最优rank到GPU映射:
+  rank 0 -> GPU 6
+  rank 1 -> GPU 1
+  rank 2 -> GPU 4
+  rank 3 -> GPU 3
+  rank 4 -> GPU 7
+  rank 5 -> GPU 5
+  rank 6 -> GPU 0
+  rank 7 -> GPU 2
+========================================
+
+使用 8 个进程，拓扑感知映射已应用
+[Rank 0] 使用 GPU 6
+[Rank 1] 使用 GPU 1
+[Rank 2] 使用 GPU 4
+[Rank 3] 使用 GPU 3
+[Rank 4] 使用 GPU 7
+[Rank 5] 使用 GPU 5
+[Rank 6] 使用 GPU 0
+[Rank 7] 使用 GPU 2
+Successfully loaded partition from /root/Project/GraphData/csrdata/soc-sinaweibo/.part.8 (58655849 vertices)
+构建子图...
+子图构建完成：局部顶点数=58655849, 线程数=8035393
+开始基准测试（warmup=5, measure=50）...
+
+========================================
+基准测试结果（50 次迭代的平均值）
+========================================
+步骤1 - 通讯时间:              1.541 ms
+步骤2 - 计算时间（总计）:       4.136 ms
+  ├─ 更新接收数据 (index_scatter): 1.261 ms
+  └─ 聚合计算 (opt_segment_sum):   2.875 ms
+步骤3 - 分配聚合结果时间:       0.458 ms
+总时间:                        6.135 ms
+通讯带宽:                      236.65 GB/s
+========================================
